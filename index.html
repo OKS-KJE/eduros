@@ -191,6 +191,57 @@ table.ps input{padding:4px 6px;font-size:13px;width:auto}
 @media (max-width:860px){.form{grid-template-columns:1fr 1fr}.dfields{grid-template-columns:1fr 1fr 1fr}}
 @media (max-width:600px){.rows .trow{grid-template-columns:minmax(0,1fr) 40px}.dfields{grid-template-columns:1fr}}
 
+/* meetings */
+.nextm{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:12px 16px;border-radius:10px;background:var(--accent-weak);color:var(--fg);text-decoration:none;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.nextm .k{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.nextm b{font-family:var(--display);font-size:16px;min-width:0}
+.nextm .go{margin-left:auto;font-weight:600;color:var(--accent);font-size:13px}
+.mlist{display:flex;flex-direction:column;gap:12px}
+.mcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0;overflow:hidden}
+.mcard.up{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.mhead{display:grid;grid-template-columns:64px minmax(0,1fr) auto 28px;gap:14px;align-items:center;padding:12px 16px;width:100%;background:transparent;border:0;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.mhead:hover{background:var(--sunk)}
+.mcard.open .caret{transform:rotate(-135deg)}
+.mdate{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;padding:6px 4px;line-height:1.1;background:var(--sunk)}
+.mdate b{font-family:var(--display);font-size:22px}
+.mdate span{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.mdate.up{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.mdate.up span{color:var(--accent-fg);opacity:.85}
+.mt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.mt .ttl{font-weight:600}
+.mt .sub{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.mchips{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.mbody{border-top:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:16px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mf{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mf .k,.mform label{font-size:12px;color:var(--muted);font-weight:500}
+.mf select{width:auto}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.mtext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px}
+.mtext h3,.msec h3{font-size:14px;margin-bottom:6px}
+.doc2{background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.6;min-height:64px}
+.msec{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.mform{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.mform label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.mform .wide{grid-column:1/-1}
+input[type=time]{border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:7px 10px;width:100%;min-width:0}
+.alist2{display:flex;flex-direction:column}
+.arow{display:grid;grid-template-columns:120px minmax(0,1fr) auto auto 90px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.arow:first-child{border-top:0}
+.arow select{padding:4px 8px;font-size:13px}
+.arow .tt{min-width:0;overflow-wrap:anywhere}
+.arow.done .tt{color:var(--muted);text-decoration:line-through}
+.arow .adue{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap}
+.arow .adue input{width:auto;padding:3px 6px;font-size:12.5px}
+.arow .late,.mono.late{color:var(--accent)}
+.aform{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;padding-top:8px;border-top:1px dashed var(--line)}
+.aform label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:500;min-width:0}
+.aform .wide{grid-column:auto}
+.mlink{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:11px;padding:1px 6px;border-radius:4px;background:var(--info-weak);color:var(--info);text-decoration:none;white-space:nowrap}
+@media (max-width:860px){.mgrid,.mform{grid-template-columns:1fr 1fr}.mtext{grid-template-columns:1fr}.aform{grid-template-columns:1fr 1fr}.aform .wide{grid-column:1/-1}}
+@media (max-width:600px){.mhead{grid-template-columns:52px minmax(0,1fr) 20px}.mchips{grid-column:2/3;justify-content:flex-start}.mhead .caret{grid-row:1;grid-column:3}
+  .mgrid,.mform,.aform{grid-template-columns:1fr}.arow{grid-template-columns:minmax(0,1fr) auto}.arow .tt{grid-column:1/-1;grid-row:1}}
+
 /* inline task dates */
 .trow .tdl{grid-column:2/-1;display:flex;gap:14px;flex-wrap:wrap;margin-top:-2px}
 .trow .tdl label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:500}
@@ -398,6 +449,7 @@ img{max-width:100%}
     <nav class="tabs" aria-label="Project room">
       <a href="#overview" data-tab="overview">Overview</a>
       <a href="#timeline" data-tab="timeline">Timeline</a>
+      <a href="#meetings" data-tab="meetings">Meetings<span class="cnt" id="cnt-meetings">–</span></a>
       <a href="#review" data-tab="review">Proposal review<span class="cnt" id="cnt-review">–</span></a>
       <a href="#tasks" data-tab="tasks">Tasks<span class="cnt" id="cnt-tasks">–</span></a>
       <a href="#decisions" data-tab="decisions">Decisions<span class="cnt" id="cnt-decisions">–</span></a>
@@ -427,6 +479,7 @@ img{max-width:100%}
     <section class="view" id="v-classnk" hidden></section>
     <section class="view" id="v-overview" hidden></section>
     <section class="view" id="v-timeline" hidden></section>
+    <section class="view" id="v-meetings" hidden></section>
     <section class="view" id="v-documents" hidden></section>
     <section class="view" id="v-review" hidden></section>
     <section class="view" id="v-tasks" hidden></section>
@@ -591,6 +644,33 @@ tr.hl td{background:#FDEEEE;font-weight:600}
 .cyrow .body{background:var(--tint);border-radius:10px;padding:14px 18px;font-size:15px}
 @media (max-width:900px){.cy{grid-template-columns:1fr}}
 @media (max-width:640px){.cyrow{grid-template-columns:1fr}}
+
+/* proposals */
+.props{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pcard{background:var(--tint);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pcard .pn{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.pcard .pn b{width:32px;height:32px;border-radius:50%;background:var(--amber);color:#fff;display:grid;place-items:center;letter-spacing:0;font-size:14px}
+.pcard h3{margin:0}
+.pcard ul.list li{font-size:15px;margin:6px 0}
+.dev{display:flex;flex-direction:column;gap:8px}
+.dev div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.dev div b{display:block;color:var(--navy);font-size:15px}
+.tree{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px}
+.tree .root{font-weight:700;color:#fff;background:var(--navy);border-radius:6px;padding:5px 10px;display:inline-block}
+.tree ul{list-style:none;margin:6px 0 0 12px;border-left:2px solid var(--ice)}
+.tree li{position:relative;padding:4px 0 4px 18px}
+.tree li::before{content:"";position:absolute;left:0;top:50%;width:12px;border-top:2px solid var(--ice)}
+.tree li b{color:var(--navy)}
+.tree .lvl{font-size:12.5px;color:var(--muted);margin-top:8px}
+.ucert{background:#fff;border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:8px;padding:12px 14px;font-size:14px}
+.ucert .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;color:var(--navy);flex-wrap:wrap}
+.ucert .h span{font-weight:400;color:var(--muted);font-size:12px;font-family:ui-monospace,Consolas,monospace}
+.ucert table{font-size:13.5px;margin-top:6px}
+.ucert td{padding:5px 2px}
+.ucert td.ok{color:#1F7A4D;font-weight:600;text-align:right}
+.ucert td.nx{color:var(--muted);text-align:right}
+.ucert .att{margin-top:8px;padding:7px 10px;border:1px dashed #B9BEC4;border-radius:6px;color:var(--muted);font-size:12.5px}
+@media (max-width:900px){.props{grid-template-columns:1fr}}
 
 /* timetable */
 table.tt{font-size:13.5px}
@@ -807,22 +887,6 @@ a.visit:hover{background:var(--amber);color:#fff}
   </div>
   <div class="foot"><span>JRC × EDUROS | JAN-9301 Training Proposal</span><span class="pg">7</span></div>
 </section>
-<section id="s7">
-  <div class="wrap">
-    <h2>Technology: Godot 4</h2>
-    <p class="sub">Open-source engine with strong 2D UI support, chosen for sustainable cost and wide reach</p>
-    <div class="layer"><div class="tag" style="background:var(--amber);color:#fff">Learning data</div><div class="body">Existing EDUROS LMS (eduros.com) · stage progress, exercise results, MCQ score · certificate issue &amp; verification</div></div>
-    <div class="layer"><div class="tag" style="background:var(--ice);color:var(--navy)">Content</div><div class="body">2D JAN-9301 screen replica (CBT) · stage scenarios · natural multilingual voice narration</div></div>
-    <div class="layer"><div class="tag" style="background:var(--teal);color:#fff">Engine</div><div class="body">Godot 4 · GDScript · mouse, trackball and touch input</div></div>
-    <div class="layer"><div class="tag" style="background:var(--navy);color:#fff">Delivery</div><div class="body">Web access with one-time install on first use (offline-capable) · Windows PC · iPad / Android tablet</div></div>
-    <div class="grid g3" style="margin-top:22px">
-      <div class="row"><div class="ico teal"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"></path></svg></div><div><h3>No licence fees</h3><p class="small">MIT licence: no subscription, seat or runtime royalties over the life of the course.</p></div></div>
-      <div class="row"><div class="ico teal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"></path></svg></div><div><h3>One project, every screen</h3><p class="small">The same Godot project exports to web, Windows, Android and iOS.</p></div></div>
-      <div class="row"><div class="ico teal"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"></path></svg></div><div><h3>Full ownership</h3><p class="small">Engine source is open, so the training stays maintainable through the whole JAN-9301 product life.</p></div></div>
-    </div>
-  </div>
-  <div class="foot"><span>JRC × EDUROS | JAN-9301 Training Proposal</span><span class="pg">8</span></div>
-</section>
 <section id="s8">
   <div class="wrap">
     <div class="s8head">
@@ -847,7 +911,7 @@ a.visit:hover{background:var(--amber);color:#fff}
     </div>
     <p class="small muted" style="margin-top:14px">Added for JAN-9301: course page, self-service account and install, per-stage exercise results, a new MCQ bank and a migration path for trainees certified on JAN-9201. All JRC TST certificates stay verifiable at one address on eduros.com.</p>
   </div>
-  <div class="foot"><span>JRC × EDUROS | JAN-9301 Training Proposal</span><span class="pg">9</span></div>
+  <div class="foot"><span>JRC × EDUROS | JAN-9301 Training Proposal</span><span class="pg">8</span></div>
 </section>
 <section id="s9">
   <div class="wrap">
@@ -871,7 +935,7 @@ a.visit:hover{background:var(--amber);color:#fff}
       <p class="small muted" style="margin-top:8px">Results are kept on the device while offline at sea and sent to EDUROS once connected.</p>
     </div>
   </div>
-  <div class="foot"><span>JRC × EDUROS | JAN-9301 Training Proposal</span><span class="pg">10</span></div>
+  <div class="foot"><span>JRC × EDUROS | JAN-9301 Training Proposal</span><span class="pg">9</span></div>
 </section>
 <section id="scert">
   <div class="wrap">
@@ -894,8 +958,45 @@ a.visit:hover{background:var(--amber);color:#fff}
       <div class="card"><h3>Public verification</h3><p class="small">Each JRC TST certificate number can be checked on eduros.com (TST Cert Verification).</p></div>
     </div>
   </div>
+  <div class="foot"><span>JRC × EDUROS | JAN-9301 Training Proposal</span><span class="pg">10</span></div>
+</section>
+<!-- Proposals -->
+<section id="sprop">
+  <div class="wrap">
+    <h2>Our Proposals</h2>
+    <p class="sub">Three proposals for discussion with JRC</p>
+    <div class="props">
+      <div class="pcard">
+        <span class="pn"><b>1</b>Delivery</span>
+        <h3>Train on every device</h3>
+        <div class="dev">
+          <div><b>Web access</b>One-time install on first use, then offline-capable</div>
+          <div><b>Windows PC</b>The same course and records as on the web</div>
+          <div><b>iPad / Android tablet</b>Touch operation of the 2D JAN-9301 screens</div>
+        </div>
+        <p class="small muted">No e-mailed accounts or install links: EDUROS handles sign-up and install itself. Results sync once the device is back online.</p>
+      </div>
+      <div class="pcard">
+        <span class="pn"><b>2</b>LMS structure</span>
+        <h3>JRC Group with sub-groups</h3>
+        <div class="tree"><span class="root">JRC Group</span>
+          <ul><li><b>JRC Singapore</b></li><li><b>JRC Europe</b></li><li><b>JRC China</b></li><li>Other JRC offices</li></ul>
+          <div class="lvl">Each sub-group → training centres and fleets → trainees</div></div>
+        <ul class="list"><li>Each sub-group manages its own trainees, records and certificates</li><li>JRC sees all sub-groups in one report, by office and by model</li></ul>
+      </div>
+      <div class="pcard">
+        <span class="pn"><b>3</b>Certificate</span>
+        <h3>One certificate for three models</h3>
+        <div class="ucert"><div class="h">JRC TST Certificate<span>No. JRC-TST-XXXXX</span></div>
+          <table><tbody><tr><td>JAN-901B</td><td class="ok">✓ Completed</td></tr><tr><td>JAN-9201</td><td class="ok">✓ Completed</td></tr><tr><td>JAN-9301</td><td class="nx">Added on completion</td></tr></tbody></table>
+          <div class="att">+ Attached if needed: other makers’ type-specific certificates</div></div>
+        <ul class="list"><li>One holder, one number and one online check on eduros.com, instead of one certificate per model</li><li>Other makers’ certificates kept as attachments, marked as submitted by the trainee</li></ul>
+      </div>
+    </div>
+  </div>
   <div class="foot"><span>JRC × EDUROS | JAN-9301 Training Proposal</span><span class="pg">11</span></div>
 </section>
+
 <section id="s10">
   <div class="wrap">
     <h2>Roadmap 2026 – 2028</h2>
@@ -941,7 +1042,7 @@ a.visit:hover{background:var(--amber);color:#fff}
     <p class="sub">Proposed for discussion during this visit</p>
     <div class="grid g2" style="margin-bottom:24px">
       <div class="card"><div class="row" style="align-items:center;margin-bottom:10px"><div class="ico amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"></circle><path d="M12 8v14M5 12H2a10 10 0 0020 0h-3"></path></svg></div><h3>JRC provides</h3></div>
-        <ul class="list"><li>Early access to JAN-9301 software, emulator and UI specifications</li><li>JAN-9301 screen designs, icons and UI assets</li><li>Technical review of content and scenarios</li><li>Co-branding and promotion to JRC customers</li></ul></div>
+        <ul class="list"><li>Early access to JAN-9301 software, emulator and UI specifications</li><li>JAN-9301 screen designs, icons and UI assets</li><li>Technical review of content and scenarios</li></ul></div>
       <div class="card"><div class="row" style="align-items:center;margin-bottom:10px"><div class="ico teal"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"></path></svg></div><h3>EDUROS / KJ Engineering provides</h3></div>
         <ul class="list"><li>2D CBT content and simulation development (Godot 4)</li><li>EDUROS platform operation, records and certificates</li><li>Instructors and hybrid on-site delivery</li><li>Updates aligned with JRC software releases</li></ul></div>
     </div>
@@ -949,7 +1050,7 @@ a.visit:hover{background:var(--amber);color:#fff}
       <li><span class="n">1</span><span>PoC scope (Stage 5 Route planning) and review schedule</span></li>
       <li><span class="n">2</span><span>Timing and terms for sharing JAN-9301 software, emulator and UI data</span></li>
       <li><span class="n">3</span><span>Cyber security (IACS UR E26/E27): whether and how to cover it, under review</span></li>
-      <li><span class="n">4</span><span>Kick-off meeting with the JRC training team and PoC review before Q1 2027</span></li>
+      <li><span class="n">4</span><span>Our proposals: delivery on every device, JRC Group with sub-groups in the LMS, one certificate for three models</span></li>
     </ol>
   </div>
   <div class="foot"><span>KJ Engineering Co., Ltd. · www.kjeng.kr · www.eduros.com</span><span class="pg">14</span></div>
@@ -976,19 +1077,96 @@ a.visit:hover{background:var(--amber);color:#fff}
   const TASK_STATUS = {todo:'To do', doing:'In progress', review:'In review', done:'Done'};
   const DEC_STATUS = {open:'Open', agreed:'Agreed', deferred:'Deferred'};
 
-  const S = {propBuilt:false, sections:[], tasks:[], decisions:[], comments:[], loaded:{}, uid:null, canWrite:true, readOnly:false,
+  const S = {propBuilt:false, sections:[], tasks:[], decisions:[], comments:[], meetings:[], mdraft:{}, loaded:{}, uid:null, canWrite:true, readOnly:false,
              org:null, tab:'overview', open:new Set(), filter:'all', editing:null, confirmDel:null, drafts:{}};
   
 
   const $ = s => document.querySelector(s);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const today = () => new Date().toISOString().slice(0,10);
+  const today = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };  // local date
   const fmtDate = iso => { if(!iso) return ''; const d=new Date(iso); return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); };
   const fmtTime = iso => { if(!iso) return ''; const d=new Date(iso); return isNaN(d)?'':d.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); };
   function toast(msg){ const t=$('#toast'); t.textContent=tr(msg); t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true,2200); }
 
   // ---------- language (UI labels only; proposal text and project data stay as written) ----------
   const I18N={
+"Meetings": "会議",
+"Next meeting": "次回会議",
+"Open →": "開く →",
+"Planned": "予定",
+"Held": "開催済み",
+"Cancelled": "中止",
+"Minutes confirmed": "議事録確認済み",
+"Confirmed by one side": "片方が確認済み",
+"Minutes not confirmed": "議事録未確認",
+"No actions yet": "アクションなし",
+"Date and time": "日時",
+"Place": "場所",
+"Status": "ステータス",
+"JRC attendees": "JRC 出席者",
+"KJ Engineering / EDUROS attendees": "KJ Engineering / EDUROS 出席者",
+"Agenda": "議題",
+"Minutes": "議事録",
+"No agenda yet.": "議題はまだありません。",
+"No minutes recorded yet. Select “Edit meeting and minutes” during or after the meeting.": "議事録はまだありません。会議中または会議後に「会議・議事録を編集」を選んでください。",
+"Edit meeting and minutes": "会議・議事録を編集",
+"Copy minutes": "議事録をコピー",
+"Download .txt": ".txt をダウンロード",
+"Delete meeting": "会議を削除",
+"Delete this meeting? Its actions stay in Tasks.": "この会議を削除しますか？アクションはタスクに残ります。",
+"Follow-up actions": "フォローアップ",
+"All tasks →": "すべてのタスク →",
+"Each action is also listed in Tasks under the current phase, so it is tracked to completion.": "各アクションは現在のフェーズのタスクにも登録され、完了まで追跡されます。",
+"No follow-up actions yet.": "フォローアップはまだありません。",
+"New action": "新しいアクション",
+"What needs to happen after this meeting": "会議後に必要な対応",
+"Add action": "アクションを追加",
+"Minutes confirmation": "議事録の確認",
+"Confirmed": "確認済み",
+"Not confirmed": "未確認",
+"Waiting for confirmation": "確認待ち",
+"Record the minutes first": "先に議事録を記録してください",
+"Withdraw confirmation": "確認を取り消す",
+"Confirm minutes": "議事録を確認",
+"New meeting": "新しい会議",
+"Close": "閉じる",
+"Meeting title": "会議名",
+"Date": "日付",
+"Time (KST / JST)": "時刻（KST / JST）",
+"Place or link": "場所またはリンク",
+"Add meeting": "会議を追加",
+"One name per line": "1行に1名",
+"What was discussed and agreed, point by point": "議論・合意した内容を項目ごとに",
+"Changing the agenda or minutes clears both confirmations, so each side confirms the final text.": "議題や議事録を変更すると双方の確認が解除され、最終版をあらためて確認します。",
+"Save meeting": "会議を保存",
+"Meetings between JRC and KJ Engineering / EDUROS: agenda, attendees, minutes and follow-up actions. Both sides confirm the minutes, and every follow-up action is tracked in Tasks.": "JRC と KJ Engineering / EDUROS の会議：議題、出席者、議事録、フォローアップ。議事録は双方が確認し、フォローアップはすべてタスクで管理します。",
+"No meetings yet. Add the first one with “New meeting”.": "会議はまだありません。「新しい会議」から追加してください。",
+"Meeting added": "会議を追加しました",
+"Meeting updated": "会議を更新しました",
+"Meeting saved": "会議を保存しました",
+"Meeting saved · confirmations cleared": "会議を保存しました · 確認を解除しました",
+"Confirmation withdrawn": "確認を取り消しました",
+"Minutes copied": "議事録をコピーしました",
+"Could not copy. Use Download instead.": "コピーできませんでした。ダウンロードをご利用ください。",
+"Meeting deleted": "会議を削除しました",
+"Action added": "アクションを追加しました",
+"Describe the action first.": "先にアクションの内容を入力してください。",
+"Give the meeting a title and a date.": "会議名と日付を入力してください。",
+"Give the meeting a title.": "会議名を入力してください。",
+"Record minutes": "議事録を記録",
+"To be confirmed": "未定",
+"Date to be set": "日付未定",
+"No date": "日付未定",
+"Today": "今日",
+"Tomorrow": "明日",
+"Yesterday": "昨日",
+"e.g. JRC Tokyo office, or online": "例：JRC 本社、またはオンライン",
+"e.g. PoC review with the JRC training team": "例：JRC トレーニングチームとの PoC レビュー",
+"e.g. online": "例：オンライン",
+"Owner": "担当",
+"Overdue": "期限超過",
+"Cancel": "キャンセル",
+"Planned completion": "完了予定日",
 "Dates updated":"日付を更新しました","Start": "開始日", "Planned completion": "完了予定日", "Completed": "完了日", "Phase schedule": "フェーズ日程", "Start · Planned completion · Completed": "開始日 · 完了予定日 · 完了日", "Schedule updated": "日程を更新しました", "Overdue": "期限超過", "Shared work plan by roadmap phase, with start, planned completion and completed dates. Change the status from the list; select a task to edit it.": "ロードマップのフェーズ別に共有する作業計画です。開始日・完了予定日・完了日を管理します。一覧からステータスを変更し、タスクを選択すると編集できます。", "Points JRC and EDUROS need to agree, with start, planned completion and completed dates. Record the outcome once agreed.": "JRCとEDUROSが合意すべき事項です。開始日・完了予定日・完了日を管理し、合意したら結果を記録してください。", "Sign in as a project member to upload.": "アップロードするにはプロジェクトメンバーとしてログインしてください。", "Files are stored in the project’s private Supabase storage. Only project members can open them.": "ファイルはプロジェクト専用のSupabaseストレージに保存され、プロジェクトメンバーのみが開けます。", "Sign out": "ログアウト", "Not signed in": "未ログイン", "Send sign-in link": "ログインリンクを送信", "Sign in to the project room.": "プロジェクトルームにログインしてください。", "Enter your work e-mail and we will send you a sign-in link.": "業務用メールアドレスを入力すると、ログインリンクをお送りします。", "Could not load the project data. Check the connection settings and try again.": "プロジェクトデータを読み込めませんでした。接続設定を確認して再度お試しください。", "Sign in to see the project data.": "プロジェクトデータを見るにはログインしてください。", "Sign in as a project member to sign off or comment.": "承認やコメントにはプロジェクトメンバーとしてログインしてください。", "Ask KJ Engineering to add it.": "KJ Engineeringに追加を依頼してください。",
 
 "JRC × EDUROS · Joint project": "JRC × EDUROS · 共同プロジェクト",
@@ -1177,6 +1355,15 @@ a.visit:hover{background:var(--amber);color:#fff}
 
   const PH_JA={"Proof of concept": "概念実証（PoC）", "Full development": "本開発", "Launch": "サービス開始", "JAN-9301 release": "JAN-9301 発売"};
   const I18N_RX=[
+    [/^Discussion \((\d+)\)$/, (m,a)=>'議論（'+a+'）'],
+    [/^In (\d+) days$/, (m,a)=>'あと '+a+' 日'],
+    [/^(\d+) days ago$/, (m,a)=>a+' 日前'],
+    [/^(\d+) upcoming$/, (m,a)=>'予定 '+a],
+    [/^(\d+)\/(\d+) actions done$/, (m,a,b)=>'アクション '+a+'/'+b+' 完了'],
+    [/^Meeting (\d{4}-\d{2}-\d{2})$/, (m,a)=>'会議 '+a],
+    [/^Confirmed (.+)$/, (m,a)=>'確認 '+a],
+    [/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) (\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})(?:, (\d\d:\d\d) KST \/ JST)?$/, (m,w,d,mo,y,t)=>y+'年'+(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(mo)+1)+'月'+d+'日（'+({Sun:'日',Mon:'月',Tue:'火',Wed:'水',Thu:'木',Fri:'金',Sat:'土'})[w]+'）'+(t?' '+t+'（KST / JST）':'')],
+    [/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})$/, (m,mo,y)=>y+'年'+(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(mo)+1)+'月'],
     [/^Start (\d{4}-\d{2}-\d{2}|—)$/, (m,a)=>'開始 '+a],
     [/^Planned (\d{4}-\d{2}-\d{2}|—)$/, (m,a)=>'完了予定 '+a],
     [/^✓ Completed (.+)$/, (m,a)=>'✓ 完了 '+a],
@@ -1246,7 +1433,7 @@ a.visit:hover{background:var(--amber);color:#fff}
   // viewer's side (per-viewer convenience)
 
   // routing
-  const PROJECT_TABS=['overview','timeline','review','tasks','decisions','documents'];
+  const PROJECT_TABS=['overview','timeline','meetings','review','tasks','decisions','documents'];
   function route(){ const h=(location.hash||'').slice(1); S.tab=['home','proposal','classnk',...PROJECT_TABS].includes(h)?h:'home';
     const mode=PROJECT_TABS.includes(S.tab)?'project':S.tab;
     document.querySelectorAll('nav.tabs.main a').forEach(a=>{ if(a.dataset.main===mode) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
@@ -1281,6 +1468,7 @@ a.visit:hover{background:var(--amber);color:#fff}
     $('#cnt-tasks').textContent = S.tasks.length ? S.tasks.filter(t=>t.status!=='done').length+' open' : '–';
     $('#cnt-decisions').textContent = S.decisions.length ? S.decisions.filter(d=>d.status==='open').length+' open' : '–';
     $('#cnt-documents').textContent = S.docsLoaded ? String(S.docs.length) : '–';
+    { const up=S.meetings.filter(m=>m.status!=='cancelled'&&m.date&&m.date>=today()).length; $('#cnt-meetings').textContent = S.meetings.length ? (up?up+' upcoming':String(S.meetings.length)) : '–'; }
     renderBanner(); $('#banner').hidden = !PROJECT_TABS.includes(S.tab);
     if(S.tab==='home') renderHome();
     if(S.tab==='proposal') buildProposal();
@@ -1291,6 +1479,7 @@ a.visit:hover{background:var(--amber);color:#fff}
     if(S.tab==='decisions') renderDecisions();
     if(S.tab==='timeline') renderTimelineView();
     if(S.tab==='documents') renderDocsView();
+    if(S.tab==='meetings') renderMeetings();
     if(S.scrollTo && S.tab==='review'){ const k=S.scrollTo; S.scrollTo=null; requestAnimationFrame(()=>{ const el=document.querySelector('[data-toggle="'+k+'"]'); if(el) el.scrollIntoView({block:'center'}); }); }
   }
 
@@ -1318,10 +1507,12 @@ a.visit:hover{background:var(--amber);color:#fff}
         <a class="tile" href="#classnk"><span class="t1"><b>ClassNK guide</b><span>→</span></span><span class="fig">10 learning areas · 37 learning objects</span></a>
         <a class="tile" href="#overview"><span class="t1"><b>Project room</b><span>→</span></span><span class="fig">${both}/${n} approved · ${openT} open tasks</span></a>
       </div>
+      ${nextMeetingHtml()}
       <div class="panel"><div class="ptitle"><h2>Project timeline</h2><a href="#timeline">Open timeline →</a></div><div id="home-tl"></div></div>
       <div class="panel"><div class="ptitle"><h2>Documents</h2><a href="#documents">Manage documents →</a></div><div id="home-docs"></div></div>`;
     timelineInto($('#home-tl'), true);
     docsInto($('#home-docs'), true);
+    wireMeetLinks(v);
   }
 
   // ---------- timeline ----------
@@ -1449,11 +1640,12 @@ a.visit:hover{background:var(--amber);color:#fff}
     sec.filter(s=>s.jrc==='changes'||s.kj==='changes').forEach(s=>attn.push(`<div class="aitem"><span class="chip changes">Changes</span><div><a href="#review" data-open="${esc(s.id)}">${esc(s.no)}. ${esc(s.title)}</a></div></div>`));
     tasks.filter(t=>t.status==='review').forEach(t=>attn.push(`<div class="aitem"><span class="chip review">Review</span><div>${esc(t.title)} <span class="org ${esc(t.owner)}">${esc(ORGS[t.owner]||t.owner)}</span></div></div>`));
     tasks.filter(t=>t.status!=='done'&&t.due&&t.due<today()).forEach(t=>attn.push(`<div class="aitem"><span class="chip changes">Overdue</span><div>${esc(t.title)} <span class="mono">${esc(t.due)}</span></div></div>`));
+    S.meetings.forEach(m=>{ const need=meetNeeds(m); if(need) attn.push(`<div class="aitem"><span class="chip review">${esc(need)}</span><div><a href="#meetings" data-mopen="${esc(m.id)}" data-noi18n>${esc(m.title)}</a> <span class="mono">${esc(m.date)}</span></div></div>`); });
     S.decisions.filter(d=>d.status==='open').forEach(d=>attn.push(`<div class="aitem"><span class="chip open">Open</span><div><a href="#decisions">${esc(d.title)}</a></div></div>`));
 
     const recent=S.comments.slice().sort((a,b)=>(b.at||'').localeCompare(a.at||'')).slice(0,8);
 
-    v.innerHTML=`
+    v.innerHTML=`${nextMeetingHtml()}
       <div class="stats">
         <div class="stat"><span class="k">Proposal sections approved by both</span><span class="v">${both}<small> / ${n||0}</small></span>
           <div class="bar" aria-hidden="true"><i style="width:${pct(both,n)}%;background:var(--ok)"></i><i style="width:${pct(chg,n)}%;background:var(--warn)"></i></div>
@@ -1473,6 +1665,7 @@ a.visit:hover{background:var(--amber);color:#fff}
       </div>`;
     v.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',()=>{ S.open.add('sec:'+a.dataset.open); }));
     if(recent.length) paintComments($('#recent'), recent, true);
+    wireMeetLinks(v);
   }
 
   function memberOf(email){ return (S.members||[]).find(m=>(m.email||'').toLowerCase()===(email||'').toLowerCase()); }
@@ -1500,6 +1693,7 @@ a.visit:hover{background:var(--amber);color:#fff}
     const [k,id]=(ref||'').split('/');
     if(k==='sections'){ const s=S.sections.find(x=>x.id===id); return s?`§${s.no} ${s.title}`:'a section'; }
     if(k==='decisions'){ const d=S.decisions.find(x=>x.id===id); return d?d.title:'a decision'; }
+    if(k==='meetings'){ const m=S.meetings.find(x=>x.id===id); return m?'Meeting '+(m.date||''):'a meeting'; }
     return 'the project';
   }
 
@@ -1593,7 +1787,7 @@ a.visit:hover{background:var(--amber);color:#fff}
         const dis=!writable();
         body+=`<div class="trow${t.status==='done'?' done':''}">
           <div class="meta2"><select id="ts-${esc(t.id)}" data-status="${esc(t.id)}" aria-label="Status" ${dis?'disabled':''}>${Object.entries(TASK_STATUS).map(([k,l])=>`<option value="${k}"${t.status===k?' selected':''}>${l}</option>`).join('')}</select></div>
-          <div class="tt"><a href="#tasks" data-edit="${esc(t.id)}" style="color:inherit;text-decoration:none">${esc(t.title)}</a></div>
+          <div class="tt"><a href="#tasks" data-edit="${esc(t.id)}" style="color:inherit;text-decoration:none">${esc(t.title)}</a>${t.meetingId&&S.meetings.some(m=>m.id===t.meetingId)?` <a class="mlink" href="#meetings" data-mopen="${esc(t.meetingId)}">Meeting ${esc((S.meetings.find(m=>m.id===t.meetingId)||{}).date||'')}</a>`:''}</div>
           <div class="meta2"><span class="org ${esc(t.owner)}">${esc(ORGS[t.owner]||t.owner)}</span></div>
           <div class="meta2">${dis?`<span class="dates"><span>Start ${esc(t.start||'—')}</span><span class="${late?'late':''}">Planned ${esc(t.due||'—')}</span>${t.doneOn?`<span class="done">✓ Completed ${esc(t.doneOn)}</span>`:''}</span>`:`<span class="dates">${t.doneOn?`<span class="done">✓ Completed</span>`:late?'<span class="late">Overdue</span>':''}</span>`}</div>
           <div>${S.confirmDel===t.id?`<span class="confirm"><button class="btn warn" data-del="${esc(t.id)}">Delete</button><button class="btn ghost" data-nodel>Keep</button></span>`
@@ -1605,6 +1799,7 @@ a.visit:hover{background:var(--amber);color:#fff}
     const empty=!S.tasks.length?`<div style="padding:16px">${loadingOrEmpty('tasks','<div class="empty">No tasks yet. Add the first one below.</div>')}</div>`:'';
     v.innerHTML=tb+`<div class="rows">${empty||body}${writable()?taskForm(null):''}</div>`;
     v.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{ S.filter=b.dataset.filter; render(); }));
+    wireMeetLinks(v);
     v.querySelectorAll('[data-tdate]').forEach(inp=>inp.addEventListener('change',()=>{ const t=S.tasks.find(x=>x.id===inp.dataset.tdate); const f={}; f[inp.dataset.tk]=inp.value||'';
       if(inp.dataset.tk==='doneOn'){ if(inp.value) f.status='done'; else if(t && t.status==='done') f.status='doing'; }
       write(()=>api.updTask(inp.dataset.tdate,f),'Dates updated'); }));
@@ -1661,27 +1856,187 @@ a.visit:hover{background:var(--amber);color:#fff}
   }
 
 
+  // ---------- meetings: agenda, attendees, minutes, confirmation and follow-up actions ----------
+  const MEET_STATUS={planned:'Planned', held:'Held', cancelled:'Cancelled'};
+  const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  function fmtMeetDay(iso){ if(!iso) return 'Date to be set'; const d=toLocal(iso); return `${WD[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`; }
+  function fmtMeet(m){ return fmtMeetDay(m.date)+(m.date&&m.time?`, ${m.time} KST / JST`:''); }
+  function daysTo(iso){ if(!iso) return null; const a=toLocal(today()), b=toLocal(iso); return Math.round((b-a)/86400000); }
+  function relLabel(iso){ const n=daysTo(iso); if(n===null) return ''; if(n===0) return 'Today'; if(n===1) return 'Tomorrow'; if(n>1) return `In ${n} days`; if(n===-1) return 'Yesterday'; return `${-n} days ago`; }
+  const meetActions = id => S.tasks.filter(t=>t.meetingId===id);
+  function sortedMeetings(){ const t=today();
+    const up=S.meetings.filter(m=>m.date&&m.date>=t).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+    const past=S.meetings.filter(m=>!m.date||m.date<t).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+    return up.concat(past); }
+  function nextMeeting(){ const t=today(); return S.meetings.filter(m=>m.status!=='cancelled'&&m.date&&m.date>=t).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0]||null; }
+  function meetNeeds(m){ // what a meeting still needs, for the overview
+    if(m.status==='cancelled') return '';
+    if(m.date && m.date<today() && !(m.minutes||'').trim()) return 'Record minutes';
+    if((m.minutes||'').trim() && !(m.jrcOk&&m.kjOk)) return 'Confirm minutes';
+    return ''; }
+  function nextMeetingHtml(){ const m=nextMeeting(); if(!m) return '';
+    return `<a class="nextm" href="#meetings" data-mopen="${esc(m.id)}"><span class="k">Next meeting</span><b data-noi18n>${esc(m.title)}</b><span class="mono">${esc(fmtMeet(m))}</span><span class="chip open">${esc(relLabel(m.date))}</span><span class="go">Open →</span></a>`; }
+  function wireMeetLinks(root){ root.querySelectorAll('[data-mopen]').forEach(a=>a.addEventListener('click',()=>{ S.open.add('mtg:'+a.dataset.mopen); S.scrollMeet=a.dataset.mopen; })); }
+
+  function minutesText(m){
+    const L=[]; const acts=meetActions(m.id);
+    L.push(m.title||'Meeting', '='.repeat(Math.min(60,(m.title||'Meeting').length)));
+    L.push('Date: '+fmtMeet(m), 'Place: '+(m.place||'To be confirmed'), 'Status: '+(MEET_STATUS[m.status]||m.status));
+    L.push('Attendees, JRC: '+(m.jrcAtt||'—').replace(/\n+/g,', '), 'Attendees, KJ Engineering / EDUROS: '+(m.kjAtt||'—').replace(/\n+/g,', '));
+    L.push('Minutes confirmed by JRC: '+(m.jrcOk?fmtTime(m.jrcOk):'not yet')+' · by KJ / EDUROS: '+(m.kjOk?fmtTime(m.kjOk):'not yet'));
+    L.push('', 'AGENDA', (m.agenda||'—').trim(), '', 'MINUTES', (m.minutes||'Not recorded yet.').trim(), '', 'FOLLOW-UP ACTIONS');
+    if(!acts.length) L.push('None');
+    acts.forEach((a,i)=>L.push(`${i+1}. [${ORGS[a.owner]||a.owner}] ${a.title} · planned ${a.due||'—'} · ${TASK_STATUS[a.status]||a.status}${a.doneOn?' '+a.doneOn:''}`));
+    return L.join('\n');
+  }
+  async function copyText(txt){
+    try{ await navigator.clipboard.writeText(txt); toast('Minutes copied'); }
+    catch(e){ const ta=document.createElement('textarea'); ta.value=txt; ta.style.cssText='position:fixed;top:-1000px'; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); toast('Minutes copied'); }catch(_){ toast('Could not copy. Use Download instead.'); } ta.remove(); }
+  }
+  function downloadText(name, txt){ const url=URL.createObjectURL(new Blob(['﻿'+txt],{type:'text/plain;charset=utf-8'})); const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),30000); }
+
+  function meetForm(m){
+    const id=m.id, x=S.mdraft[id]||m;
+    const f=(k,l,type,ph)=>`<label>${l}<input type="${type}" id="mf-${esc(id)}-${k}" name="${k}" value="${esc(x[k]||'')}"${ph?` placeholder="${esc(ph)}"`:''}></label>`;
+    const ta=(k,l,ph,rows)=>`<label class="wide">${l}<textarea id="mf-${esc(id)}-${k}" name="${k}" rows="${rows}" placeholder="${esc(ph)}">${esc(x[k]||'')}</textarea></label>`;
+    return `<form class="mform" data-mform="${esc(id)}">
+      <label class="wide">Meeting title<input type="text" id="mf-${esc(id)}-title" name="title" value="${esc(x.title||'')}" required></label>
+      ${f('date','Date','date')}${f('time','Time (KST / JST)','time')}${f('place','Place or link','text','e.g. JRC Tokyo office, or online')}
+      ${ta('jrcAtt','JRC attendees','One name per line',3)}${ta('kjAtt','KJ Engineering / EDUROS attendees','One name per line',3)}
+      ${ta('agenda','Agenda','1. …',6)}${ta('minutes','Minutes','What was discussed and agreed, point by point',10)}
+      ${(m.jrcOk||m.kjOk)?'<p class="small muted wide" style="margin:0">Changing the agenda or minutes clears both confirmations, so each side confirms the final text.</p>':''}
+      <div class="btns wide"><button type="button" class="btn ghost" data-mcancel>Cancel</button><button class="btn primary" type="submit">Save meeting</button></div>
+    </form>`;
+  }
+
+  function meetCard(m){
+    const open=S.open.has('mtg:'+m.id), dis=!writable(), edit=S.editing==='mtg:'+m.id;
+    const acts=meetActions(m.id), done=acts.filter(a=>a.status==='done').length, ref='meetings/'+m.id, nC=commentsFor(ref).length;
+    const up=m.date&&m.date>=today()&&m.status!=='cancelled';
+    const d=m.date?toLocal(m.date):null;
+    const conf=m.jrcOk&&m.kjOk?'<span class="chip done">Minutes confirmed</span>':(m.jrcOk||m.kjOk)?'<span class="chip review">Confirmed by one side</span>':((m.minutes||'').trim()?'<span class="chip">Minutes not confirmed</span>':'');
+    const head=`<button class="mhead" data-toggle="mtg:${esc(m.id)}" aria-expanded="${open}">
+        <span class="mdate${up?' up':''}">${d?`<b>${d.getDate()}</b><span>${MON[d.getMonth()]} ${d.getFullYear()}</span>`:'<b>—</b><span>No date</span>'}</span>
+        <span class="mt"><span class="ttl" data-noi18n>${esc(m.title)}</span><span class="sub"><span>${esc(fmtMeet(m))}</span>${m.place?` · <span data-noi18n>${esc(m.place)}</span>`:''}</span></span>
+        <span class="mchips"><span class="chip ${m.status==='held'?'done':m.status==='cancelled'?'deferred':'open'}">${esc(MEET_STATUS[m.status]||m.status)}</span>${up?`<span class="chip open">${esc(relLabel(m.date))}</span>`:''}${conf}<span class="mono muted">${acts.length?`${done}/${acts.length} actions done`:'No actions yet'}</span></span>
+        <span class="caret" aria-hidden="true"></span></button>`;
+    if(!open) return `<div class="mcard${up?' up':''}" id="mtg-${esc(m.id)}">${head}</div>`;
+
+    const view=`<div class="mgrid">
+        <div class="mf"><span class="k">Date and time</span><span>${esc(fmtMeet(m))}</span></div>
+        <div class="mf"><span class="k">Place</span><span data-noi18n>${esc(m.place||'')||'<span class="muted">To be confirmed</span>'}</span></div>
+        <div class="mf"><span class="k">Status</span>${dis?`<span>${esc(MEET_STATUS[m.status])}</span>`:`<select id="ms-${esc(m.id)}" data-mstatus="${esc(m.id)}" aria-label="Meeting status">${Object.entries(MEET_STATUS).map(([k,l])=>`<option value="${k}"${m.status===k?' selected':''}>${l}</option>`).join('')}</select>`}</div>
+        <div class="mf"><span class="k">JRC attendees</span><span class="pre" data-noi18n>${esc(m.jrcAtt||'—')}</span></div>
+        <div class="mf"><span class="k">KJ Engineering / EDUROS attendees</span><span class="pre" data-noi18n>${esc(m.kjAtt||'—')}</span></div>
+      </div>
+      <div class="mtext">
+        <div><h3>Agenda</h3><div class="pre doc2" data-noi18n>${esc(m.agenda||'')||'<span class="muted">No agenda yet.</span>'}</div></div>
+        <div><h3>Minutes</h3><div class="pre doc2" data-noi18n>${esc(m.minutes||'')||'<span class="muted">No minutes recorded yet. Select “Edit meeting and minutes” during or after the meeting.</span>'}</div></div>
+      </div>
+      <div class="btns">${dis?'':`<button class="btn primary" type="button" data-medit="${esc(m.id)}">Edit meeting and minutes</button>`}
+        <button class="btn" type="button" data-mcopy="${esc(m.id)}">Copy minutes</button><button class="btn" type="button" data-mdl="${esc(m.id)}">Download .txt</button>
+        ${dis?'':(S.confirmDel==='mtg:'+m.id?`<span class="confirm"><span class="small">Delete this meeting? Its actions stay in Tasks.</span><button class="btn warn" type="button" data-mdel="${esc(m.id)}">Delete</button><button class="btn ghost" type="button" data-nodel>Keep</button></span>`:`<button class="btn ghost" type="button" data-maskdel="${esc(m.id)}">Delete meeting</button>`)}</div>`;
+
+    const actRows=acts.map(a=>{ const late=a.status!=='done'&&a.due&&a.due<today();
+      return `<div class="arow${a.status==='done'?' done':''}">
+        <select id="as-${esc(a.id)}" data-status="${esc(a.id)}" aria-label="Status" ${dis?'disabled':''}>${Object.entries(TASK_STATUS).map(([k,l])=>`<option value="${k}"${a.status===k?' selected':''}>${l}</option>`).join('')}</select>
+        <span class="tt" data-noi18n>${esc(a.title)}</span><span class="org ${esc(a.owner)}">${esc(ORGS[a.owner]||a.owner)}</span>
+        ${dis?`<span class="mono${late?' late':''}">${esc(a.due||'—')}</span>`:`<label class="adue">Planned completion<input type="date" id="ad-${esc(a.id)}" data-tdate="${esc(a.id)}" data-tk="due" value="${esc(a.due||'')}"></label>`}
+        ${a.doneOn?`<span class="mono" style="color:var(--ok)">✓ ${esc(a.doneOn)}</span>`:late?'<span class="mono late">Overdue</span>':'<span></span>'}</div>`; }).join('');
+    const addAct=dis?'':`<form class="aform" data-aform="${esc(m.id)}">
+        <label class="wide">New action<input type="text" id="af-${esc(m.id)}-title" name="title" placeholder="What needs to happen after this meeting" required></label>
+        <label>Owner<select id="af-${esc(m.id)}-owner" name="owner">${Object.entries(ORGS).map(([k,l])=>`<option value="${k}"${k==='joint'?' selected':''}>${esc(l)}</option>`).join('')}</select></label>
+        <label>Planned completion<input type="date" id="af-${esc(m.id)}-due" name="due"></label>
+        <button class="btn primary" type="submit">Add action</button></form>`;
+
+    const so=k=>{ const at=m[k+'Ok'], mine=S.org===k, has=(m.minutes||'').trim();
+      return `<div class="so"><div class="top"><span class="org ${k}">${esc(ORGS[k])}</span><span class="chip ${at?'done':''}">${at?'Confirmed':'Not confirmed'}</span></div>
+        <span class="small muted">${at?'Confirmed '+esc(fmtTime(at)):(has?'Waiting for confirmation':'Record the minutes first')}</span>
+        ${mine&&!dis?`<div class="btns">${at?`<button class="btn ghost" type="button" data-mconf="${esc(m.id)}" data-v="0">Withdraw confirmation</button>`:`<button class="btn ok" type="button" data-mconf="${esc(m.id)}" data-v="1" ${has?'':'disabled'}>Confirm minutes</button>`}</div>`:''}</div>`; };
+
+    return `<div class="mcard open${up?' up':''}" id="mtg-${esc(m.id)}">${head}<div class="mbody">
+      ${edit?meetForm(m):view}
+      <div class="msec"><div class="ptitle"><h3>Follow-up actions</h3><a href="#tasks">All tasks →</a></div>
+        <p class="small muted" style="margin:0">Each action is also listed in Tasks under the current phase, so it is tracked to completion.</p>
+        <div class="alist2">${actRows||'<div class="empty" style="padding:4px 0">No follow-up actions yet.</div>'}</div>${addAct}</div>
+      <div class="msec"><h3>Minutes confirmation</h3><div class="signoff">${so('jrc')}${so('kj')}</div></div>
+      <div class="msec"><h3>Discussion (${nC})</h3>${threadHtml(ref)}</div>
+    </div></div>`;
+  }
+
+  function renderMeetings(){
+    const v=$('#v-meetings'); const dis=!writable();
+    const head=`<div class="toolbar"><div><h2>Meetings</h2><p class="small muted" style="margin:4px 0 0;max-width:80ch">Meetings between JRC and KJ Engineering / EDUROS: agenda, attendees, minutes and follow-up actions. Both sides confirm the minutes, and every follow-up action is tracked in Tasks.</p></div>
+      ${dis?'':`<button class="btn${S.mNew?' ghost':' primary'}" type="button" data-mnew>${S.mNew?'Close':'New meeting'}</button>`}</div>`;
+    const nf=S.mNew&&!dis?`<form class="panel mform" data-mnewform>
+        <label class="wide">Meeting title<input type="text" id="mn-title" name="title" placeholder="e.g. PoC review with the JRC training team" required></label>
+        <label>Date<input type="date" id="mn-date" name="date" required></label><label>Time (KST / JST)<input type="time" id="mn-time" name="time"></label>
+        <label>Place or link<input type="text" id="mn-place" name="place" placeholder="e.g. online"></label>
+        <div class="btns wide"><button class="btn primary" type="submit">Add meeting</button></div></form>`:'';
+    const list=sortedMeetings();
+    const body=list.length?`<div class="mlist">${list.map(meetCard).join('')}</div>`:`<div class="panel">${loadingOrEmpty('meetings','<div class="empty">No meetings yet. Add the first one with “New meeting”.</div>')}</div>`;
+    v.innerHTML=head+nf+body;
+    v.querySelectorAll('[data-mnew]').forEach(b=>b.addEventListener('click',()=>{ S.mNew=!S.mNew; render(); }));
+    const nfm=v.querySelector('[data-mnewform]'); if(nfm) nfm.addEventListener('submit',async e=>{ e.preventDefault(); const d=Object.fromEntries(new FormData(nfm).entries());
+      d.title=(d.title||'').trim(); if(!d.title||!d.date){ toast('Give the meeting a title and a date.'); return; }
+      const rec={title:d.title,date:d.date,time:d.time||'',place:(d.place||'').trim(),jrcAtt:'',kjAtt:'',agenda:'',minutes:'',status:'planned',jrcOk:'',kjOk:''};
+      if(await write(()=>api.addMeeting(rec),'Meeting added')){ S.mNew=false; render(); } });
+    v.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.toggle; S.open.has(k)?S.open.delete(k):S.open.add(k); render(); }));
+    v.querySelectorAll('[data-mstatus]').forEach(sel=>sel.addEventListener('change',()=>write(()=>api.updMeeting(sel.dataset.mstatus,{status:sel.value}),'Meeting updated')));
+    v.querySelectorAll('[data-medit]').forEach(b=>b.addEventListener('click',()=>{ S.editing='mtg:'+b.dataset.medit; render(); const t=$('#mf-'+b.dataset.medit+'-minutes'); if(t) t.focus(); }));
+    v.querySelectorAll('[data-mcancel]').forEach(b=>b.addEventListener('click',()=>{ const id=(S.editing||'').slice(4); delete S.mdraft[id]; S.editing=null; render(); }));
+    v.querySelectorAll('[data-mform]').forEach(fm=>{
+      const id=fm.dataset.mform;
+      fm.addEventListener('input',()=>{ S.mdraft[id]=Object.fromEntries(new FormData(fm).entries()); });
+      fm.addEventListener('submit',async e=>{ e.preventDefault(); const m=S.meetings.find(x=>x.id===id); if(!m) return;
+        const d=Object.fromEntries(new FormData(fm).entries()); const t=(d.title||'').trim(); if(!t){ toast('Give the meeting a title.'); return; }
+        const f={title:t,date:d.date||'',time:d.time||'',place:(d.place||'').trim(),jrcAtt:(d.jrcAtt||'').trim(),kjAtt:(d.kjAtt||'').trim(),agenda:(d.agenda||'').replace(/\s+$/,''),minutes:(d.minutes||'').replace(/\s+$/,'')};
+        const textChanged=f.agenda!==(m.agenda||'')||f.minutes!==(m.minutes||'');
+        if(textChanged && (m.jrcOk||m.kjOk)){ f.jrcOk=''; f.kjOk=''; }
+        if(f.minutes && m.status==='planned' && f.date && f.date<=today()) f.status='held';
+        if(await write(()=>api.updMeeting(id,f), textChanged&&(m.jrcOk||m.kjOk)?'Meeting saved · confirmations cleared':'Meeting saved')){ delete S.mdraft[id]; S.editing=null; render(); } }); });
+    v.querySelectorAll('[data-mconf]').forEach(b=>b.addEventListener('click',async()=>{ b.disabled=true; await write(()=>api.confirmMinutes(b.dataset.mconf, b.dataset.v==='1'), b.dataset.v==='1'?'Minutes confirmed':'Confirmation withdrawn'); }));
+    v.querySelectorAll('[data-mcopy]').forEach(b=>b.addEventListener('click',()=>{ const m=S.meetings.find(x=>x.id===b.dataset.mcopy); if(m) copyText(minutesText(m)); }));
+    v.querySelectorAll('[data-mdl]').forEach(b=>b.addEventListener('click',()=>{ const m=S.meetings.find(x=>x.id===b.dataset.mdl); if(m) downloadText(`JRC-meeting-${m.date||'undated'}.txt`, minutesText(m)); }));
+    v.querySelectorAll('[data-maskdel]').forEach(b=>b.addEventListener('click',()=>{ S.confirmDel='mtg:'+b.dataset.maskdel; render(); }));
+    v.querySelectorAll('[data-nodel]').forEach(b=>b.addEventListener('click',()=>{ S.confirmDel=null; render(); }));
+    v.querySelectorAll('[data-mdel]').forEach(b=>b.addEventListener('click',async()=>{ const id=b.dataset.mdel; S.confirmDel=null; S.open.delete('mtg:'+id); await write(()=>api.delMeeting(id),'Meeting deleted'); render(); }));
+    // follow-up actions are tasks linked to the meeting
+    v.querySelectorAll('[data-status]').forEach(sel=>sel.addEventListener('change',()=>{ const t=S.tasks.find(x=>x.id===sel.dataset.status); const f={status:sel.value};
+      if(sel.value==='done' && t && !t.doneOn) f.doneOn=today(); if(sel.value!=='done' && t && t.doneOn) f.doneOn='';
+      write(()=>api.updTask(sel.dataset.status,f),'Status updated'); }));
+    v.querySelectorAll('[data-tdate]').forEach(inp=>inp.addEventListener('change',()=>{ write(()=>api.updTask(inp.dataset.tdate,{due:inp.value||''}),'Dates updated'); }));
+    v.querySelectorAll('[data-aform]').forEach(fm=>fm.addEventListener('submit',async e=>{ e.preventDefault(); const d=Object.fromEntries(new FormData(fm).entries());
+      d.title=(d.title||'').trim(); if(!d.title){ toast('Describe the action first.'); return; }
+      if(await write(()=>api.addTask({title:d.title,owner:d.owner,phase:currentPhase(),start:'',due:d.due||'',doneOn:'',meetingId:fm.dataset.aform}),'Action added')) render(); }));
+    wireThreads(v);
+    if(S.scrollMeet){ const id=S.scrollMeet; S.scrollMeet=null; requestAnimationFrame(()=>{ const el=document.getElementById('mtg-'+id); if(el) el.scrollIntoView({block:'start'}); }); }
+  }
+
   // ================= Supabase backend (used when JRC_CONFIG has url + anonKey) =================
   const CFG = window.JRC_CONFIG || {};
   const MODE = (CFG.url && CFG.anonKey && window.supabase) ? 'supabase' : 'local';
   let sb = null;
   const nz = v => (v===''||v===undefined) ? null : v;
   const TO_DB = {
-    tasks:{start:'start_date', due:'due', doneOn:'done_date', order:'sort'},
+    tasks:{start:'start_date', due:'due', doneOn:'done_date', order:'sort', meetingId:'meeting_id'},
+    meetings:{date:'meet_date', time:'meet_time', jrcAtt:'jrc_attendees', kjAtt:'kj_attendees', jrcOk:'jrc_ok', kjOk:'kj_ok'},
     decisions:{start:'start_date', due:'due_date', doneOn:'done_date'},
     phases:{start:'start_date', end:'due_date', done:'done_date'},
   };
-  const DATE_KEYS = new Set(['start_date','due','due_date','done_date']);
+  const DATE_KEYS = new Set(['start_date','due','due_date','done_date','meet_date','meet_time','meeting_id','jrc_ok','kj_ok']);
   function toDb(table, f){ const o={}; Object.entries(f).forEach(([k,v])=>{ const dk=(TO_DB[table]||{})[k]||k; o[dk]=DATE_KEYS.has(dk)?nz(v):v; }); return o; }
   const MAP = {
     sections:r=>({id:r.id,no:r.no,title:r.title,anchor:r.anchor,summary:r.summary,jrc:r.jrc_status,kj:r.kj_status,jrcAt:r.jrc_at,kjAt:r.kj_at}),
-    tasks:r=>({id:r.id,title:r.title,owner:r.owner,phase:r.phase,status:r.status,start:r.start_date||'',due:r.due||'',doneOn:r.done_date||'',order:r.sort}),
+    tasks:r=>({id:r.id,title:r.title,owner:r.owner,phase:r.phase,status:r.status,start:r.start_date||'',due:r.due||'',doneOn:r.done_date||'',order:r.sort,meetingId:r.meeting_id||''}),
+    meetings:r=>({id:r.id,title:r.title,date:r.meet_date||'',time:(r.meet_time||'').slice(0,5),place:r.place||'',jrcAtt:r.jrc_attendees||'',kjAtt:r.kj_attendees||'',agenda:r.agenda||'',minutes:r.minutes||'',status:r.status||'planned',jrcOk:r.jrc_ok||'',kjOk:r.kj_ok||''}),
     decisions:r=>({id:r.id,no:r.no,title:r.title,context:r.context,options:Array.isArray(r.options)?r.options:[],status:r.status,outcome:r.outcome||'',start:r.start_date||'',due:r.due_date||'',doneOn:r.done_date||''}),
     comments:r=>{ const m=memberOf(r.author_email); return {id:r.id,ref:r.ref,body:r.body,org:r.org,author:(m&&m.name)||r.author_email,at:r.created_at}; },
     phases:r=>({id:r.id,name:r.name,sort:r.sort,start:r.start_date||'',end:r.due_date||'',done:r.done_date||''}),
     documents:r=>({id:r.id,cat:r.cat,name:r.name,size:r.size,type:r.mime,path:r.path,org:r.org,author:r.author_email,at:r.created_at}),
   };
-  const ORDER = {sections:'no',tasks:'sort',decisions:'no',comments:'created_at',phases:'sort',documents:'created_at',doc_status:'cat'};
+  const ORDER = {meetings:'meet_date',sections:'no',tasks:'sort',decisions:'no',comments:'created_at',phases:'sort',documents:'created_at',doc_status:'cat'};
   async function run(p, expectRows){ const {data,error}=await p; if(error) throw error; if(expectRows && (!data || !data.length)) throw {code:'norows'}; return data; }
   async function sbLoad(name){
     const {data,error}=await sb.from(name).select('*').order(ORDER[name]);
@@ -1697,7 +2052,11 @@ a.visit:hover{background:var(--amber);color:#fff}
     setDocStatus:(cat,st)=>run(sb.from('doc_status').upsert({cat,status:st}).select('cat'),true),
     sign:(id,v)=>run(sb.from('sections').update({[S.org+'_status']:v}).eq('id',id).select('id'),true),
     addComment:(ref,body)=>run(sb.from('comments').insert({ref, body, org:S.org})),
-    addTask:d=>run(sb.from('tasks').insert(toDb('tasks',{title:d.title, owner:d.owner, phase:d.phase, start:d.start||'', due:d.due||'', doneOn:d.doneOn||'', status:d.doneOn?'done':'todo'}))),
+    addTask:d=>run(sb.from('tasks').insert(toDb('tasks',{title:d.title, owner:d.owner, phase:d.phase, start:d.start||'', due:d.due||'', doneOn:d.doneOn||'', status:d.doneOn?'done':'todo', meetingId:d.meetingId||''}))),
+    addMeeting:d=>run(sb.from('meetings').insert(toDb('meetings',d))),
+    updMeeting:(id,f)=>run(sb.from('meetings').update(toDb('meetings',f)).eq('id',id).select('id'),true),
+    delMeeting:id=>run(sb.from('meetings').delete().eq('id',id).select('id'),true),
+    confirmMinutes:(id,on)=>run(sb.from('meetings').update({[S.org+'_ok']:on?new Date().toISOString():null}).eq('id',id).select('id'),true),
     updTask:(id,f)=>run(sb.from('tasks').update(toDb('tasks',f)).eq('id',id).select('id'),true),
     delTask:id=>run(sb.from('tasks').delete().eq('id',id).select('id'),true),
     updDec:(id,f)=>run(sb.from('decisions').update(toDb('decisions',f)).eq('id',id).select('id'),true),
@@ -1747,7 +2106,7 @@ a.visit:hover{background:var(--amber);color:#fff}
     w.textContent=S.member?((S.member.name||S.email)+' · '+(ORGS[S.member.org]||'')):(S.email||'Not signed in');
     o.hidden=!S.session;
   }
-  const SB_TABLES=['sections','tasks','decisions','comments','phases','documents','doc_status'];
+  const SB_TABLES=['sections','tasks','decisions','comments','phases','documents','doc_status','meetings'];
   async function setSession(session){
     const uid=session&&session.user?session.user.id:null;
     if(S.started && uid===S.uid) return;
@@ -1765,7 +2124,7 @@ a.visit:hover{background:var(--amber);color:#fff}
   async function initSupabase(){
     sb=window.supabase.createClient(CFG.url, CFG.anonKey);
     ['orgSeg','asLabel','resetBox'].forEach(id=>{ const e=$('#'+id); if(e) e.hidden=true; });
-    S.sections=[]; S.tasks=[]; S.decisions=[]; S.comments=[]; S.docs=[]; S.docStatus={proposal:'none',nda:'none',contract:'none'};
+    S.sections=[]; S.tasks=[]; S.decisions=[]; S.comments=[]; S.meetings=[]; S.docs=[]; S.docStatus={proposal:'none',nda:'none',contract:'none'};
     $('#signout').addEventListener('click',async()=>{ await sb.auth.signOut(); location.reload(); });
     sb.auth.onAuthStateChange((ev,session)=>{ setTimeout(()=>setSession(session),0); });
     const {data}=await sb.auth.getSession(); await setSession(data.session);
@@ -1776,7 +2135,7 @@ a.visit:hover{background:var(--amber);color:#fff}
   const deleteDoc=id=>MODE==='supabase'?deleteDocSb(id):deleteDocLocal(id);
 
   // ---------- data (local demo) ----------
-  const SEED = {"sections": [{"id": "s02", "no": 2, "title": "Executive Summary", "anchor": "s2", "summary": "Godot 4 simulation core with no licence fees; JAN-9301 added to the existing EDUROS platform; the proven 13-stage, 840-min course carried over; ready before the 2028 product release.", "jrc": "pending", "kj": "pending"}, {"id": "s03", "no": 3, "title": "Our Partnership Track Record", "anchor": "s3", "summary": "20+ years as JRC's official agent in Korea, ECDIS curriculum co-developed with JRC HQ in 2013, JAN-901B and JAN-9201 courses on EDUROS today.", "jrc": "pending", "kj": "pending"}, {"id": "s04", "no": 4, "title": "References: Training Delivered to Date", "anchor": "sref", "summary": "Course Types A–E: 14,034 training records in total (JAN-901B series 3,645, JAN-9201 series 10,389).", "jrc": "pending", "kj": "pending"}, {"id": "s05", "no": 5, "title": "Why a New Training Format for JAN-9301", "anchor": "s4", "summary": "From Windows-only apps with large installers and e-mailed accounts to web, PC and tablet access with a one-time install on first web access, self-service accounts, natural voice narration and skill-level records.", "jrc": "pending", "kj": "pending"}, {"id": "s06", "no": 6, "title": "From the Course Outline to the Platform", "anchor": "s5", "summary": "Lecture 320, demonstration 210, exercise 220 and MCQ 90 minutes mapped to online lessons, guided demonstrations, scored CBT exercises and an online MCQ test.", "jrc": "pending", "kj": "pending"}, {"id": "s07", "no": 7, "title": "Course Outline & Timetable: 840 Minutes", "anchor": "s6", "summary": "Current JRC ECDIS course outline (Rev. 0.0) with 13 learning stages, carried over to JAN-9301 with stage content updated to JAN-9301 functions. See the ClassNK guide for how the stages cover the 10 NK learning areas.", "jrc": "pending", "kj": "pending"}, {"id": "s08", "no": 8, "title": "Technology: Godot 4", "anchor": "s7", "summary": "Open-source engine (MIT licence) for a 2D CBT JAN-9301 screen replica; delivered by web access with one-time install, Windows PC and tablet; records kept in the existing EDUROS LMS.", "jrc": "pending", "kj": "pending"}, {"id": "s09", "no": 9, "title": "One Platform for All JRC ECDIS Series", "anchor": "s8", "summary": "JAN-901B, JAN-9201 and JAN-9301 on eduros.com with one pattern: one account and training history, the same course and certificate steps, one place to manage records and certificates, and a new model added as a series rather than a new system.", "jrc": "pending", "kj": "pending"}, {"id": "s10", "no": 10, "title": "Learning Records & Certification", "anchor": "s9", "summary": "Trainee results flow to the EDUROS LMS and certificate; example assessed actions for stages 5, 6, 7 and 11; results kept offline and synced when connected.", "jrc": "pending", "kj": "pending"}, {"id": "s11", "no": 11, "title": "Certificate Issuance Procedure", "anchor": "scert", "summary": "Log in, contents learning, complete, test, pass, user verification (interview, guarantee letter), pass, JRC TST certificate issue.", "jrc": "pending", "kj": "pending"}, {"id": "s12", "no": 12, "title": "Roadmap 2026 – 2028", "anchor": "s10", "summary": "PoC Q4 2026 – Q1 2027 (Stage 5 Route planning), full development H1 2027, launch H2 2027, JAN-9301 release 2028.", "jrc": "pending", "kj": "pending"}, {"id": "s13", "no": 13, "title": "Under Review: Cyber Security (IACS UR E26/E27)", "anchor": "sreview", "summary": "Not part of the type-specific syllabus. Options: A not included, B separate optional module on EDUROS, C add later if JRC confirms operator-level procedures.", "jrc": "pending", "kj": "pending"}, {"id": "s14", "no": 14, "title": "Roles & Points to Agree", "anchor": "s11", "summary": "What JRC provides (software, emulator, UI specifications and assets, technical review, co-branding) and what EDUROS / KJ Engineering provides (development, platform, instructors, updates).", "jrc": "pending", "kj": "pending"}], "tasks": [{"id": "t01", "title": "Kick-off meeting with the JRC training team", "owner": "joint", "phase": "poc", "due": "", "order": 1, "status": "todo"}, {"id": "t02", "title": "Agree PoC scope (Stage 5 Route planning) and review schedule", "owner": "joint", "phase": "poc", "due": "", "order": 2, "status": "todo"}, {"id": "t03", "title": "Share JAN-9301 software, emulator and UI specifications", "owner": "jrc", "phase": "poc", "due": "", "order": 3, "status": "todo"}, {"id": "t04", "title": "Provide JAN-9301 screen designs, icons and UI assets", "owner": "jrc", "phase": "poc", "due": "", "order": 4, "status": "todo"}, {"id": "t05", "title": "Build Stage 5 Route planning PoC (2D CBT, Godot 4) on web and PC", "owner": "kj", "phase": "poc", "due": "", "order": 5, "status": "todo"}, {"id": "t06", "title": "Joint PoC review before end of Q1 2027", "owner": "joint", "phase": "poc", "due": "2027-03-31", "order": 6, "status": "todo"}, {"id": "t07", "title": "Develop all 13 stages as 2D CBT", "owner": "kj", "phase": "dev", "due": "", "order": 1, "status": "todo"}, {"id": "t08", "title": "Build the JAN-9301 MCQ question bank", "owner": "kj", "phase": "dev", "due": "", "order": 2, "status": "todo"}, {"id": "t09", "title": "Natural multilingual voice narration", "owner": "kj", "phase": "dev", "due": "", "order": 3, "status": "todo"}, {"id": "t10", "title": "Add JAN-9301 series to the EDUROS LMS (self-service account and install, certificate type)", "owner": "kj", "phase": "dev", "due": "", "order": 4, "status": "todo"}, {"id": "t11", "title": "Technical review of content and scenarios", "owner": "jrc", "phase": "dev", "due": "", "order": 5, "status": "todo"}, {"id": "t12", "title": "Confirm ClassNK learning-area coverage for JAN-9301 (areas a–j)", "owner": "joint", "phase": "dev", "due": "", "order": 6, "status": "todo"}, {"id": "t13", "title": "Launch the online service on EDUROS", "owner": "kj", "phase": "launch", "due": "", "order": 1, "status": "todo"}, {"id": "t14", "title": "Pilot with training centres and fleets", "owner": "joint", "phase": "launch", "due": "", "order": 2, "status": "todo"}, {"id": "t15", "title": "Co-branding and promotion to JRC customers", "owner": "jrc", "phase": "launch", "due": "", "order": 3, "status": "todo"}, {"id": "t16", "title": "Align content with the final JAN-9301 software", "owner": "joint", "phase": "release", "due": "", "order": 1, "status": "todo"}, {"id": "t17", "title": "Global roll-out and updates aligned with JRC software releases", "owner": "joint", "phase": "release", "due": "", "order": 2, "status": "todo"}], "decisions": [{"id": "d1", "no": 1, "title": "PoC scope and review schedule", "context": "Proposed PoC: Stage 5 Route planning (120 min), built on web and PC, reviewed jointly with the JRC training team.", "options": [], "status": "open", "outcome": ""}, {"id": "d2", "no": 2, "title": "Timing and terms for sharing JAN-9301 data", "context": "JAN-9301 software, emulator, UI specifications and screen assets needed before the PoC can start.", "options": [], "status": "open", "outcome": ""}, {"id": "d3", "no": 3, "title": "Cyber security (IACS UR E26/E27)", "context": "Not part of the JRC ECDIS type-specific syllabus. Whether and how to cover it is under review.", "options": ["A: Not included", "B: Separate optional module on EDUROS, outside the 840-min syllabus and the TST certificate", "C: Add later if JRC confirms operator-level security procedures in the JAN-9301 manual"], "status": "open", "outcome": ""}, {"id": "d4", "no": 4, "title": "Kick-off meeting and PoC review timing", "context": "Kick-off with the JRC training team, and PoC review before the end of Q1 2027.", "options": [], "status": "open", "outcome": ""}, {"id": "d5", "no": 5, "title": "Use of Stage 12 (Operation of the former ECDIS)", "context": "Proposed use for JAN-9301: a migration course for trainees moving from JAN-9201. Stage 12 is not mapped to a ClassNK learning area.", "options": [], "status": "open", "outcome": ""}], "comments": []};
+  const SEED = {"sections": [{"id": "s02", "no": 2, "title": "Executive Summary", "anchor": "s2", "summary": "Godot 4 simulation core with no licence fees; JAN-9301 added to the existing EDUROS platform; the proven 13-stage, 840-min course carried over; ready before the 2028 product release.", "jrc": "pending", "kj": "pending"}, {"id": "s03", "no": 3, "title": "Our Partnership Track Record", "anchor": "s3", "summary": "20+ years as JRC's official agent in Korea, ECDIS curriculum co-developed with JRC HQ in 2013, JAN-901B and JAN-9201 courses on EDUROS today.", "jrc": "pending", "kj": "pending"}, {"id": "s04", "no": 4, "title": "References: Training Delivered to Date", "anchor": "sref", "summary": "Course Types A–E: 14,034 training records in total (JAN-901B series 3,645, JAN-9201 series 10,389).", "jrc": "pending", "kj": "pending"}, {"id": "s05", "no": 5, "title": "Why a New Training Format for JAN-9301", "anchor": "s4", "summary": "From Windows-only apps with large installers and e-mailed accounts to web, PC and tablet access with a one-time install on first web access, self-service accounts, natural voice narration and skill-level records.", "jrc": "pending", "kj": "pending"}, {"id": "s06", "no": 6, "title": "From the Course Outline to the Platform", "anchor": "s5", "summary": "Lecture 320, demonstration 210, exercise 220 and MCQ 90 minutes mapped to online lessons, guided demonstrations, scored CBT exercises and an online MCQ test.", "jrc": "pending", "kj": "pending"}, {"id": "s07", "no": 7, "title": "Course Outline & Timetable: 840 Minutes", "anchor": "s6", "summary": "Current JRC ECDIS course outline (Rev. 0.0) with 13 learning stages, carried over to JAN-9301 with stage content updated to JAN-9301 functions. See the ClassNK guide for how the stages cover the 10 NK learning areas.", "jrc": "pending", "kj": "pending"}, {"id": "s09", "no": 8, "title": "One Platform for All JRC ECDIS Series", "anchor": "s8", "summary": "JAN-901B, JAN-9201 and JAN-9301 on eduros.com with one pattern: one account and training history, the same course and certificate steps, one place to manage records and certificates, and a new model added as a series rather than a new system.", "jrc": "pending", "kj": "pending"}, {"id": "s10", "no": 9, "title": "Learning Records & Certification", "anchor": "s9", "summary": "Trainee results flow to the EDUROS LMS and certificate; example assessed actions for stages 5, 6, 7 and 11; results kept offline and synced when connected.", "jrc": "pending", "kj": "pending"}, {"id": "s11", "no": 10, "title": "Certificate Issuance Procedure", "anchor": "scert", "summary": "Log in, contents learning, complete, test, pass, user verification (interview, guarantee letter), pass, JRC TST certificate issue.", "jrc": "pending", "kj": "pending"}, {"id": "s15", "title": "Our Proposals", "anchor": "sprop", "summary": "1) Delivery: web access with one-time install on first use (offline-capable), Windows PC, iPad / Android tablet. 2) A JRC Group in the EDUROS LMS with JRC offices (e.g. JRC Singapore, JRC Europe, JRC China) as sub-groups. 3) One certificate covering JAN-901B, JAN-9201 and JAN-9301, with other makers' certificates attachable if needed.", "jrc": "pending", "kj": "pending", "no": 11}, {"id": "s12", "no": 12, "title": "Roadmap 2026 – 2028", "anchor": "s10", "summary": "PoC Q4 2026 – Q1 2027 (Stage 5 Route planning), full development H1 2027, launch H2 2027, JAN-9301 release 2028.", "jrc": "pending", "kj": "pending"}, {"id": "s13", "no": 13, "title": "Under Review: Cyber Security (IACS UR E26/E27)", "anchor": "sreview", "summary": "Not part of the type-specific syllabus. Options: A not included, B separate optional module on EDUROS, C add later if JRC confirms operator-level procedures.", "jrc": "pending", "kj": "pending"}, {"id": "s14", "no": 14, "title": "Roles & Points to Agree", "anchor": "s11", "summary": "What JRC provides (software, emulator, UI specifications and assets, technical review) and what EDUROS / KJ Engineering provides (development, platform, instructors, updates); points to agree, including our three proposals.", "jrc": "pending", "kj": "pending"}], "tasks": [{"id": "t01", "title": "Meeting with the JRC team on 16 Dec 2026: proposal review", "owner": "joint", "phase": "poc", "due": "2026-12-16", "order": 1, "status": "todo"}, {"id": "t02", "title": "Agree PoC scope (Stage 5 Route planning) and review schedule", "owner": "joint", "phase": "poc", "due": "", "order": 2, "status": "todo"}, {"id": "t03", "title": "Share JAN-9301 software, emulator and UI specifications", "owner": "jrc", "phase": "poc", "due": "", "order": 3, "status": "todo"}, {"id": "t04", "title": "Provide JAN-9301 screen designs, icons and UI assets", "owner": "jrc", "phase": "poc", "due": "", "order": 4, "status": "todo"}, {"id": "t05", "title": "Build Stage 5 Route planning PoC (2D CBT, Godot 4) on web and PC", "owner": "kj", "phase": "poc", "due": "", "order": 5, "status": "todo"}, {"id": "t06", "title": "Joint PoC review before end of Q1 2027", "owner": "joint", "phase": "poc", "due": "2027-03-31", "order": 6, "status": "todo"}, {"id": "t07", "title": "Develop all 13 stages as 2D CBT", "owner": "kj", "phase": "dev", "due": "", "order": 1, "status": "todo"}, {"id": "t08", "title": "Build the JAN-9301 MCQ question bank", "owner": "kj", "phase": "dev", "due": "", "order": 2, "status": "todo"}, {"id": "t09", "title": "Natural multilingual voice narration", "owner": "kj", "phase": "dev", "due": "", "order": 3, "status": "todo"}, {"id": "t10", "title": "Add JAN-9301 series to the EDUROS LMS (self-service account and install, certificate type)", "owner": "kj", "phase": "dev", "due": "", "order": 4, "status": "todo"}, {"id": "t11", "title": "Technical review of content and scenarios", "owner": "jrc", "phase": "dev", "due": "", "order": 5, "status": "todo"}, {"id": "t12", "title": "Confirm ClassNK learning-area coverage for JAN-9301 (areas a–j)", "owner": "joint", "phase": "dev", "due": "", "order": 6, "status": "todo"}, {"id": "t13", "title": "Launch the online service on EDUROS", "owner": "kj", "phase": "launch", "due": "", "order": 1, "status": "todo"}, {"id": "t14", "title": "Pilot with training centres and fleets", "owner": "joint", "phase": "launch", "due": "", "order": 2, "status": "todo"}, {"id": "t16", "title": "Align content with the final JAN-9301 software", "owner": "joint", "phase": "release", "due": "", "order": 1, "status": "todo"}, {"id": "t17", "title": "Global roll-out and updates aligned with JRC software releases", "owner": "joint", "phase": "release", "due": "", "order": 2, "status": "todo"}], "decisions": [{"id": "d1", "no": 1, "title": "PoC scope and review schedule", "context": "Proposed PoC: Stage 5 Route planning (120 min), built on web and PC, reviewed jointly with the JRC training team.", "options": [], "status": "open", "outcome": ""}, {"id": "d2", "no": 2, "title": "Timing and terms for sharing JAN-9301 data", "context": "JAN-9301 software, emulator, UI specifications and screen assets needed before the PoC can start.", "options": [], "status": "open", "outcome": ""}, {"id": "d3", "no": 3, "title": "Cyber security (IACS UR E26/E27)", "context": "Not part of the JRC ECDIS type-specific syllabus. Whether and how to cover it is under review.", "options": ["A: Not included", "B: Separate optional module on EDUROS, outside the 840-min syllabus and the TST certificate", "C: Add later if JRC confirms operator-level security procedures in the JAN-9301 manual"], "status": "open", "outcome": ""}, {"id": "d4", "no": 4, "title": "Proposal 2: JRC Group with sub-groups in the EDUROS LMS", "context": "Proposed: a JRC Group in the LMS with JRC offices (e.g. JRC Singapore, JRC Europe, JRC China) as sub-groups. Each sub-group manages its own trainees, records and certificates; JRC sees all sub-groups in one report.", "options": [], "status": "open", "outcome": ""}, {"id": "d5", "no": 6, "title": "Use of Stage 12 (Operation of the former ECDIS)", "context": "Proposed use for JAN-9301: a migration course for trainees moving from JAN-9201. Stage 12 is not mapped to a ClassNK learning area.", "options": [], "status": "open", "outcome": ""}, {"id": "d6", "no": 5, "title": "Proposal 3: One certificate for three models", "context": "Proposed: one JRC TST certificate per trainee that lists JAN-901B, JAN-9201 and JAN-9301 as each is completed, with one number and one online check. Other makers' type-specific certificates can be attached if needed, marked as submitted by the trainee.", "options": ["A: One certificate covering all completed JRC models", "B: Keep one certificate per model"], "status": "open", "outcome": ""}], "comments": [], "meetings": [{"id": "m1", "title": "JRC × EDUROS meeting: JAN-9301 proposal review", "date": "2026-12-16", "time": "10:30", "place": "", "jrcAtt": "", "kjAtt": "", "agenda": "1. Proposal review and sign-off by section\n2. PoC scope (Stage 5 Route planning) and review schedule\n3. Timing and terms for sharing JAN-9301 software, emulator and UI data\n4. Our proposals: delivery on every device, JRC Group with sub-groups in the LMS, one certificate for three models\n5. Cyber security (IACS UR E26/E27): under review\n6. Next steps and follow-up actions", "minutes": "", "status": "planned", "jrcOk": "", "kjOk": ""}]};
   const KEY='jan9301-room-demo-v1';
   const DEMO_NAMES={jrc:'JRC reviewer', kj:'KJ / EDUROS reviewer'};
   function clone(o){ return JSON.parse(JSON.stringify(o)); }
@@ -1784,10 +2143,29 @@ a.visit:hover{background:var(--amber);color:#fff}
     let data=null; S.persist=true;
     try{ const raw=localStorage.getItem(KEY); if(raw) data=JSON.parse(raw); }catch(e){ S.persist=false; }
     if(!data || !Array.isArray(data.sections)) data=clone(SEED);
-    ['sections','tasks','decisions','comments'].forEach(k=>{ S[k]=Array.isArray(data[k])?data[k]:clone(SEED[k]); S.loaded[k]=true; });
+    const migrated=migrate(data);
+    ['sections','tasks','decisions','comments','meetings'].forEach(k=>{ S[k]=Array.isArray(data[k])?data[k]:clone(SEED[k]); S.loaded[k]=true; });
     S.docStatus=Object.assign({proposal:'review',nda:'none',contract:'none'}, data.docStatus||{});
     setPhases(Array.isArray(data.phases)?data.phases:[]);
     sortAll();
+    if(migrated) saveStore();
+  }
+  // bring demo data saved by an earlier version up to date; sign-offs, dates and comments are kept
+  function migrate(data){
+    const before=JSON.stringify(data);
+    const old=Object.fromEntries((data.sections||[]).map(x=>[x.id,x]));
+    data.sections=SEED.sections.map(x=>{ const o=old[x.id]||{}; const n=clone(x); ['jrc','kj','jrcAt','kjAt'].forEach(k=>{ if(o[k]!==undefined) n[k]=o[k]; }); return n; });
+    if((data.ver||1)<2){
+      if(Array.isArray(data.tasks)){ data.tasks=data.tasks.filter(t=>t.id!=='t15');
+        const t1=data.tasks.find(t=>t.id==='t01'); if(t1 && t1.title==='Kick-off meeting with the JRC training team'){ t1.title=SEED.tasks[0].title; if(!t1.due) t1.due=SEED.tasks[0].due; } }
+      if(Array.isArray(data.decisions)){ const d4=data.decisions.find(d=>d.id==='d4'), s4=SEED.decisions.find(d=>d.id==='d4');
+        if(d4 && /^Kick-off/.test(d4.title||'')) Object.assign(d4,{no:s4.no,title:s4.title,context:s4.context,options:s4.options});
+        const d5=data.decisions.find(d=>d.id==='d5'); if(d5) d5.no=6;
+        if(!data.decisions.some(d=>d.id==='d6')) data.decisions.push(clone(SEED.decisions.find(d=>d.id==='d6'))); }
+      if(!Array.isArray(data.meetings)) data.meetings=clone(SEED.meetings);
+      data.ver=2;
+    }
+    return JSON.stringify(data)!==before;
   }
   // files live in IndexedDB (localStorage is too small for documents)
   const IDB_NAME='jan9301-room-demo-files'; let idbP=null; const memFiles=new Map();
@@ -1829,7 +2207,7 @@ a.visit:hover{background:var(--amber);color:#fff}
   function sortAll(){ S.sections.sort((a,b)=>a.no-b.no); S.decisions.sort((a,b)=>a.no-b.no); }
   function saveStore(){
     if(!S.persist) return;
-    try{ localStorage.setItem(KEY, JSON.stringify({sections:S.sections,tasks:S.tasks,decisions:S.decisions,comments:S.comments,docStatus:S.docStatus,phases:PHASES.map(({when,...p})=>p),savedAt:new Date().toISOString()})); }
+    try{ localStorage.setItem(KEY, JSON.stringify({ver:2,sections:S.sections,tasks:S.tasks,decisions:S.decisions,comments:S.comments,meetings:S.meetings,docStatus:S.docStatus,phases:PHASES.map(({when,...p})=>p),savedAt:new Date().toISOString()})); }
     catch(e){ S.persist=false; toast('Browser storage is full or blocked; changes last until you close the page.'); }
   }
   const nowIso=()=>new Date().toISOString();
@@ -1840,7 +2218,11 @@ a.visit:hover{background:var(--amber);color:#fff}
     setDocStatus:async(cat,st)=>{ S.docStatus[cat]=st; saveStore(); notifyDocs(); render(); },
     sign:async(id,v)=>{ const s=S.sections.find(x=>x.id===id); if(!s) throw {code:'norows'}; s[S.org]=v; s[S.org+'At']=nowIso(); commit(); },
     addComment:async(ref,body)=>{ S.comments.push({id:newId('c'),ref,body,org:S.org,author:DEMO_NAMES[S.org],at:nowIso()}); commit(); },
-    addTask:async d=>{ S.tasks.push({id:newId('t'),title:d.title,owner:d.owner,phase:d.phase,start:d.start||'',due:d.due||'',doneOn:d.doneOn||'',status:d.doneOn?'done':'todo',order:99}); commit(); },
+    addTask:async d=>{ S.tasks.push({id:newId('t'),title:d.title,owner:d.owner,phase:d.phase,start:d.start||'',due:d.due||'',doneOn:d.doneOn||'',status:d.doneOn?'done':'todo',order:99,meetingId:d.meetingId||''}); commit(); },
+    addMeeting:async d=>{ S.meetings.push(Object.assign({id:newId('m')},d)); commit(); },
+    updMeeting:async(id,f)=>{ const m=S.meetings.find(x=>x.id===id); if(!m) throw {code:'norows'}; Object.assign(m,f); commit(); },
+    delMeeting:async id=>{ const i=S.meetings.findIndex(x=>x.id===id); if(i<0) throw {code:'norows'}; S.meetings.splice(i,1); S.tasks.forEach(t=>{ if(t.meetingId===id) t.meetingId=''; }); commit(); },
+    confirmMinutes:async(id,on)=>{ const m=S.meetings.find(x=>x.id===id); if(!m) throw {code:'norows'}; m[S.org+'Ok']=on?nowIso():''; commit(); },
     updTask:async(id,f)=>{ const t=S.tasks.find(x=>x.id===id); if(!t) throw {code:'norows'}; Object.assign(t,f); commit(); },
     delTask:async id=>{ const i=S.tasks.findIndex(x=>x.id===id); if(i<0) throw {code:'norows'}; S.tasks.splice(i,1); commit(); },
     updDec:async(id,f)=>{ const d=S.decisions.find(x=>x.id===id); if(!d) throw {code:'norows'}; Object.assign(d,f); commit(); },
@@ -1855,7 +2237,7 @@ a.visit:hover{background:var(--amber);color:#fff}
   function paintReset(){
     const box=$('#resetBox');
     if(S.confirmReset){ box.innerHTML='<span class="confirm"><span class="small">Clear all demo changes?</span><button type="button" class="btn warn" id="resetYes">Reset</button><button type="button" class="btn ghost" id="resetNo">Keep</button></span>';
-      $('#resetYes').addEventListener('click',()=>{ S.confirmReset=false; const d=clone(SEED); ['sections','tasks','decisions','comments'].forEach(k=>S[k]=d[k]); S.docStatus={proposal:'review',nda:'none',contract:'none'}; setPhases([]); clearDocs(); sortAll(); S.open.clear(); S.drafts={}; saveStore(); paintReset(); render(); toast('Demo data reset'); });
+      $('#resetYes').addEventListener('click',()=>{ S.confirmReset=false; const d=clone(SEED); ['sections','tasks','decisions','comments','meetings'].forEach(k=>S[k]=d[k]); S.mdraft={}; S.docStatus={proposal:'review',nda:'none',contract:'none'}; setPhases([]); clearDocs(); sortAll(); S.open.clear(); S.drafts={}; saveStore(); paintReset(); render(); toast('Demo data reset'); });
       $('#resetNo').addEventListener('click',()=>{ S.confirmReset=false; paintReset(); }); }
     else { box.innerHTML='<button type="button" class="btn ghost" id="resetBtn">Reset demo</button>'; $('#resetBtn').addEventListener('click',()=>{ S.confirmReset=true; paintReset(); }); }
   }

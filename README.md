@@ -7,9 +7,19 @@ JRC와 KJ Engineering / EDUROS가 **JAN-9301 JRC ECDIS Type Specific Training** 
 | Home | 제안서 · ClassNK 가이드 · 프로젝트 룸 바로가기, 전체 일정 타임라인, 문서 현황 |
 | Proposal | 제안서 14개 섹션. 섹션마다 "Review this section →" |
 | ClassNK guide | ClassNK 학습 영역(a–j) × 과정 13단계 매트릭스 |
-| Project room | Overview · Timeline · Proposal review · Tasks · Decisions · Documents |
+| Project room | Overview · Timeline · Meetings · Proposal review · Tasks · Decisions · Documents |
 
 상단 오른쪽 **EN / 日本語** 버튼으로 메뉴와 안내 문구의 언어를 바꿉니다.
+
+## 회의록 (Meetings)
+
+JRC와의 회의를 기록하고 후속 조치를 관리합니다. 첫 회의(2026-12-16 10:30 KST/JST, 제안서 리뷰)가 안건과 함께 미리 등록되어 있습니다.
+
+- **회의 정보:** 날짜·시간, 장소, 양측 참석자, 안건, 회의록. "Edit meeting and minutes"로 회의 중이나 회의 후에 작성합니다.
+- **회의록 확인:** JRC와 KJ/EDUROS가 각각 "Confirm minutes"를 누릅니다. 확인 후 안건이나 회의록을 고치면 양측 확인이 해제되어 최종본을 다시 확인합니다.
+- **후속 조치:** 회의 카드에서 추가한 조치는 담당과 완료 예정일을 가진 작업(Tasks)으로 등록되고, 작업 목록에 회의 날짜 표시가 붙습니다.
+- **내보내기:** "Copy minutes"(이메일 붙여넣기용), "Download .txt".
+- **알림:** Home과 Overview에 다음 회의가 표시되고, 회의록이 없거나 확인되지 않은 회의는 Overview의 Needs attention에 나옵니다.
 
 ## 일정 관리: 시작일 · 완료 예정일 · 완료일
 
@@ -62,6 +72,7 @@ on conflict (email) do update set name = excluded.name, org = excluded.org;
 
 - **접근:** 멤버 명단에 있는 이메일로 로그인한 사람만 데이터와 문서를 보고 수정할 수 있습니다.
 - **섹션 승인:** 소속별로만 가능합니다. JRC는 JRC 칸만, KJ/EDUROS는 KJ 칸만 바꿀 수 있습니다.
+- **회의록 확인:** 각 소속은 자기 쪽 확인만 할 수 있고, 시각은 서버가 기록합니다. 안건이나 회의록이 바뀌면 양측 확인이 자동으로 해제됩니다.
 - **자동 기록:** 댓글과 문서의 작성자, 소속, 시각은 로그인 정보로 자동 기록됩니다.
 - **관리자 전용:** 일정 단계의 이름과 순서, 섹션 제목과 요약은 SQL Editor에서만 바꿀 수 있습니다. 멤버는 날짜만 수정합니다.
 - **파일:** 문서 파일은 비공개 저장소에 보관되며, 열 때마다 10분짜리 임시 링크가 만들어집니다.

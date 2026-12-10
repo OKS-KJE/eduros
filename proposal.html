@@ -163,6 +163,33 @@ tr.hl td{background:#FDEEEE;font-weight:600}
 @media (max-width:900px){.cy{grid-template-columns:1fr}}
 @media (max-width:640px){.cyrow{grid-template-columns:1fr}}
 
+/* proposals */
+.props{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pcard{background:var(--tint);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pcard .pn{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.pcard .pn b{width:32px;height:32px;border-radius:50%;background:var(--amber);color:#fff;display:grid;place-items:center;letter-spacing:0;font-size:14px}
+.pcard h3{margin:0}
+.pcard ul.list li{font-size:15px;margin:6px 0}
+.dev{display:flex;flex-direction:column;gap:8px}
+.dev div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.dev div b{display:block;color:var(--navy);font-size:15px}
+.tree{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px}
+.tree .root{font-weight:700;color:#fff;background:var(--navy);border-radius:6px;padding:5px 10px;display:inline-block}
+.tree ul{list-style:none;margin:6px 0 0 12px;border-left:2px solid var(--ice)}
+.tree li{position:relative;padding:4px 0 4px 18px}
+.tree li::before{content:"";position:absolute;left:0;top:50%;width:12px;border-top:2px solid var(--ice)}
+.tree li b{color:var(--navy)}
+.tree .lvl{font-size:12.5px;color:var(--muted);margin-top:8px}
+.ucert{background:#fff;border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:8px;padding:12px 14px;font-size:14px}
+.ucert .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;color:var(--navy);flex-wrap:wrap}
+.ucert .h span{font-weight:400;color:var(--muted);font-size:12px;font-family:ui-monospace,Consolas,monospace}
+.ucert table{font-size:13.5px;margin-top:6px}
+.ucert td{padding:5px 2px}
+.ucert td.ok{color:#1F7A4D;font-weight:600;text-align:right}
+.ucert td.nx{color:var(--muted);text-align:right}
+.ucert .att{margin-top:8px;padding:7px 10px;border:1px dashed #B9BEC4;border-radius:6px;color:var(--muted);font-size:12.5px}
+@media (max-width:900px){.props{grid-template-columns:1fr}}
+
 /* timetable */
 table.tt{font-size:13.5px}
 table.tt th{padding:8px 8px;font-size:12.5px}
@@ -388,24 +415,6 @@ a.visit:hover{background:var(--amber);color:#fff}
   <div class="foot"><span>JRC × EDUROS | JAN-9301 Training Proposal</span><span class="pg"></span></div>
 </section>
 
-<!-- 7 Technology -->
-<section id="s7">
-  <div class="wrap">
-    <h2>Technology: Godot 4</h2>
-    <p class="sub">Open-source engine with strong 2D UI support, chosen for sustainable cost and wide reach</p>
-    <div class="layer"><div class="tag" style="background:var(--amber);color:#fff">Learning data</div><div class="body">Existing EDUROS LMS (eduros.com) · stage progress, exercise results, MCQ score · certificate issue &amp; verification</div></div>
-    <div class="layer"><div class="tag" style="background:var(--ice);color:var(--navy)">Content</div><div class="body">2D JAN-9301 screen replica (CBT) · stage scenarios · natural multilingual voice narration</div></div>
-    <div class="layer"><div class="tag" style="background:var(--teal);color:#fff">Engine</div><div class="body">Godot 4 · GDScript · mouse, trackball and touch input</div></div>
-    <div class="layer"><div class="tag" style="background:var(--navy);color:#fff">Delivery</div><div class="body">Web access with one-time install on first use (offline-capable) · Windows PC · iPad / Android tablet</div></div>
-    <div class="grid g3" style="margin-top:22px">
-      <div class="row"><div class="ico teal"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><div><h3>No licence fees</h3><p class="small">MIT licence: no subscription, seat or runtime royalties over the life of the course.</p></div></div>
-      <div class="row"><div class="ico teal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></div><div><h3>One project, every screen</h3><p class="small">The same Godot project exports to web, Windows, Android and iOS.</p></div></div>
-      <div class="row"><div class="ico teal"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div><h3>Full ownership</h3><p class="small">Engine source is open, so the training stays maintainable through the whole JAN-9301 product life.</p></div></div>
-    </div>
-  </div>
-  <div class="foot"><span>JRC × EDUROS | JAN-9301 Training Proposal</span><span class="pg"></span></div>
-</section>
-
 <!-- 8 Platform -->
 <section id="s8">
   <div class="wrap">
@@ -485,6 +494,43 @@ a.visit:hover{background:var(--amber);color:#fff}
   <div class="foot"><span>JRC × EDUROS | JAN-9301 Training Proposal</span><span class="pg"></span></div>
 </section>
 
+<!-- Proposals -->
+<section id="sprop">
+  <div class="wrap">
+    <h2>Our Proposals</h2>
+    <p class="sub">Three proposals for discussion with JRC</p>
+    <div class="props">
+      <div class="pcard">
+        <span class="pn"><b>1</b>Delivery</span>
+        <h3>Train on every device</h3>
+        <div class="dev">
+          <div><b>Web access</b>One-time install on first use, then offline-capable</div>
+          <div><b>Windows PC</b>The same course and records as on the web</div>
+          <div><b>iPad / Android tablet</b>Touch operation of the 2D JAN-9301 screens</div>
+        </div>
+        <p class="small muted">No e-mailed accounts or install links: EDUROS handles sign-up and install itself. Results sync once the device is back online.</p>
+      </div>
+      <div class="pcard">
+        <span class="pn"><b>2</b>LMS structure</span>
+        <h3>JRC Group with sub-groups</h3>
+        <div class="tree"><span class="root">JRC Group</span>
+          <ul><li><b>JRC Singapore</b></li><li><b>JRC Europe</b></li><li><b>JRC China</b></li><li>Other JRC offices</li></ul>
+          <div class="lvl">Each sub-group → training centres and fleets → trainees</div></div>
+        <ul class="list"><li>Each sub-group manages its own trainees, records and certificates</li><li>JRC sees all sub-groups in one report, by office and by model</li></ul>
+      </div>
+      <div class="pcard">
+        <span class="pn"><b>3</b>Certificate</span>
+        <h3>One certificate for three models</h3>
+        <div class="ucert"><div class="h">JRC TST Certificate<span>No. JRC-TST-XXXXX</span></div>
+          <table><tbody><tr><td>JAN-901B</td><td class="ok">✓ Completed</td></tr><tr><td>JAN-9201</td><td class="ok">✓ Completed</td></tr><tr><td>JAN-9301</td><td class="nx">Added on completion</td></tr></tbody></table>
+          <div class="att">+ Attached if needed: other makers’ type-specific certificates</div></div>
+        <ul class="list"><li>One holder, one number and one online check on eduros.com, instead of one certificate per model</li><li>Other makers’ certificates kept as attachments, marked as submitted by the trainee</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>JRC × EDUROS | JAN-9301 Training Proposal</span><span class="pg"></span></div>
+</section>
+
 <!-- 10 Roadmap -->
 <section id="s10">
   <div class="wrap">
@@ -535,7 +581,7 @@ a.visit:hover{background:var(--amber);color:#fff}
     <p class="sub">Proposed for discussion during this visit</p>
     <div class="grid g2" style="margin-bottom:24px">
       <div class="card"><div class="row" style="align-items:center;margin-bottom:10px"><div class="ico amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M12 8v14M5 12H2a10 10 0 0020 0h-3"/></svg></div><h3>JRC provides</h3></div>
-        <ul class="list"><li>Early access to JAN-9301 software, emulator and UI specifications</li><li>JAN-9301 screen designs, icons and UI assets</li><li>Technical review of content and scenarios</li><li>Co-branding and promotion to JRC customers</li></ul></div>
+        <ul class="list"><li>Early access to JAN-9301 software, emulator and UI specifications</li><li>JAN-9301 screen designs, icons and UI assets</li><li>Technical review of content and scenarios</li></ul></div>
       <div class="card"><div class="row" style="align-items:center;margin-bottom:10px"><div class="ico teal"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>EDUROS / KJ Engineering provides</h3></div>
         <ul class="list"><li>2D CBT content and simulation development (Godot 4)</li><li>EDUROS platform operation, records and certificates</li><li>Instructors and hybrid on-site delivery</li><li>Updates aligned with JRC software releases</li></ul></div>
     </div>
@@ -543,7 +589,7 @@ a.visit:hover{background:var(--amber);color:#fff}
       <li><span class="n">1</span><span>PoC scope (Stage 5 Route planning) and review schedule</span></li>
       <li><span class="n">2</span><span>Timing and terms for sharing JAN-9301 software, emulator and UI data</span></li>
       <li><span class="n">3</span><span>Cyber security (IACS UR E26/E27): whether and how to cover it, under review</span></li>
-      <li><span class="n">4</span><span>Kick-off meeting with the JRC training team and PoC review before Q1 2027</span></li>
+      <li><span class="n">4</span><span>Our proposals: delivery on every device, JRC Group with sub-groups in the LMS, one certificate for three models</span></li>
     </ol>
   </div>
   <div class="foot"><span>KJ Engineering Co., Ltd. · www.kjeng.kr · www.eduros.com</span><span class="pg"></span></div>

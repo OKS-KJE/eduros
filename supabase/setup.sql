@@ -1,5 +1,5 @@
 -- =====================================================================
---  JAN-9301 Project Room — Supabase setup (v2: dates, phases, documents)
+--  JAN-9301 Project Room — Supabase setup (v3: dates, phases, documents, meetings)
 --  Run once in Supabase Dashboard → SQL Editor → New query → Run.
 --  Safe to re-run: tables use IF NOT EXISTS, policies are recreated,
 --  seed rows use ON CONFLICT DO NOTHING.
@@ -67,7 +67,7 @@ create table if not exists public.decisions (
 
 create table if not exists public.comments (
   id           uuid primary key default gen_random_uuid(),
-  ref          text not null,       -- 'sections/<id>' or 'decisions/<id>'
+  ref          text not null,       -- 'sections/<id>', 'decisions/<id>' or 'meetings/<id>'
   body         text not null check (char_length(body) between 1 and 5000),
   org          text not null check (org in ('jrc','kj')),
   author       uuid not null default auth.uid(),
@@ -82,6 +82,28 @@ alter table public.tasks     add column if not exists done_date  date;
 alter table public.decisions add column if not exists start_date date;
 alter table public.decisions add column if not exists due_date   date;
 alter table public.decisions add column if not exists done_date  date;
+
+-- Meetings with JRC: agenda, attendees, minutes and each side's confirmation of the minutes.
+create table if not exists public.meetings (
+  id            text primary key default gen_random_uuid()::text,
+  title         text not null check (char_length(title) between 1 and 300),
+  meet_date     date,
+  meet_time     text check (meet_time is null or meet_time ~ '^[0-2][0-9]:[0-5][0-9]$'),  -- KST / JST
+  place         text not null default '',
+  jrc_attendees text not null default '',
+  kj_attendees  text not null default '',
+  agenda        text not null default '',
+  minutes       text not null default '' check (char_length(minutes) <= 50000),
+  status        text not null default 'planned' check (status in ('planned','held','cancelled')),
+  jrc_ok        timestamptz,       -- minutes confirmed by JRC
+  kj_ok         timestamptz,       -- minutes confirmed by KJ Engineering / EDUROS
+  created_by    uuid default auth.uid(),
+  created_at    timestamptz not null default now(),
+  updated_by    uuid,
+  updated_at    timestamptz not null default now()
+);
+-- Follow-up actions from a meeting are tasks that point to it.
+alter table public.tasks add column if not exists meeting_id text references public.meetings(id) on delete set null;
 
 -- Roadmap phases with start, planned completion and completed dates.
 create table if not exists public.phases (
@@ -214,6 +236,44 @@ drop trigger if exists phases_guard on public.phases;
 create trigger phases_guard before update on public.phases
   for each row execute function public.guard_phase_update();
 
+-- Meetings: each side confirms the minutes only for itself; the server sets the time.
+-- Changing the agenda or minutes clears both confirmations, so the final text is confirmed.
+create or replace function public.guard_meeting_update()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare o text := public.my_org();
+begin
+  if auth.uid() is not null then
+    if new.jrc_ok is distinct from old.jrc_ok and o is distinct from 'jrc' then
+      raise exception 'Only JRC members can confirm the minutes for JRC' using errcode = '42501';
+    end if;
+    if new.kj_ok is distinct from old.kj_ok and o is distinct from 'kj' then
+      raise exception 'Only KJ Engineering / EDUROS members can confirm the minutes for their side' using errcode = '42501';
+    end if;
+  end if;
+  if new.jrc_ok is distinct from old.jrc_ok and new.jrc_ok is not null then new.jrc_ok := now(); end if;
+  if new.kj_ok  is distinct from old.kj_ok  and new.kj_ok  is not null then new.kj_ok  := now(); end if;
+  if (new.agenda, new.minutes) is distinct from (old.agenda, old.minutes) then
+    new.jrc_ok := null; new.kj_ok := null;
+  end if;
+  new.updated_by := auth.uid();
+  new.updated_at := now();
+  return new;
+end $$;
+drop trigger if exists meetings_guard on public.meetings;
+create trigger meetings_guard before update on public.meetings
+  for each row execute function public.guard_meeting_update();
+
+create or replace function public.guard_meeting_insert()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is not null then new.jrc_ok := null; new.kj_ok := null; new.created_by := auth.uid(); end if;
+  new.created_at := now(); new.updated_at := now();
+  return new;
+end $$;
+drop trigger if exists meetings_insert on public.meetings;
+create trigger meetings_insert before insert on public.meetings
+  for each row execute function public.guard_meeting_insert();
+
 -- Documents always carry the real uploader and side.
 create or replace function public.stamp_document()
 returns trigger language plpgsql security definer set search_path = public as $$
@@ -261,6 +321,16 @@ drop policy if exists decisions_read on public.decisions;
 create policy decisions_read on public.decisions for select to authenticated using (public.is_member());
 drop policy if exists decisions_update on public.decisions;
 create policy decisions_update on public.decisions for update to authenticated using (public.is_member()) with check (public.is_member());
+
+alter table public.meetings   enable row level security;
+drop policy if exists meetings_read on public.meetings;
+create policy meetings_read on public.meetings for select to authenticated using (public.is_member());
+drop policy if exists meetings_insert on public.meetings;
+create policy meetings_insert on public.meetings for insert to authenticated with check (public.is_member());
+drop policy if exists meetings_update on public.meetings;
+create policy meetings_update on public.meetings for update to authenticated using (public.is_member()) with check (public.is_member());
+drop policy if exists meetings_delete on public.meetings;
+create policy meetings_delete on public.meetings for delete to authenticated using (public.is_member());
 
 alter table public.phases     enable row level security;
 alter table public.documents  enable row level security;
@@ -317,7 +387,7 @@ create policy "documents members delete" on storage.objects for delete to authen
 do $$
 declare t text;
 begin
-  foreach t in array array['sections','tasks','decisions','comments','phases','documents','doc_status'] loop
+  foreach t in array array['sections','tasks','decisions','comments','phases','documents','doc_status','meetings'] loop
     begin
       execute format('alter publication supabase_realtime add table public.%I', t);
     exception when duplicate_object then null;
@@ -337,24 +407,27 @@ end $$;
 -- ---------------------------------------------------------------------
 -- 7. Seed data from the proposal
 -- ---------------------------------------------------------------------
+-- The Technology section was removed from the proposal (v3).
+delete from public.sections where id = 's08';
+
 insert into public.sections (id, no, title, anchor, summary) values
- ('s02', 2,  'Executive Summary', 's2', 'Godot 4 simulation core with no licence fees; JAN-9301 added to the existing EDUROS platform; the proven 13-stage, 840-min course carried over; ready before the 2028 product release.'),
- ('s03', 3,  'Our Partnership Track Record', 's3', '20+ years as JRC''s official agent in Korea, ECDIS curriculum co-developed with JRC HQ in 2013, JAN-901B and JAN-9201 courses on EDUROS today.'),
- ('s04', 4,  'References: Training Delivered to Date', 'sref', 'Course Types A–E: 14,034 training records in total (JAN-901B series 3,645, JAN-9201 series 10,389).'),
- ('s05', 5,  'Why a New Training Format for JAN-9301', 's4', 'From Windows-only apps with large installers and e-mailed accounts to web, PC and tablet access with a one-time install on first web access, self-service accounts, natural voice narration and skill-level records.'),
- ('s06', 6,  'From the Course Outline to the Platform', 's5', 'Lecture 320, demonstration 210, exercise 220 and MCQ 90 minutes mapped to online lessons, guided demonstrations, scored CBT exercises and an online MCQ test.'),
- ('s07', 7,  'Course Outline & Timetable: 840 Minutes', 's6', 'Current JRC ECDIS course outline (Rev. 0.0) with 13 learning stages, carried over to JAN-9301 with stage content updated to JAN-9301 functions. See the ClassNK guide for how the stages cover the 10 NK learning areas.'),
- ('s08', 8,  'Technology: Godot 4', 's7', 'Open-source engine (MIT licence) for a 2D CBT JAN-9301 screen replica; delivered by web access with one-time install, Windows PC and tablet; records kept in the existing EDUROS LMS.'),
- ('s09', 9,  'One Platform for All JRC ECDIS Series', 's8', 'JAN-901B, JAN-9201 and JAN-9301 on eduros.com with one pattern: one account and training history, the same course and certificate steps, one place to manage records and certificates, and a new model added as a series rather than a new system.'),
- ('s10', 10, 'Learning Records & Certification', 's9', 'Trainee results flow to the EDUROS LMS and certificate; example assessed actions for stages 5, 6, 7 and 11; results kept offline and synced when connected.'),
- ('s11', 11, 'Certificate Issuance Procedure', 'scert', 'Log in, contents learning, complete, test, pass, user verification (interview, guarantee letter), pass, JRC TST certificate issue.'),
+ ('s02', 2, 'Executive Summary', 's2', 'Godot 4 simulation core with no licence fees; JAN-9301 added to the existing EDUROS platform; the proven 13-stage, 840-min course carried over; ready before the 2028 product release.'),
+ ('s03', 3, 'Our Partnership Track Record', 's3', '20+ years as JRC''s official agent in Korea, ECDIS curriculum co-developed with JRC HQ in 2013, JAN-901B and JAN-9201 courses on EDUROS today.'),
+ ('s04', 4, 'References: Training Delivered to Date', 'sref', 'Course Types A–E: 14,034 training records in total (JAN-901B series 3,645, JAN-9201 series 10,389).'),
+ ('s05', 5, 'Why a New Training Format for JAN-9301', 's4', 'From Windows-only apps with large installers and e-mailed accounts to web, PC and tablet access with a one-time install on first web access, self-service accounts, natural voice narration and skill-level records.'),
+ ('s06', 6, 'From the Course Outline to the Platform', 's5', 'Lecture 320, demonstration 210, exercise 220 and MCQ 90 minutes mapped to online lessons, guided demonstrations, scored CBT exercises and an online MCQ test.'),
+ ('s07', 7, 'Course Outline & Timetable: 840 Minutes', 's6', 'Current JRC ECDIS course outline (Rev. 0.0) with 13 learning stages, carried over to JAN-9301 with stage content updated to JAN-9301 functions. See the ClassNK guide for how the stages cover the 10 NK learning areas.'),
+ ('s09', 8, 'One Platform for All JRC ECDIS Series', 's8', 'JAN-901B, JAN-9201 and JAN-9301 on eduros.com with one pattern: one account and training history, the same course and certificate steps, one place to manage records and certificates, and a new model added as a series rather than a new system.'),
+ ('s10', 9, 'Learning Records & Certification', 's9', 'Trainee results flow to the EDUROS LMS and certificate; example assessed actions for stages 5, 6, 7 and 11; results kept offline and synced when connected.'),
+ ('s11', 10, 'Certificate Issuance Procedure', 'scert', 'Log in, contents learning, complete, test, pass, user verification (interview, guarantee letter), pass, JRC TST certificate issue.'),
+ ('s15', 11, 'Our Proposals', 'sprop', '1) Delivery: web access with one-time install on first use (offline-capable), Windows PC, iPad / Android tablet. 2) A JRC Group in the EDUROS LMS with JRC offices (e.g. JRC Singapore, JRC Europe, JRC China) as sub-groups. 3) One certificate covering JAN-901B, JAN-9201 and JAN-9301, with other makers'' certificates attachable if needed.'),
  ('s12', 12, 'Roadmap 2026 – 2028', 's10', 'PoC Q4 2026 – Q1 2027 (Stage 5 Route planning), full development H1 2027, launch H2 2027, JAN-9301 release 2028.'),
  ('s13', 13, 'Under Review: Cyber Security (IACS UR E26/E27)', 'sreview', 'Not part of the type-specific syllabus. Options: A not included, B separate optional module on EDUROS, C add later if JRC confirms operator-level procedures.'),
- ('s14', 14, 'Roles & Points to Agree', 's11', 'What JRC provides (software, emulator, UI specifications and assets, technical review, co-branding) and what EDUROS / KJ Engineering provides (development, platform, instructors, updates).')
-on conflict (id) do nothing;
+ ('s14', 14, 'Roles & Points to Agree', 's11', 'What JRC provides (software, emulator, UI specifications and assets, technical review) and what EDUROS / KJ Engineering provides (development, platform, instructors, updates); points to agree, including our three proposals.')
+on conflict (id) do update set no = excluded.no, title = excluded.title, anchor = excluded.anchor, summary = excluded.summary;
 
 insert into public.tasks (id, title, owner, phase, status, start_date, due, done_date, sort) values
- ('00000000-0000-4000-8000-000000000001', 'Kick-off meeting with the JRC training team', 'joint', 'poc', 'todo', null, null, null, 1),
+ ('00000000-0000-4000-8000-000000000001', 'Meeting with the JRC team on 16 Dec 2026: proposal review', 'joint', 'poc', 'todo', null, '2026-12-16', null, 1),
  ('00000000-0000-4000-8000-000000000002', 'Agree PoC scope (Stage 5 Route planning) and review schedule', 'joint', 'poc', 'todo', null, null, null, 2),
  ('00000000-0000-4000-8000-000000000003', 'Share JAN-9301 software, emulator and UI specifications', 'jrc', 'poc', 'todo', null, null, null, 3),
  ('00000000-0000-4000-8000-000000000004', 'Provide JAN-9301 screen designs, icons and UI assets', 'jrc', 'poc', 'todo', null, null, null, 4),
@@ -368,7 +441,6 @@ insert into public.tasks (id, title, owner, phase, status, start_date, due, done
  ('00000000-0000-4000-8000-000000000012', 'Confirm ClassNK learning-area coverage for JAN-9301 (areas a–j)', 'joint', 'dev', 'todo', null, null, null, 6),
  ('00000000-0000-4000-8000-000000000013', 'Launch the online service on EDUROS', 'kj', 'launch', 'todo', null, null, null, 1),
  ('00000000-0000-4000-8000-000000000014', 'Pilot with training centres and fleets', 'joint', 'launch', 'todo', null, null, null, 2),
- ('00000000-0000-4000-8000-000000000015', 'Co-branding and promotion to JRC customers', 'jrc', 'launch', 'todo', null, null, null, 3),
  ('00000000-0000-4000-8000-000000000016', 'Align content with the final JAN-9301 software', 'joint', 'release', 'todo', null, null, null, 1),
  ('00000000-0000-4000-8000-000000000017', 'Global roll-out and updates aligned with JRC software releases', 'joint', 'release', 'todo', null, null, null, 2)
 on conflict (id) do nothing;
@@ -378,8 +450,24 @@ insert into public.decisions (id, no, title, context, options) values
  ('d2', 2, 'Timing and terms for sharing JAN-9301 data', 'JAN-9301 software, emulator, UI specifications and screen assets needed before the PoC can start.', '[]'),
  ('d3', 3, 'Cyber security (IACS UR E26/E27)', 'Not part of the JRC ECDIS type-specific syllabus. Whether and how to cover it is under review.',
    '["A: Not included", "B: Separate optional module on EDUROS, outside the 840-min syllabus and the TST certificate", "C: Add later if JRC confirms operator-level security procedures in the JAN-9301 manual"]'),
- ('d4', 4, 'Kick-off meeting and PoC review timing', 'Kick-off with the JRC training team, and PoC review before the end of Q1 2027.', '[]'),
- ('d5', 5, 'Use of Stage 12 (Operation of the former ECDIS)', 'Proposed use for JAN-9301: a migration course for trainees moving from JAN-9201.', '[]')
+ ('d4', 4, 'Proposal 2: JRC Group with sub-groups in the EDUROS LMS', 'Proposed: a JRC Group in the LMS with JRC offices (e.g. JRC Singapore, JRC Europe, JRC China) as sub-groups. Each sub-group manages its own trainees, records and certificates; JRC sees all sub-groups in one report.', '[]'),
+ ('d6', 5, 'Proposal 3: One certificate for three models', 'Proposed: one JRC TST certificate per trainee that lists JAN-901B, JAN-9201 and JAN-9301 as each is completed, with one number and one online check. Other makers'' type-specific certificates can be attached if needed, marked as submitted by the trainee.',
+   '["A: One certificate covering all completed JRC models", "B: Keep one certificate per model"]'),
+ ('d5', 6, 'Use of Stage 12 (Operation of the former ECDIS)', 'Proposed use for JAN-9301: a migration course for trainees moving from JAN-9201.', '[]')
+on conflict (id) do nothing;
+
+-- Updates for databases created with the earlier script (v2)
+update public.tasks set title = 'Meeting with the JRC team on 16 Dec 2026: proposal review', due = coalesce(due, '2026-12-16')
+  where id = '00000000-0000-4000-8000-000000000001' and title = 'Kick-off meeting with the JRC training team';
+delete from public.tasks where id = '00000000-0000-4000-8000-000000000015' and title = 'Co-branding and promotion to JRC customers';
+update public.decisions set no = 4, title = 'Proposal 2: JRC Group with sub-groups in the EDUROS LMS',
+  context = 'Proposed: a JRC Group in the LMS with JRC offices (e.g. JRC Singapore, JRC Europe, JRC China) as sub-groups. Each sub-group manages its own trainees, records and certificates; JRC sees all sub-groups in one report.',
+  options = '[]' where id = 'd4' and title like 'Kick-off%';
+update public.decisions set no = 6 where id = 'd5';
+
+insert into public.meetings (id, title, meet_date, meet_time, agenda) values
+ ('m1', 'JRC × EDUROS meeting: JAN-9301 proposal review', '2026-12-16', '10:30',
+  E'1. Proposal review and sign-off by section\n2. PoC scope (Stage 5 Route planning) and review schedule\n3. Timing and terms for sharing JAN-9301 software, emulator and UI data\n4. Our proposals: delivery on every device, JRC Group with sub-groups in the LMS, one certificate for three models\n5. Cyber security (IACS UR E26/E27): under review\n6. Next steps and follow-up actions')
 on conflict (id) do nothing;
 
 insert into public.phases (id, name, sort, start_date, due_date) values
