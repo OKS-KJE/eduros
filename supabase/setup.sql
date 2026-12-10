@@ -1,5 +1,5 @@
 -- =====================================================================
---  JAN-9301 Project Room — Supabase setup (v3: dates, phases, documents, meetings)
+--  JAN-9301 Project Room — Supabase setup (v3: dates, phases, documents, meetings, proposal 4)
 --  Run once in Supabase Dashboard → SQL Editor → New query → Run.
 --  Safe to re-run: tables use IF NOT EXISTS, policies are recreated,
 --  seed rows use ON CONFLICT DO NOTHING.
@@ -419,8 +419,8 @@ insert into public.sections (id, no, title, anchor, summary) values
  ('s07', 7, 'Course Outline & Timetable: 840 Minutes', 's6', 'Current JRC ECDIS course outline (Rev. 0.0) with 13 learning stages, carried over to JAN-9301 with stage content updated to JAN-9301 functions. See the ClassNK guide for how the stages cover the 10 NK learning areas.'),
  ('s09', 8, 'One Platform for All JRC ECDIS Series', 's8', 'JAN-901B, JAN-9201 and JAN-9301 on eduros.com with one pattern: one account and training history, the same course and certificate steps, one place to manage records and certificates, and a new model added as a series rather than a new system.'),
  ('s10', 9, 'Learning Records & Certification', 's9', 'Trainee results flow to the EDUROS LMS and certificate; example assessed actions for stages 5, 6, 7 and 11; results kept offline and synced when connected.'),
- ('s11', 10, 'Certificate Issuance Procedure', 'scert', 'Log in, contents learning, complete, test, pass, user verification (interview, guarantee letter), pass, JRC TST certificate issue.'),
- ('s15', 11, 'Our Proposals', 'sprop', '1) Delivery: web access with one-time install on first use (offline-capable), Windows PC, iPad / Android tablet. 2) A JRC Group in the EDUROS LMS with JRC offices (e.g. JRC Singapore, JRC Europe, JRC China) as sub-groups. 3) One certificate covering JAN-901B, JAN-9201 and JAN-9301, with other makers'' certificates attachable if needed.'),
+ ('s11', 10, 'Certificate Issuance Procedure', 'scert', 'Log in, contents learning, complete, test, pass, user verification (interview, guarantee letter), pass, JRC TST certificate issue; certificates checked on eduros.com by number or by name.'),
+ ('s15', 11, 'Our Proposals', 'sprop', '1) Delivery: web access with one-time install on first use (offline-capable), Windows PC, iPad / Android tablet. 2) A JRC Group in the EDUROS LMS with JRC offices (e.g. JRC Singapore, JRC Europe, JRC China) as sub-groups. 3) One certificate covering JAN-901B, JAN-9201 and JAN-9301, with other makers'' certificates attachable if needed. 4) Certificate search on eduros.com by certificate number or by name with date of birth, with the holder''s name masked.'),
  ('s12', 12, 'Roadmap 2026 – 2028', 's10', 'PoC Q4 2026 – Q1 2027 (Stage 5 Route planning), full development H1 2027, launch H2 2027, JAN-9301 release 2028.'),
  ('s13', 13, 'Under Review: Cyber Security (IACS UR E26/E27)', 'sreview', 'Not part of the type-specific syllabus. Options: A not included, B separate optional module on EDUROS, C add later if JRC confirms operator-level procedures.'),
  ('s14', 14, 'Roles & Points to Agree', 's11', 'What JRC provides (software, emulator, UI specifications and assets, technical review) and what EDUROS / KJ Engineering provides (development, platform, instructors, updates); points to agree, including our three proposals.')
@@ -453,7 +453,8 @@ insert into public.decisions (id, no, title, context, options) values
  ('d4', 4, 'Proposal 2: JRC Group with sub-groups in the EDUROS LMS', 'Proposed: a JRC Group in the LMS with JRC offices (e.g. JRC Singapore, JRC Europe, JRC China) as sub-groups. Each sub-group manages its own trainees, records and certificates; JRC sees all sub-groups in one report.', '[]'),
  ('d6', 5, 'Proposal 3: One certificate for three models', 'Proposed: one JRC TST certificate per trainee that lists JAN-901B, JAN-9201 and JAN-9301 as each is completed, with one number and one online check. Other makers'' type-specific certificates can be attached if needed, marked as submitted by the trainee.',
    '["A: One certificate covering all completed JRC models", "B: Keep one certificate per model"]'),
- ('d5', 6, 'Use of Stage 12 (Operation of the former ECDIS)', 'Proposed use for JAN-9301: a migration course for trainees moving from JAN-9201.', '[]')
+ ('d7', 6, 'Proposal 4: Certificate search by number or by name', 'Proposed: on eduros.com (TST Cert Verification), find a certificate by certificate number as today, or by name together with date of birth. Results show the holder''s name masked.', '[]'),
+ ('d5', 7, 'Use of Stage 12 (Operation of the former ECDIS)', 'Proposed use for JAN-9301: a migration course for trainees moving from JAN-9201.', '[]')
 on conflict (id) do nothing;
 
 -- Updates for databases created with the earlier script (v2)
@@ -463,11 +464,12 @@ delete from public.tasks where id = '00000000-0000-4000-8000-000000000015' and t
 update public.decisions set no = 4, title = 'Proposal 2: JRC Group with sub-groups in the EDUROS LMS',
   context = 'Proposed: a JRC Group in the LMS with JRC offices (e.g. JRC Singapore, JRC Europe, JRC China) as sub-groups. Each sub-group manages its own trainees, records and certificates; JRC sees all sub-groups in one report.',
   options = '[]' where id = 'd4' and title like 'Kick-off%';
-update public.decisions set no = 6 where id = 'd5';
+update public.decisions set no = 7 where id = 'd5';
+update public.meetings set agenda = replace(agenda, '4. Our proposals: delivery on every device, JRC Group with sub-groups in the LMS, one certificate for three models', '4. Our proposals: delivery on every device, JRC Group with sub-groups in the LMS, one certificate for three models, certificate search by number or by name') where id = 'm1' and agenda not like '%certificate search%';
 
 insert into public.meetings (id, title, meet_date, meet_time, agenda) values
  ('m1', 'JRC × EDUROS meeting: JAN-9301 proposal review', '2026-12-16', '10:30',
-  E'1. Proposal review and sign-off by section\n2. PoC scope (Stage 5 Route planning) and review schedule\n3. Timing and terms for sharing JAN-9301 software, emulator and UI data\n4. Our proposals: delivery on every device, JRC Group with sub-groups in the LMS, one certificate for three models\n5. Cyber security (IACS UR E26/E27): under review\n6. Next steps and follow-up actions')
+  E'1. Proposal review and sign-off by section\n2. PoC scope (Stage 5 Route planning) and review schedule\n3. Timing and terms for sharing JAN-9301 software, emulator and UI data\n4. Our proposals: delivery on every device, JRC Group with sub-groups in the LMS, one certificate for three models, certificate search by number or by name\n5. Cyber security (IACS UR E26/E27): under review\n6. Next steps and follow-up actions')
 on conflict (id) do nothing;
 
 insert into public.phases (id, name, sort, start_date, due_date) values

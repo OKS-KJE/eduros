@@ -164,8 +164,8 @@ tr.hl td{background:#FDEEEE;font-weight:600}
 @media (max-width:640px){.cyrow{grid-template-columns:1fr}}
 
 /* proposals */
-.props{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.pcard{background:var(--tint);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.props{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pcard{background:var(--tint);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .pcard .pn{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
 .pcard .pn b{width:32px;height:32px;border-radius:50%;background:var(--amber);color:#fff;display:grid;place-items:center;letter-spacing:0;font-size:14px}
 .pcard h3{margin:0}
@@ -185,10 +185,21 @@ tr.hl td{background:#FDEEEE;font-weight:600}
 .ucert .h span{font-weight:400;color:var(--muted);font-size:12px;font-family:ui-monospace,Consolas,monospace}
 .ucert table{font-size:13.5px;margin-top:6px}
 .ucert td{padding:5px 2px}
+.ucert td:first-child{white-space:nowrap;padding-right:8px}
 .ucert td.ok{color:#1F7A4D;font-weight:600;text-align:right}
 .ucert td.nx{color:var(--muted);text-align:right}
 .ucert .att{margin-top:8px;padding:7px 10px;border:1px dashed #B9BEC4;border-radius:6px;color:var(--muted);font-size:12.5px}
-@media (max-width:900px){.props{grid-template-columns:1fr}}
+@media (max-width:1100px){.props{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.props{grid-template-columns:1fr}}
+.vsearch{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px;display:flex;flex-direction:column;gap:8px}
+.vsearch .tabs{display:flex;gap:4px}
+.vsearch .tabs span{flex:1;text-align:center;padding:5px 6px;border-radius:6px;background:var(--tint);color:var(--muted);font-weight:600;font-size:12.5px}
+.vsearch .tabs span.on{background:var(--navy);color:#fff}
+.vsearch .fld{border:1px solid var(--line);border-radius:6px;padding:6px 9px;color:var(--muted);font-size:13px}
+.vsearch .fld b{display:block;font-size:11px;font-weight:600;color:var(--navy);letter-spacing:.04em}
+.vsearch .res{border-top:1px dashed #B9BEC4;padding-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vsearch .res .ok{color:#1F7A4D;font-weight:600}
+
 
 /* timetable */
 table.tt{font-size:13.5px}
@@ -488,7 +499,7 @@ a.visit:hover{background:var(--amber);color:#fff}
     <div class="grid g3" style="margin-top:28px">
       <div class="card"><h3>Two pass gates</h3><p class="small">A trainee must pass both the MCQ test and the user verification before a certificate is issued.</p></div>
       <div class="card"><h3>Identity assured</h3><p class="small">The interview and guarantee letter confirm that the certified person is the person who took the training.</p></div>
-      <div class="card"><h3>Public verification</h3><p class="small">Each JRC TST certificate number can be checked on eduros.com (TST Cert Verification).</p></div>
+      <div class="card"><h3>Public verification</h3><p class="small">Each JRC TST certificate can be checked on eduros.com (TST Cert Verification) by certificate number, or by name with date of birth.</p></div>
     </div>
   </div>
   <div class="foot"><span>JRC × EDUROS | JAN-9301 Training Proposal</span><span class="pg"></span></div>
@@ -498,7 +509,7 @@ a.visit:hover{background:var(--amber);color:#fff}
 <section id="sprop">
   <div class="wrap">
     <h2>Our Proposals</h2>
-    <p class="sub">Three proposals for discussion with JRC</p>
+    <p class="sub">Four proposals for discussion with JRC</p>
     <div class="props">
       <div class="pcard">
         <span class="pn"><b>1</b>Delivery</span>
@@ -525,6 +536,14 @@ a.visit:hover{background:var(--amber);color:#fff}
           <table><tbody><tr><td>JAN-901B</td><td class="ok">✓ Completed</td></tr><tr><td>JAN-9201</td><td class="ok">✓ Completed</td></tr><tr><td>JAN-9301</td><td class="nx">Added on completion</td></tr></tbody></table>
           <div class="att">+ Attached if needed: other makers’ type-specific certificates</div></div>
         <ul class="list"><li>One holder, one number and one online check on eduros.com, instead of one certificate per model</li><li>Other makers’ certificates kept as attachments, marked as submitted by the trainee</li></ul>
+      </div>
+      <div class="pcard">
+        <span class="pn"><b>4</b>Verification</span>
+        <h3>Find a certificate by number or by name</h3>
+        <div class="vsearch"><div class="tabs"><span>Cert No.</span><span class="on">Name</span></div>
+          <div class="fld"><b>NAME</b>As on the certificate</div><div class="fld"><b>DATE OF BIRTH</b>YYYY-MM-DD</div>
+          <div class="res"><span>H*** G*** · JRC-TST-XXXXX</span><span class="ok">✓ Valid</span></div></div>
+        <ul class="list"><li>Search by certificate number, as today, or by name with date of birth</li><li>Results show the holder’s name masked, so personal details stay protected</li></ul>
       </div>
     </div>
   </div>
@@ -589,7 +608,7 @@ a.visit:hover{background:var(--amber);color:#fff}
       <li><span class="n">1</span><span>PoC scope (Stage 5 Route planning) and review schedule</span></li>
       <li><span class="n">2</span><span>Timing and terms for sharing JAN-9301 software, emulator and UI data</span></li>
       <li><span class="n">3</span><span>Cyber security (IACS UR E26/E27): whether and how to cover it, under review</span></li>
-      <li><span class="n">4</span><span>Our proposals: delivery on every device, JRC Group with sub-groups in the LMS, one certificate for three models</span></li>
+      <li><span class="n">4</span><span>Our proposals: delivery on every device, JRC Group with sub-groups in the LMS, one certificate for three models, certificate search by number or by name</span></li>
     </ol>
   </div>
   <div class="foot"><span>KJ Engineering Co., Ltd. · www.kjeng.kr · www.eduros.com</span><span class="pg"></span></div>
