@@ -1,5 +1,5 @@
 -- =====================================================================
---  JAN-9301 Project Room — Supabase setup (v3: dates, phases, documents, meetings, proposal 4)
+--  JAN-9301 Project Room — Supabase setup (v4: dates, phases, documents, meetings, proposals, security & support)
 --  Run once in Supabase Dashboard → SQL Editor → New query → Run.
 --  Safe to re-run: tables use IF NOT EXISTS, policies are recreated,
 --  seed rows use ON CONFLICT DO NOTHING.
@@ -421,9 +421,10 @@ insert into public.sections (id, no, title, anchor, summary) values
  ('s10', 9, 'Learning Records & Certification', 's9', 'Trainee results flow to the EDUROS LMS and certificate; example assessed actions for stages 5, 6, 7 and 11; results kept offline and synced when connected.'),
  ('s11', 10, 'Certificate Issuance Procedure', 'scert', 'Log in, contents learning, complete, test, pass, user verification (interview, guarantee letter), pass, JRC TST certificate issue; certificates checked on eduros.com by number or by name.'),
  ('s15', 11, 'Our Proposals', 'sprop', '1) Delivery: web access with one-time install on first use (offline-capable), Windows PC, iPad / Android tablet. 2) A JRC Group in the EDUROS LMS with JRC offices (e.g. JRC Singapore, JRC Europe, JRC China) as sub-groups. 3) One certificate covering JAN-901B, JAN-9201 and JAN-9301, with other makers'' certificates attachable if needed. 4) Certificate search on eduros.com by certificate number or by name with date of birth, with the holder''s name masked.'),
- ('s12', 12, 'Roadmap 2026 – 2028', 's10', 'PoC Q4 2026 – Q1 2027 (Stage 5 Route planning), full development H1 2027, launch H2 2027, JAN-9301 release 2028.'),
- ('s13', 13, 'Under Review: Cyber Security (IACS UR E26/E27)', 'sreview', 'Not part of the type-specific syllabus. Options: A not included, B separate optional module on EDUROS, C add later if JRC confirms operator-level procedures.'),
- ('s14', 14, 'Roles & Points to Agree', 's11', 'What JRC provides (software, emulator, UI specifications and assets, technical review) and what EDUROS / KJ Engineering provides (development, platform, instructors, updates); points to agree, including our three proposals.')
+ ('s16', 12, 'Security & Customer Support', 'ssec', 'Server security for personal data protection: secure login and authentication fixes, certificates and member photos moved to private storage outside the web, malicious and leftover file checks, file-hash change monitoring, PHP and SQL error and security logs. Customer inquiries and incidents answered within 24 hours online, by email or by video call.'),
+ ('s12', 13, 'Roadmap 2026 – 2028', 's10', 'PoC Q4 2026 – Q1 2027 (Stage 5 Route planning), full development H1 2027, launch H2 2027, JAN-9301 release 2028.'),
+ ('s13', 14, 'Under Review: Cyber Security (IACS UR E26/E27)', 'sreview', 'Not part of the type-specific syllabus. Options: A not included, B separate optional module on EDUROS, C add later if JRC confirms operator-level procedures.'),
+ ('s14', 15, 'Roles & Points to Agree', 's11', 'What JRC provides (software, emulator, UI specifications and assets, technical review) and what EDUROS / KJ Engineering provides (development, platform, instructors, updates); points to agree, including our three proposals.')
 on conflict (id) do update set no = excluded.no, title = excluded.title, anchor = excluded.anchor, summary = excluded.summary;
 
 insert into public.tasks (id, title, owner, phase, status, start_date, due, done_date, sort) values
@@ -442,7 +443,9 @@ insert into public.tasks (id, title, owner, phase, status, start_date, due, done
  ('00000000-0000-4000-8000-000000000013', 'Launch the online service on EDUROS', 'kj', 'launch', 'todo', null, null, null, 1),
  ('00000000-0000-4000-8000-000000000014', 'Pilot with training centres and fleets', 'joint', 'launch', 'todo', null, null, null, 2),
  ('00000000-0000-4000-8000-000000000016', 'Align content with the final JAN-9301 software', 'joint', 'release', 'todo', null, null, null, 1),
- ('00000000-0000-4000-8000-000000000017', 'Global roll-out and updates aligned with JRC software releases', 'joint', 'release', 'todo', null, null, null, 2)
+ ('00000000-0000-4000-8000-000000000017', 'Global roll-out and updates aligned with JRC software releases', 'joint', 'release', 'todo', null, null, null, 2),
+ ('00000000-0000-4000-8000-000000000018', 'Server security: secure login, private storage for certificates and photos, file checks, change monitoring, error logs', 'kj', 'poc', 'doing', '2026-12-01', null, null, 18),
+ ('00000000-0000-4000-8000-000000000019', 'Set up 24-hour response for customer inquiries (online, email, video call)', 'kj', 'launch', 'todo', null, null, null, 19)
 on conflict (id) do nothing;
 
 insert into public.decisions (id, no, title, context, options) values

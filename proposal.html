@@ -201,6 +201,25 @@ tr.hl td{background:#FDEEEE;font-weight:600}
 .vsearch .res .ok{color:#1F7A4D;font-weight:600}
 
 
+/* security and support */
+.secgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.secc{background:var(--tint);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0;border-top:4px solid var(--navy)}
+.secc .n{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.secc h3{margin:0;font-size:17px;line-height:1.3}
+.secc p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+.secc .st{margin-top:auto;align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1F7A4D;background:#E6F2EC;border-radius:4px;padding:3px 8px}
+.secc .st.plan{color:#8A5A00;background:#FBF0D9}
+.support{margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;border:2px solid var(--amber);border-radius:14px;padding:20px 24px}
+.support .h24{font-family:Georgia,"Times New Roman",serif;font-size:56px;font-weight:700;color:var(--amber);line-height:1}
+.support .h24 span{display:block;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.support h3{margin:0 0 6px}
+.support p{margin:0 0 12px;font-size:15px;color:var(--muted)}
+.chan{display:flex;gap:10px;flex-wrap:wrap}
+.chan div{background:var(--tint);border-radius:8px;padding:9px 14px;font-size:14px;min-width:0}
+.chan div b{display:block;color:var(--navy);font-size:15px}
+@media (max-width:1100px){.secgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.secgrid{grid-template-columns:1fr}.support{grid-template-columns:1fr}}
+
 /* timetable */
 table.tt{font-size:13.5px}
 table.tt th{padding:8px 8px;font-size:12.5px}
@@ -544,6 +563,30 @@ a.visit:hover{background:var(--amber);color:#fff}
           <div class="fld"><b>NAME</b>As on the certificate</div><div class="fld"><b>DATE OF BIRTH</b>YYYY-MM-DD</div>
           <div class="res"><span>H*** G*** · JRC-TST-XXXXX</span><span class="ok">✓ Valid</span></div></div>
         <ul class="list"><li>Search by certificate number, as today, or by name with date of birth</li><li>Results show the holder’s name masked, so personal details stay protected</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>JRC × EDUROS | JAN-9301 Training Proposal</span><span class="pg"></span></div>
+</section>
+
+<!-- Security and Support -->
+<section id="ssec">
+  <div class="wrap">
+    <h2>Security &amp; Customer Support</h2>
+    <p class="sub">Stronger personal data protection on the EDUROS server, and answers within 24 hours</p>
+    <div class="secgrid">
+      <div class="secc"><span class="n">1 · Login</span><h3>Secure login</h3><p>Weak points in login handling and user authentication are fixed, to protect every trainee account.</p><span class="st">Being applied</span></div>
+      <div class="secc"><span class="n">2 · Storage</span><h3>Private storage</h3><p>Certificates and member photos move out of the public web area to private storage outside the web, shown only to authorised users.</p><span class="st plan">Moving</span></div>
+      <div class="secc"><span class="n">3 · Files</span><h3>Malicious file check</h3><p>Suspicious files, unneeded test sources and backup files are found and removed from the server.</p><span class="st">Being applied</span></div>
+      <div class="secc"><span class="n">4 · Integrity</span><h3>File change monitoring</h3><p>File hashes detect new, changed and deleted files automatically, so any tampering is noticed at once.</p><span class="st">Being applied</span></div>
+      <div class="secc"><span class="n">5 · Logs</span><h3>Error and security logs</h3><p>PHP and SQL errors are recorded and reviewed to spot unusual activity early.</p><span class="st">Being applied</span></div>
+    </div>
+    <div class="support">
+      <div class="h24">24h<span>Response time</span></div>
+      <div>
+        <h3>Customer inquiries and incidents answered within 24 hours</h3>
+        <p>Not only system faults: questions from trainees, shipping companies and JRC offices are answered within 24 hours, by the channel that suits them.</p>
+        <div class="chan"><div><b>Online</b>Inquiry on eduros.com</div><div><b>Email</b>Written answer and follow-up</div><div><b>Video call</b>Screen-shared help for complex cases</div></div>
       </div>
     </div>
   </div>
