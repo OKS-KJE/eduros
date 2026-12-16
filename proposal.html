@@ -220,6 +220,21 @@ tr.hl td{background:#FDEEEE;font-weight:600}
 @media (max-width:1100px){.secgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:700px){.secgrid{grid-template-columns:1fr}.support{grid-template-columns:1fr}}
 
+/* development quote */
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}
+.qtotal{background:var(--navy);color:#fff;border-radius:14px;padding:24px 26px;display:flex;flex-direction:column;gap:6px}
+.qtotal .k{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FF8A8D}
+.qtotal .v{font-family:Georgia,"Times New Roman",serif;font-size:44px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.qtotal .f{font-size:15px;color:#D4E4EC;font-variant-numeric:tabular-nums}
+.qfacts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.qfacts div{background:var(--tint);border-radius:10px;padding:12px 14px;min-width:0}
+.qfacts b{display:block;font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}
+.qfacts span{font-size:13px;color:var(--muted)}
+table.qt td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.qt tr.sum td{font-weight:700;border-top:2px solid var(--navy);border-bottom:0}
+.qnote{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.55}
+@media (max-width:900px){.qgrid{grid-template-columns:1fr}}
+
 /* timetable */
 table.tt{font-size:13.5px}
 table.tt th{padding:8px 8px;font-size:12.5px}
@@ -605,6 +620,37 @@ a.visit:hover{background:var(--amber);color:#fff}
         <div><div class="dot"></div><div class="when">H1 2027</div><div class="card"><h3>Full development</h3><p class="small">All 13 stages, MCQ bank, JAN-9301 series added to the EDUROS LMS</p></div></div>
         <div><div class="dot"></div><div class="when">H2 2027</div><div class="card"><h3>Launch</h3><p class="small">Online service on EDUROS; pilot with training centres and fleets</p></div></div>
         <div class="last"><div class="dot"></div><div class="when">2028</div><div class="card"><h3>JAN-9301 release</h3><p class="small">Alignment with final software, updates and global roll-out</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>JRC × EDUROS | JAN-9301 Training Proposal</span><span class="pg"></span></div>
+</section>
+
+<!-- Development quote -->
+<section id="squote">
+  <div class="wrap">
+    <h2>Development Quote</h2>
+    <p class="sub">Revised estimate based on our April 2025 proposal and the updated project scope</p>
+    <div class="qgrid">
+      <div>
+        <div class="qtotal"><span class="k">Total estimated cost</span><span class="v">JPY 33,320,000</span><span class="f">49 man-months × JPY 680,000 average rate</span></div>
+        <div class="qfacts">
+          <div><b>49 M/M</b><span>Total man-months</span></div>
+          <div><b>JPY 680,000</b><span>Average rate per man-month</span></div>
+          <div><b>12 months</b><span>Development period</span></div>
+          <div><b>6 people</b><span>Dedicated development team</span></div>
+        </div>
+      </div>
+      <div>
+        <table class="qt"><thead><tr><th>Team composition</th><th style="text-align:right">People</th></tr></thead><tbody>
+          <tr><td>Project Manager</td><td class="r">1</td></tr>
+          <tr><td>Content Analyst / Designer</td><td class="r">1</td></tr>
+          <tr><td>Front-End Developers</td><td class="r">2</td></tr>
+          <tr><td>Back-End Developer</td><td class="r">1</td></tr>
+          <tr><td>Designer</td><td class="r">1</td></tr>
+          <tr class="sum"><td>Total team · 49 M/M over 12 months</td><td class="r">6</td></tr>
+        </tbody></table>
+        <p class="qnote">The final cost may be adjusted once the scope is confirmed, in particular the extent of differences between the JAN-9201 and JAN-9301 interfaces and operating procedures, and any exercises or chapters added beyond the agreed structure. The 12-month period starts at kick-off once JRC’s first materials (support confirmation, TST syllabus, JAN-9201 vs. JAN-9301 comparison) are received; later materials follow in stages.</p>
       </div>
     </div>
   </div>
