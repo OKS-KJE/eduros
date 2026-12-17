@@ -235,6 +235,31 @@ table.qt tr.sum td{font-weight:700;border-top:2px solid var(--navy);border-botto
 .qnote{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.55}
 @media (max-width:900px){.qgrid{grid-template-columns:1fr}}
 
+/* customer self-service */
+.csgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;align-items:start}
+.csflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.csstep{background:var(--tint);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0;position:relative}
+.csstep .n{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.csstep b{color:var(--navy);font-size:15px;line-height:1.3}
+.csstep p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.models{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.models span{font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;border:1.5px solid var(--amber);color:var(--amber);background:#fff}
+.models span.on{background:var(--amber);color:#fff}
+.csben{margin-top:14px}
+.csben li{font-size:15px;margin:5px 0}
+.nas{border:2px solid var(--navy);border-radius:12px;padding:16px 18px;background:#fff}
+.nas .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.nas .hd b{font-size:17px;color:var(--navy)}
+.nas .hd span{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.ftree{margin:10px 0 0;padding:10px 12px;background:var(--tint);border-radius:8px;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.7;color:var(--fg)}
+.ftree .dim{color:var(--muted)}
+.nas ul.list li{font-size:14.5px;margin:5px 0}
+.devs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.devs span{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--ice);color:var(--navy);font-weight:600}
+@media (max-width:1100px){.csflow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.csgrid{grid-template-columns:1fr}}
+@media (max-width:560px){.csflow{grid-template-columns:1fr}}
+
 /* timetable */
 table.tt{font-size:13.5px}
 table.tt th{padding:8px 8px;font-size:12.5px}
@@ -578,6 +603,37 @@ a.visit:hover{background:var(--amber);color:#fff}
           <div class="fld"><b>NAME</b>As on the certificate</div><div class="fld"><b>DATE OF BIRTH</b>YYYY-MM-DD</div>
           <div class="res"><span>H*** G*** · JRC-TST-XXXXX</span><span class="ok">✓ Valid</span></div></div>
         <ul class="list"><li>Search by certificate number, as today, or by name with date of birth</li><li>Results show the holder’s name masked, so personal details stay protected</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>JRC × EDUROS | JAN-9301 Training Proposal</span><span class="pg"></span></div>
+</section>
+
+<!-- Customer self-service -->
+<section id="sself">
+  <div class="wrap">
+    <h2>Customer Self-Service</h2>
+    <p class="sub">Shipping companies and JRC offices choose the models and register their own applicants, with a file box for their records</p>
+    <div class="csgrid">
+      <div>
+        <h3 style="margin-bottom:10px">Applicant registration on eduros.com</h3>
+        <div class="csflow">
+          <div class="csstep"><span class="n">1</span><b>Customer sign-in</b><p>Company or JRC office account with its own administrators</p></div>
+          <div class="csstep"><span class="n">2</span><b>Choose models</b><p>One, two or all three</p><div class="models"><span class="on">JAN-901B</span><span>JAN-9201</span><span class="on">JAN-9301</span></div></div>
+          <div class="csstep"><span class="n">3</span><b>Register applicants</b><p>One by one, or many at once from an Excel list</p></div>
+          <div class="csstep"><span class="n">4</span><b>Follow progress</b><p>Learning status, test results and certificates per applicant</p></div>
+        </div>
+        <ul class="list csben">
+          <li>Applicants get access to the selected models at once, with no e-mail exchange with EDUROS</li>
+          <li>Each company sees and manages only its own applicants, inside the JRC Group structure</li>
+          <li>The same menu works for JAN-901B, JAN-9201 and JAN-9301</li>
+        </ul>
+      </div>
+      <div class="nas">
+        <div class="hd"><b>Customer file box</b><span>Synology Drive on the EDUROS NAS</span></div>
+        <div class="ftree">📁 Company A<br>&nbsp;├ 📁 Certificates <span class="dim">(PDF)</span><br>&nbsp;├ 📁 Guarantee letters<br>&nbsp;├ 📁 Applicant lists <span class="dim">(Excel)</span><br>&nbsp;└ 📁 Training reports</div>
+        <ul class="list" style="margin-top:10px"><li>Customers open their own folder from the web, a desktop app or a mobile app, and files stay in sync</li><li>Access per company and per user; the other companies’ folders are never visible</li><li>Kept on EDUROS storage outside the public website, with version history</li></ul>
+        <div class="devs"><span>Web</span><span>Windows / macOS</span><span>iOS / Android</span></div>
       </div>
     </div>
   </div>
