@@ -128,6 +128,21 @@ details summary{cursor:pointer;color:var(--info);font-size:12.5px}
 .addf{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2.4fr) minmax(0,1.2fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:12px}
 .addf label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
 .confirm{display:inline-flex;gap:6px;align-items:center;font-size:12px}
+.btn.res{white-space:nowrap}.btn.res.has{border-color:var(--info);color:var(--info);background:var(--info-weak)}
+.rdlg{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.35);display:grid;place-items:center;padding:16px}
+.rpanel{background:var(--surface);color:var(--fg);border-radius:12px;width:min(640px,100%);max-height:90vh;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.rhd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.rhd h3{margin:2px 0 0;font-size:16px}
+.rlist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px}
+.rlist li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-top:1px solid var(--line)}.rlist li:first-child{border-top:0}
+.rlist li.empty{color:var(--muted);font-size:13px}
+.rn{flex:1;min-width:0;display:flex;flex-direction:column}.rn a,.rn .lnk{overflow-wrap:anywhere;text-align:left}
+.rm{font-size:11.5px;color:var(--muted)}
+.lnk{background:none;border:0;padding:0;color:var(--info);text-decoration:underline;cursor:pointer;font:inherit}
+.rform{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) auto;gap:8px;align-items:end}
+.rform label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.rform input{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 8px}
+.rup{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.small{font-size:12px;color:var(--muted)}
+@media (max-width:560px){.rform{grid-template-columns:1fr}}
 .acct{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
 #sync.saving{color:var(--warn)} #sync.err{color:var(--bad)}
 .gate{max-width:520px;margin:40px auto;display:flex;flex-direction:column;gap:12px}
@@ -177,6 +192,7 @@ details summary{cursor:pointer;color:var(--info);font-size:12.5px}
   <section id="v-team" hidden></section>
   <div class="foot"><span id="footmsg">Data is saved in this browser. Use Backup / Restore to pass the sheet between team members, or Export CSV to open it in Excel.</span><span><a href="#" id="reset">Reset to the initial plan</a></span></div>
 </main>
+<div class="rdlg" id="resdlg" hidden></div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -240,7 +256,7 @@ const JOBS=[
  J('J37','LMS','Customer portal: company sign-in with its own administrators','hyh','2027-05-01','2027-06-30'),
  J('J38','LMS','Customer portal: choose one, two or all of JAN-901B / JAN-9201 / JAN-9301 and register applicants (one by one or Excel list)','hyh','2027-06-01','2027-07-31'),
  J('J39','LMS','Customer portal: progress, test results and certificates per applicant','hyh','2027-07-01','2027-08-31'),
- J('J40','Development','Customer file box: Synology Drive on the EDUROS NAS, folder per company, access rights, version history','pks','2027-05-01','2027-06-30'),
+ J('J40','Development','Customer file box: Synology Drive on the EDUROS NAS, folder per company, access rights, version history','pgs','2027-05-01','2027-06-30'),
  J('J41','Design','Customer portal screens (sign-in, model selection, applicant registration, progress)','pkh','2027-04-01','2027-05-15')
 ];
 function seed(){
@@ -328,12 +344,12 @@ function renderLessons(){
   const rows=[]; let lastC=0,lastS=0;
   const vis=D.lessons.filter(l=>(S.fc==='all'||l.c==+S.fc)&&(S.fs==='all'||itemStatus(l,LSTAGES)===S.fs||(S.fs==='late'&&isLate(l.due,itemStatus(l,LSTAGES))))&&involves(l,LSTAGES,S.who)&&(!q||(l.id+' '+l.title+' '+l.note).toLowerCase().includes(q)));
   vis.forEach(l=>{
-    if(l.c!==lastC){ const n=D.lessons.filter(x=>x.c===l.c).length; rows.push(`<tr class="grp"><td colspan="${8+LSTAGES.length}">${l.c}. ${esc(SYL.courses[l.c])}<span class="m">${n} lessons · ${(SYL.narr[l.c]||0).toLocaleString()} narration lines × eng/kor/jpn · due ${esc(COURSE_DUE[l.c])}</span></td></tr>`); lastC=l.c; lastS=0; }
-    if(l.s!==lastS){ rows.push(`<tr class="sub"><td colspan="${8+LSTAGES.length}">${l.c}.${l.s} ${esc(SYL.subs[l.c+'.'+l.s]||'')}</td></tr>`); lastS=l.s; }
+    if(l.c!==lastC){ const n=D.lessons.filter(x=>x.c===l.c).length; rows.push(`<tr class="grp"><td colspan="${10+LSTAGES.length}">${l.c}. ${esc(SYL.courses[l.c])}<span class="m">${n} lessons · ${(SYL.narr[l.c]||0).toLocaleString()} narration lines × eng/kor/jpn · due ${esc(COURSE_DUE[l.c])}</span></td></tr>`); lastC=l.c; lastS=0; }
+    if(l.s!==lastS){ rows.push(`<tr class="sub"><td colspan="${10+LSTAGES.length}">${l.c}.${l.s} ${esc(SYL.subs[l.c+'.'+l.s]||'')}</td></tr>`); lastS=l.s; }
     const st=itemStatus(l,LSTAGES);
     rows.push(`<tr class="${st==='removed'?'removed':''}"><td class="mono">${esc(l.id)}</td><td class="t">${esc(l.title)}</td><td class="n mono">${esc(mmss(l.sec))}</td><td class="mono">${esc(l.ref)}</td>
       <td>${changeSel(l.change,`data-lchange="${esc(l.id)}"`)}</td><td>${ownerSel(l.id,l.owner,`data-lowner="${esc(l.id)}"`)}</td>${stageCells(l,LSTAGES,'lst')}
-      <td><input type="date" id="ld-${esc(l.id)}" data-ldue="${esc(l.id)}" value="${esc(l.due)}" aria-label="Due"></td><td>${pill(st,l.due)}</td><td style="min-width:160px"><input type="text" id="ln-${esc(l.id)}" data-lnote="${esc(l.id)}" value="${esc(l.note)}" placeholder="Note" aria-label="Note"></td></tr>`);
+      <td><input type="date" id="ld-${esc(l.id)}" data-ldue="${esc(l.id)}" value="${esc(l.due)}" aria-label="Due"></td><td>${pill(st,l.due)}</td>${resCell('L',l)}<td style="min-width:160px"><input type="text" id="ln-${esc(l.id)}" data-lnote="${esc(l.id)}" value="${esc(l.note)}" placeholder="Note" aria-label="Note"></td></tr>`);
   });
   v.innerHTML=`<h2>Courses &amp; lessons</h2><p class="desc">The 10 courses and ${D.lessons.length} lessons of the JAN-9201 training, as the starting point for JAN-9301. First set the JAN-9301 change for each lesson from the comparison document (Same / Modified / New / Removed), then tick each stage when it is finished. The 9201 video length and manual page help to size the work.</p>
    <div class="filters"><label>Course <select id="fc">${['all',...Object.keys(SYL.courses)].map(c=>`<option value="${c}"${S.fc==c?' selected':''}>${c==='all'?'All courses':c+'. '+esc(SYL.courses[c])}</option>`).join('')}</select></label>
@@ -341,8 +357,8 @@ function renderLessons(){
      <label>Search <input type="text" id="fq" value="${esc(S.q)}" placeholder="Lesson title or no."></label>
      <button class="btn sm" type="button" data-addlesson>Add a new JAN-9301 lesson</button>
      <span class="mono" style="color:var(--muted)">${vis.length} shown</span></div>
-   <div class="tbl"><table><thead><tr><th>No.</th><th>Lesson (JAN-9201 title)</th><th class="n">9201 video</th><th>9201 manual</th><th>JAN-9301 change</th><th>Owner (build)</th>${stageHead(LSTAGES)}<th>Due</th><th>Status</th><th>Note</th></tr></thead>
-   <tbody>${rows.join('')||`<tr><td colspan="${8+LSTAGES.length}" style="color:var(--muted);padding:14px">No lessons match these filters.</td></tr>`}</tbody></table></div>`;
+   <div class="tbl"><table><thead><tr><th>No.</th><th>Lesson (JAN-9201 title)</th><th class="n">9201 video</th><th>9201 manual</th><th>JAN-9301 change</th><th>Owner (build)</th>${stageHead(LSTAGES)}<th>Due</th><th>Status</th><th class="c">Results</th><th>Note</th></tr></thead>
+   <tbody>${rows.join('')||`<tr><td colspan="${10+LSTAGES.length}" style="color:var(--muted);padding:14px">No lessons match these filters.</td></tr>`}</tbody></table></div>`;
   wireCommon(v);
   $('#fc').addEventListener('change',e=>{ S.fc=e.target.value; render(); });
   $('#fs').addEventListener('change',e=>{ S.fs=e.target.value; render(); });
@@ -359,9 +375,9 @@ function renderEx(){
     return `<tr class="${st==='removed'?'removed':''}"><td class="mono"><b>${esc(e.id)}</b><div style="color:var(--muted)">9201 Ex. ${esc(e.src)}</div></td>
       <td class="t"><b>${esc(e.title)}</b><details><summary>${e.items.length} tasks in JAN-9201</summary><ol class="exitems">${e.items.map(i=>`<li>${esc(i.task)}${i.ref?` <span class="mono">(${esc(i.ref)})</span>`:''}</li>`).join('')}</ol></details></td>
       <td>${changeSel(e.change,`data-echange="${esc(e.id)}"`)}</td><td>${ownerSel(e.id,e.owner,`data-eowner="${esc(e.id)}"`)}</td>${stageCells(e,ESTAGES,'est')}
-      <td><input type="date" id="ed-${esc(e.id)}" data-edue="${esc(e.id)}" value="${esc(e.due)}" aria-label="Due"></td><td>${pill(st,e.due)}</td><td style="min-width:160px"><input type="text" id="en-${esc(e.id)}" data-enote="${esc(e.id)}" value="${esc(e.note)}" placeholder="Note" aria-label="Note"></td></tr>`; }).join('');
+      <td><input type="date" id="ed-${esc(e.id)}" data-edue="${esc(e.id)}" value="${esc(e.due)}" aria-label="Due"></td><td>${pill(st,e.due)}</td>${resCell('E',e)}<td style="min-width:160px"><input type="text" id="en-${esc(e.id)}" data-enote="${esc(e.id)}" value="${esc(e.note)}" placeholder="Note" aria-label="Note"></td></tr>`; }).join('');
   v.innerHTML=`<h2>Exercises E1–E5</h2><p class="desc">Simulator-based practical exercises (about 1 hour in total), adapted or newly created for JAN-9301 from the five JAN-9201 exercise sets. Open a row to see the JAN-9201 tasks; their content numbers point to the lessons they practise.</p>
-   <div class="tbl"><table><thead><tr><th>Exercise</th><th>Title and JAN-9201 tasks</th><th>JAN-9301 change</th><th>Owner</th>${stageHead(ESTAGES)}<th>Due</th><th>Status</th><th>Note</th></tr></thead><tbody>${rows||`<tr><td colspan="${7+ESTAGES.length}" style="color:var(--muted);padding:14px">No exercises for this person.</td></tr>`}</tbody></table></div>`;
+   <div class="tbl"><table><thead><tr><th>Exercise</th><th>Title and JAN-9201 tasks</th><th>JAN-9301 change</th><th>Owner</th>${stageHead(ESTAGES)}<th>Due</th><th>Status</th><th class="c">Results</th><th>Note</th></tr></thead><tbody>${rows||`<tr><td colspan="${8+ESTAGES.length}" style="color:var(--muted);padding:14px">No exercises for this person.</td></tr>`}</tbody></table></div>`;
   wireCommon(v);
 }
 
@@ -373,17 +389,17 @@ function renderJobs(){
   const groups=[...new Set((S.jg==='owner'?TEAM.map(t=>t.id):D.jobs.map(j=>j.area)))].filter(g=>list.some(j=>key(j)===g));
   const body=groups.map(g=>{ const js=list.filter(j=>key(j)===g).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
     const label=S.jg==='owner'?`${esc(TM[g].name)}<span class="m">${esc(TM[g].role)}</span>`:esc(g);
-    return `<tr class="grp"><td colspan="9">${label}<span class="m">${js.filter(j=>j.status==='done').length} / ${js.length} done</span></td></tr>`+js.map(j=>`<tr>
+    return `<tr class="grp"><td colspan="10">${label}<span class="m">${js.filter(j=>j.status==='done').length} / ${js.length} done</span></td></tr>`+js.map(j=>`<tr>
       <td class="mono">${esc(j.id)}</td><td class="mono">${esc(j.area)}</td><td class="t">${esc(j.title)}</td><td>${ownerSel(j.id,j.owner,`data-jowner="${esc(j.id)}"`)}</td>
       <td><select data-jstatus="${esc(j.id)}" aria-label="Status">${Object.entries(JSTATUS).map(([k,l])=>`<option value="${k}"${j.status===k?' selected':''}>${l}</option>`).join('')}</select> ${isLate(j.due,j.status)?'<span class="pill late">Overdue</span>':''}</td>
       <td><input type="date" id="js-${esc(j.id)}" data-jdate="${esc(j.id)}" data-k="start" value="${esc(j.start)}" aria-label="Start"></td>
       <td><input type="date" id="jd-${esc(j.id)}" data-jdate="${esc(j.id)}" data-k="due" value="${esc(j.due)}" aria-label="Planned completion"></td>
       <td><input type="date" id="jc-${esc(j.id)}" data-jdate="${esc(j.id)}" data-k="doneOn" value="${esc(j.doneOn)}" aria-label="Completed"></td>
-      <td style="min-width:180px;white-space:nowrap"><input type="text" id="jn-${esc(j.id)}" data-jnote="${esc(j.id)}" value="${esc(j.note)}" placeholder="Note" aria-label="Note" style="width:calc(100% - 34px)"> ${S.confirm===j.id?`<span class="confirm"><button class="btn sm" type="button" data-jdel="${esc(j.id)}">Delete</button><button class="btn sm ghost" type="button" data-nodel>Keep</button></span>`:`<button class="btn sm ghost" type="button" data-jask="${esc(j.id)}" aria-label="Delete job" title="Delete job">✕</button>`}</td></tr>`).join(''); }).join('');
+      ${resCell('J',j)}<td style="min-width:180px;white-space:nowrap"><input type="text" id="jn-${esc(j.id)}" data-jnote="${esc(j.id)}" value="${esc(j.note)}" placeholder="Note" aria-label="Note" style="width:calc(100% - 34px)"> ${S.confirm===j.id?`<span class="confirm"><button class="btn sm" type="button" data-jdel="${esc(j.id)}">Delete</button><button class="btn sm ghost" type="button" data-nodel>Keep</button></span>`:`<button class="btn sm ghost" type="button" data-jask="${esc(j.id)}" aria-label="Delete job" title="Delete job">✕</button>`}</td></tr>`).join(''); }).join('');
   const areas=[...new Set(D.jobs.map(j=>j.area))];
   v.innerHTML=`<h2>Platform &amp; common jobs</h2><p class="desc">Jobs outside the lessons: management, materials and reviews with JRC, architecture, LMS, simulator core, media pipelines and design. Setting a completed date marks the job Done.</p>
    <div class="filters"><label>Group by <select id="jg"><option value="owner"${S.jg==='owner'?' selected':''}>Person</option><option value="area"${S.jg==='area'?' selected':''}>Area</option></select></label></div>
-   <div class="tbl"><table><thead><tr><th>No.</th><th>Area</th><th>Job</th><th>Owner</th><th>Status</th><th>Start</th><th>Planned completion</th><th>Completed</th><th>Note</th></tr></thead><tbody>${body||'<tr><td colspan="9" style="color:var(--muted);padding:14px">No jobs for this person.</td></tr>'}</tbody></table></div>
+   <div class="tbl"><table><thead><tr><th>No.</th><th>Area</th><th>Job</th><th>Owner</th><th>Status</th><th>Start</th><th>Planned completion</th><th>Completed</th><th class="c">Results</th><th>Note</th></tr></thead><tbody>${body||'<tr><td colspan="10" style="color:var(--muted);padding:14px">No jobs for this person.</td></tr>'}</tbody></table></div>
    <form class="panel addf" id="addjob"><label>Area<input type="text" id="aj-area" list="areas" required placeholder="e.g. Client"><datalist id="areas">${areas.map(a=>`<option value="${esc(a)}">`).join('')}</datalist></label>
      <label>New job<input type="text" id="aj-title" required placeholder="What needs to be done"></label>
      <label>Owner${ownerSel('aj',S.who==='all'?'pgs':S.who,'id="aj-owner"')}</label><label>Planned completion<input type="date" id="aj-due"></label><button class="btn primary" type="submit">Add job</button></form>`;
@@ -429,7 +445,7 @@ const MS_SEED=[
  [3,'Content mapping final (Same / Modified / New / Removed)','pgs','No TBD left'],[3,'UI design system ready (eng / kor / jpn fonts)','pkh','Design guide'],[3,'Materials (c) received: JAN-9301 simulator module and specifications','phk',''],[3,'Simulator core and media pipelines running','aur','Menu structure on screen; first narration files'],[3,'Server security measures applied','hyh','Security check report'],
  [4,'Operation panel and chart display working','aur','Demo build'],[4,'Courses 1–2 lessons built','aur','Lessons ready for JRC review'],[4,'Narration pipeline eng / kor / jpn in use','mar','Sample voice files approved'],
  [5,'Course 3 lessons and exercise E1 built','aur',''],[5,'Exercise engine and results sync to the LMS','hyh','Results visible in the LMS'],
- [6,'Courses 4–5 lessons and exercise E2 built','aur',''],[6,'Customer file box on Synology Drive ready (folder per company)','pks','Test company folder with access rights'],[6,'JAN-9301 course and JRC Group with sub-groups in the LMS','hyh',''],[6,'First JRC review round (courses 1–5)','phk','JRC comments list'],
+ [6,'Courses 4–5 lessons and exercise E2 built','aur',''],[6,'Customer file box on Synology Drive ready (folder per company)','pgs','Test company folder with access rights'],[6,'JAN-9301 course and JRC Group with sub-groups in the LMS','hyh',''],[6,'First JRC review round (courses 1–5)','phk','JRC comments list'],
  [7,'Courses 6–7 lessons and exercise E3 built','mar',''],[7,'Customer portal: model selection and applicant registration working','hyh','Test company registers applicants for 1, 2 and 3 models'],[7,'One-time install and offline use on PC and tablet','aur',''],[7,'Unified certificate design approved','pkh',''],
  [8,'Courses 8–10 lessons and exercises E4–E5 built','mar',''],[8,'Unified certificate and certificate search by number or name','hyh',''],
  [9,'All lessons and exercises complete (content freeze)','pgs','Full build'],[9,'Materials (d) received: final JAN-9301 software','phk',''],[9,'Assessment test (20 MCQ) updated','hyh',''],[9,'Subtitles eng / kor / jpn complete','mar',''],
@@ -444,7 +460,7 @@ if(!Array.isArray(D.milestones)){ D.milestones=msSeed(); D.ver=2; save(); }
 if((D.ver||1)<3){ JOBS.slice(36).forEach(j=>{ if(!D.jobs.some(x=>x.title===j.title)){ const c=JSON.parse(JSON.stringify(j)); if(D.jobs.some(x=>x.id===c.id)){ c.id='J'+String(Math.max(0,...D.jobs.map(x=>+x.id.slice(1)||0))+1).padStart(2,'0'); } D.jobs.push(c); } });
   MS_SEED.forEach(x=>{ if(!D.milestones.some(y=>y.title===x[1])) D.milestones.push(M(...x)); }); D.ver=3; save(); }
 // owner id 'bkh' was renamed to 'pkh'
-['lessons','ex','jobs','milestones'].forEach(k=>(D[k]||[]).forEach(x=>{ if(x.owner==='bkh'){ x.owner='pkh'; mig=1; } })); if(mig) save();
+['lessons','ex','jobs','milestones'].forEach(k=>(D[k]||[]).forEach(x=>{ if(x.owner==='bkh'){ x.owner='pkh'; mig=1; } if(x.owner==='pks'){ x.owner='pgs'; mig=1; } })); if(mig) save();
 }
 if(MODE==='local') migrateD();
 function monthItems(m){ // lessons, exercises and jobs due in this month
@@ -471,15 +487,15 @@ function renderMilestones(){
     <td><input type="date" id="md-${esc(x.id)}" data-msk="due" data-ms="${esc(x.id)}" value="${esc(x.due)}" aria-label="Due"></td>
     <td><select data-msstatus="${esc(x.id)}" aria-label="Status">${Object.entries(MSTATUS).map(([k,l])=>`<option value="${k}"${x.status===k?' selected':''}>${l}</option>`).join('')}</select> ${x.status!=='done'&&isLate(x.due,x.status)?'<span class="pill late">Overdue</span>':''}</td>
     <td class="mono">${esc(x.doneOn||'')}</td>
-    <td style="min-width:150px;white-space:nowrap"><input type="text" id="mn-${esc(x.id)}" data-msk="note" data-ms="${esc(x.id)}" value="${esc(x.note)}" placeholder="Note" aria-label="Note" style="width:calc(100% - 34px)"> ${S.confirm===x.id?`<span class="confirm"><button class="btn sm" type="button" data-msdel="${esc(x.id)}">Delete</button><button class="btn sm ghost" type="button" data-nodel>Keep</button></span>`:`<button class="btn sm ghost" type="button" data-msask="${esc(x.id)}" title="Delete milestone" aria-label="Delete milestone">✕</button>`}</td></tr>`).join('');
+    ${resCell('M',x)}<td style="min-width:150px;white-space:nowrap"><input type="text" id="mn-${esc(x.id)}" data-msk="note" data-ms="${esc(x.id)}" value="${esc(x.note)}" placeholder="Note" aria-label="Note" style="width:calc(100% - 34px)"> ${S.confirm===x.id?`<span class="confirm"><button class="btn sm" type="button" data-msdel="${esc(x.id)}">Delete</button><button class="btn sm ghost" type="button" data-nodel>Keep</button></span>`:`<button class="btn sm ghost" type="button" data-msask="${esc(x.id)}" title="Delete milestone" aria-label="Delete milestone">✕</button>`}</td></tr>`).join('');
   const irows=items.sort((a,b)=>a.due.localeCompare(b.due)).map(x=>`<tr><td class="mono">${esc(x.kind)}</td><td class="mono">${esc(x.id)}</td><td class="t">${esc(x.title)}</td><td>${esc(TM[x.owner]?TM[x.owner].name:x.owner)}</td><td class="mono">${esc(x.due)}</td><td>${pill(x.status,x.due)}</td></tr>`).join('');
   v.innerHTML=`<h2>Monthly milestones</h2><p class="desc">Milestones for each month of the 12-month plan (M1 = January 2027 if kick-off is in January). Select a month, tick milestones when they are reached, and check the lessons, exercises and jobs due in the same month.</p>
    ${msStrip(false)}
    <div class="legend" style="margin-top:8px"><span><b>■</b> colour shows the month: grey planned, blue in progress, green all done, red overdue or delayed</span></div>
    <div class="panel" style="margin-top:8px"><div class="ptl"><h3>M${m} · ${MONTHS[m-1]} 2027</h3><span class="mono" style="color:var(--muted)">${st.done} of ${st.ms.length} milestones done · ${idone} of ${items.length} items due this month done</span>
      <span class="sp"></span><button class="btn sm" type="button" data-mprev ${m===1?'disabled':''}>← M${m-1||1}</button><button class="btn sm" type="button" data-mnext ${m===12?'disabled':''}>M${Math.min(12,m+1)} →</button></div>
-     <div class="tbl" style="margin-top:10px"><table><thead><tr><th class="c">Done</th><th>Milestone</th><th>Deliverable</th><th>Owner</th><th>Due</th><th>Status</th><th>Completed</th><th>Note</th></tr></thead>
-     <tbody>${rows||'<tr><td colspan="8" style="color:var(--muted);padding:12px">No milestones for this month'+(S.who!=='all'?' and person':'')+'.</td></tr>'}</tbody></table></div>
+     <div class="tbl" style="margin-top:10px"><table><thead><tr><th class="c">Done</th><th>Milestone</th><th>Deliverable</th><th>Owner</th><th>Due</th><th>Status</th><th>Completed</th><th class="c">Results</th><th>Note</th></tr></thead>
+     <tbody>${rows||'<tr><td colspan="9" style="color:var(--muted);padding:12px">No milestones for this month'+(S.who!=='all'?' and person':'')+'.</td></tr>'}</tbody></table></div>
      <form class="addf" id="addms"><label>New milestone in M${m}<input type="text" id="am-title" required placeholder="What must be reached this month"></label><label>Deliverable<input type="text" id="am-del" placeholder="Evidence"></label><label>Owner${ownerSel('am',S.who==='all'?'oks':S.who,'id="am-owner"')}</label><label>Due<input type="date" id="am-due" value="${monthEnd(m)}"></label><button class="btn primary" type="submit">Add milestone</button></form></div>
    <h3 style="margin:18px 0 8px">Due in ${MONTHS[m-1]} 2027: lessons, exercises and jobs</h3>
    <div class="tbl"><table><thead><tr><th>Type</th><th>No.</th><th>Title</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>${irows||'<tr><td colspan="6" style="color:var(--muted);padding:12px">Nothing else is due this month.</td></tr>'}</tbody></table></div>`;
@@ -529,17 +545,63 @@ $('#who').value=TM[S.who]?S.who:'all';
 $('#who').addEventListener('change',e=>setWho(e.target.value));
 function download(name,text,type){ const u=URL.createObjectURL(new Blob([text],{type})); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),20000); }
 $('#exp-csv').addEventListener('click',()=>{
-  const q=x=>`"${String(x==null?'':x).replace(/"/g,'""')}"`; const L=[['Type','No','Course / area','Title','JAN-9301 change','Owner','Stages done','Status','Start','Due','Completed','Note'].map(q).join(',')];
-  D.lessons.forEach(l=>L.push(['Lesson',l.id,l.c+'. '+SYL.courses[l.c],l.title,l.change,TM[l.owner].name,LSTAGES.filter(s=>l.st[s[0]]).map(s=>s[1]).join(' / '),itemStatus(l,LSTAGES),'',l.due,'',l.note].map(q).join(',')));
-  D.ex.forEach(e=>L.push(['Exercise',e.id,'9201 Ex. '+e.src,e.title,e.change,TM[e.owner].name,ESTAGES.filter(s=>e.st[s[0]]).map(s=>s[1]).join(' / '),itemStatus(e,ESTAGES),'',e.due,'',e.note].map(q).join(',')));
-  D.jobs.forEach(j=>L.push(['Job',j.id,j.area,j.title,'',TM[j.owner]?TM[j.owner].name:j.owner,'',JSTATUS[j.status],j.start,j.due,j.doneOn,j.note].map(q).join(',')));
-  D.milestones.slice().sort((a,b)=>a.m-b.m).forEach(x=>L.push(['Milestone','M'+x.m,MONTHS[x.m-1]+' 2027',x.title,'',TM[x.owner]?TM[x.owner].name:x.owner,x.deliverable,MSTATUS[x.status],'',x.due,x.doneOn,x.note].map(q).join(',')));
+  const q=x=>`"${String(x==null?'':x).replace(/"/g,'""')}"`; const L=[['Type','No','Course / area','Title','JAN-9301 change','Owner','Stages done','Status','Start','Due','Completed','Note','Results'].map(q).join(',')];
+  D.lessons.forEach(l=>L.push(['Lesson',l.id,l.c+'. '+SYL.courses[l.c],l.title,l.change,TM[l.owner].name,LSTAGES.filter(s=>l.st[s[0]]).map(s=>s[1]).join(' / '),itemStatus(l,LSTAGES),'',l.due,'',l.note,resList(l)].map(q).join(',')));
+  D.ex.forEach(e=>L.push(['Exercise',e.id,'9201 Ex. '+e.src,e.title,e.change,TM[e.owner].name,ESTAGES.filter(s=>e.st[s[0]]).map(s=>s[1]).join(' / '),itemStatus(e,ESTAGES),'',e.due,'',e.note,resList(e)].map(q).join(',')));
+  D.jobs.forEach(j=>L.push(['Job',j.id,j.area,j.title,'',TM[j.owner]?TM[j.owner].name:j.owner,'',JSTATUS[j.status],j.start,j.due,j.doneOn,j.note,resList(j)].map(q).join(',')));
+  D.milestones.slice().sort((a,b)=>a.m-b.m).forEach(x=>L.push(['Milestone','M'+x.m,MONTHS[x.m-1]+' 2027',x.title,'',TM[x.owner]?TM[x.owner].name:x.owner,x.deliverable,MSTATUS[x.status],'',x.due,x.doneOn,x.note,resList(x)].map(q).join(',')));
   download(`JAN-9301_dev_sheet_${today()}.csv`,'\ufeff'+L.join('\r\n'),'text/csv;charset=utf-8'); toast('CSV exported'); });
 $('#exp-json').addEventListener('click',()=>{ download(`JAN-9301_dev_sheet_backup_${today()}.json`,JSON.stringify(D,null,1),'application/json'); toast('Backup saved'); });
 $('#imp').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!Array.isArray(d.lessons)||!Array.isArray(d.jobs)) throw 0; D=d; if(!Array.isArray(D.milestones)) D.milestones=msSeed(); save(); render(); toast('Sheet restored from backup'); }catch(_){ toast('This file is not a development sheet backup.'); } e.target.value=''; }; r.readAsText(f); });
 $('#reset').addEventListener('click',e=>{ e.preventDefault(); if(S.confirmReset){ D=seed(); D.milestones=msSeed(); save(); S.confirmReset=false; e.target.textContent='Reset to the initial plan'; render(); toast('Sheet reset'); } else { S.confirmReset=true; e.target.textContent='Click again to reset all data in this browser'; setTimeout(()=>{ S.confirmReset=false; e.target.textContent='Reset to the initial plan'; },4000); } });
 window.addEventListener('storage',ev=>{ if(MODE==='local'&&ev.key===KEY&&ev.newValue){ try{ D=JSON.parse(ev.newValue); render(); }catch(_){} } });
 window.addEventListener('hashchange',route);
+// ---------- result files: links and uploads for lessons, exercises, jobs and milestones ----------
+const RES_BUCKET='dev-files', RES_MAX=50*1024*1024;
+const RES_KIND={L:['lessons','Lesson'],E:['ex','Exercise'],J:['jobs','Job'],M:['milestones','Milestone']};
+function resItem(key){ const [k,id]=[key.slice(0,1),key.slice(2)]; const arr=D[RES_KIND[k][0]]||[]; return {k,id,it:arr.find(x=>x.id===id)}; }
+function resCell(k,it){ const n=(it.files||[]).length; return `<td class="c"><button type="button" class="btn sm res${n?' has':''}" data-res="${k}:${esc(it.id)}" title="Result files and links">${n?'📎 '+n:'+ Add'}</button></td>`; }
+const resList=it=>(it.files||[]).map(f=>f.kind==='link'?`${f.name} <${f.url}>`:f.name).join(' | ');
+const fmtSize=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const whoAmI=()=>{ const m=$('#me'); if(MODE==='supabase'&&m&&m.textContent) return m.textContent; return S.who!=='all'&&TM[S.who]?TM[S.who].name:'Local user'; };
+let RES=null;
+function openRes(key){ RES={key,confirm:null,busy:false,msg:''}; paintRes(); }
+function closeRes(){ RES=null; $('#resdlg').hidden=true; render(); }
+function paintRes(){
+  const box=$('#resdlg'); const r=resItem(RES.key); if(!r.it){ closeRes(); return; }
+  const it=r.it, files=it.files||[], label=`${RES_KIND[r.k][1]} ${it.id}`, title=it.title||'';
+  const rows=files.map(f=>`<li><span class="ri">${f.kind==='link'?'🔗':'📄'}</span><span class="rn">${f.kind==='link'?`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a>`:`<button type="button" class="lnk" data-ropen="${esc(f.id)}">${esc(f.name)}</button>`}
+      <span class="rm">${f.kind==='file'?esc(fmtSize(f.size||0))+' · ':''}${esc(f.by||'')} · ${esc((f.at||'').slice(0,10))}</span></span>
+      ${RES.confirm===f.id?`<span class="confirm"><button class="btn sm" type="button" data-rdel="${esc(f.id)}">Remove</button><button class="btn sm ghost" type="button" data-rkeep>Keep</button></span>`:`<button class="btn sm ghost" type="button" data-rask="${esc(f.id)}" aria-label="Remove ${esc(f.name)}">✕</button>`}</li>`).join('');
+  box.innerHTML=`<div class="rpanel" role="dialog" aria-modal="true" aria-labelledby="rtitle">
+    <div class="rhd"><div><div class="mono" style="color:var(--muted)">${esc(label)}</div><h3 id="rtitle">${esc(title)}</h3></div><button class="btn sm ghost" type="button" data-rclose aria-label="Close">✕</button></div>
+    <ul class="rlist">${rows||'<li class="empty">No results yet. Add a link or upload a file.</li>'}</ul>
+    <form class="rform" id="rlink"><label>Link (Synology Drive, Google Drive, build URL…)<input type="url" id="rl-url" required placeholder="https://"></label><label>Name<input type="text" id="rl-name" placeholder="e.g. Lesson video v2"></label><button class="btn" type="submit">Add link</button></form>
+    ${MODE==='supabase'?`<div class="rup"><label class="btn primary" for="rl-file">Upload files</label><input type="file" id="rl-file" multiple hidden><span class="small">Up to 50 MB per file · stored privately for the KJ Engineering / EDUROS team</span></div>`:`<p class="small" style="margin:0;color:var(--muted)">File upload works on the online site (signed in). In local mode, add links.</p>`}
+    <p class="small" id="rmsg" style="margin:0;color:var(--muted)">${esc(RES.msg)}</p></div>`;
+  box.hidden=false;
+  box.querySelector('[data-rclose]').addEventListener('click',closeRes);
+  box.querySelector('#rlink').addEventListener('submit',e=>{ e.preventDefault(); const url=$('#rl-url').value.trim(); if(!/^https?:\/\//i.test(url)){ RES.msg='Use a link that starts with http:// or https://'; paintRes(); return; }
+    const name=$('#rl-name').value.trim()||url.replace(/^https?:\/\//,'').slice(0,60);
+    (it.files=it.files||[]).push({id:'f'+Date.now().toString(36),kind:'link',name,url,by:whoAmI(),at:new Date().toISOString()}); save(); RES.msg='Link added'; paintRes(); });
+  const fi=box.querySelector('#rl-file'); if(fi) fi.addEventListener('change',async()=>{ const list=[...fi.files]; if(!list.length) return;
+    for(const f of list){ if(f.size>RES_MAX){ RES.msg=`${f.name} is larger than 50 MB and was not uploaded.`; paintRes(); continue; }
+      RES.msg=`Uploading ${f.name}…`; paintRes();
+      const path=`${r.k}/${it.id}/${Date.now()}-${f.name.replace(/[^\w.\-]+/g,'_')}`;
+      const {error}=await sb.storage.from(RES_BUCKET).upload(path,f,{contentType:f.type||'application/octet-stream',upsert:false});
+      if(error){ RES.msg='Upload failed: '+error.message; paintRes(); continue; }
+      (it.files=it.files||[]).push({id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),kind:'file',name:f.name,path,size:f.size,type:f.type,by:whoAmI(),at:new Date().toISOString()}); save(); RES.msg=`${f.name} uploaded`; paintRes(); } });
+  box.querySelectorAll('[data-ropen]').forEach(b=>b.addEventListener('click',async()=>{ const f=files.find(x=>x.id===b.dataset.ropen); const w=window.open('','_blank');
+    const {data,error}=await sb.storage.from(RES_BUCKET).createSignedUrl(f.path,600); if(error||!data){ if(w) w.close(); RES.msg='Could not open the file: '+(error?error.message:''); paintRes(); return; } if(w) w.location=data.signedUrl; else location.href=data.signedUrl; }));
+  box.querySelectorAll('[data-rask]').forEach(b=>b.addEventListener('click',()=>{ RES.confirm=b.dataset.rask; paintRes(); }));
+  box.querySelectorAll('[data-rkeep]').forEach(b=>b.addEventListener('click',()=>{ RES.confirm=null; paintRes(); }));
+  box.querySelectorAll('[data-rdel]').forEach(b=>b.addEventListener('click',async()=>{ const f=files.find(x=>x.id===b.dataset.rdel);
+    if(f.kind==='file'&&sb){ const {error}=await sb.storage.from(RES_BUCKET).remove([f.path]); if(error){ RES.msg='Could not remove the file: '+error.message; paintRes(); return; } }
+    it.files=files.filter(x=>x.id!==f.id); save(); RES.confirm=null; RES.msg='Removed'; paintRes(); }));
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-res]'); if(b){ openRes(b.dataset.res); return; } if(e.target.id==='resdlg') closeRes(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&RES) closeRes(); });
+
 // ================= Supabase: one shared sheet for the KJ Engineering / EDUROS team =================
 let sb=null, REV=0, pushT=null, pushing=false, dirty=false, started=false, curUid=null, pendingRemote=null;
 function setSync(t,cls){ const e=$('#sync'); if(e){ e.textContent=t; e.className='mono '+(cls||''); } }

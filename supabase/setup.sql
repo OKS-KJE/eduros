@@ -532,3 +532,21 @@ do $$ begin
     alter publication supabase_realtime add table public.dev_sheet;
   end if;
 end $$;
+
+-- ---------------------------------------------------------------------
+-- 9. Result files for the development sheet: private bucket "dev-files",
+--    KJ Engineering / EDUROS team only (50 MB per file)
+-- ---------------------------------------------------------------------
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('dev-files', 'dev-files', false, 52428800)
+on conflict (id) do update set public = false, file_size_limit = 52428800;
+
+drop policy if exists "dev-files kj read" on storage.objects;
+create policy "dev-files kj read" on storage.objects for select to authenticated
+  using (bucket_id = 'dev-files' and public.my_org() = 'kj');
+drop policy if exists "dev-files kj upload" on storage.objects;
+create policy "dev-files kj upload" on storage.objects for insert to authenticated
+  with check (bucket_id = 'dev-files' and public.my_org() = 'kj');
+drop policy if exists "dev-files kj delete" on storage.objects;
+create policy "dev-files kj delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'dev-files' and public.my_org() = 'kj');
