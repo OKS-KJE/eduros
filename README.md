@@ -1,3 +1,18 @@
+# JAN-9301 Training Project (JRC × KJ Engineering / EDUROS)
+
+## 페이지 구성
+
+| 파일 | 내용 |
+|---|---|
+| `index.html` | 인트로: 제안서와 개발 관리 시트로 들어가는 첫 화면 |
+| `proposal.html` | JAN-9301 교육 제안서 (JRC용) |
+| `dev.html` | CBT 개발 관리 시트 (KJ Engineering / EDUROS 팀 전용) |
+| `room.html` | 프로젝트 룸: JRC와 섹션별 검토·승인, 회의록, 작업, 문서 |
+| `config.js` | Supabase 연결 정보 (Project URL, anon public key) — 모든 페이지가 함께 사용 |
+| `supabase/setup.sql` | Supabase 테이블·권한·초기 데이터 (SQL Editor에서 한 번 실행) |
+
+`config.js`가 비어 있으면 모든 페이지가 로컬 모드(브라우저에 저장)로 동작하고, 값을 넣으면 Supabase에 공유 저장됩니다. 개발 관리 시트는 members 표에 `org = 'kj'`로 등록된 사람만 열 수 있습니다.
+
 # eduros · JAN-9301 Project Room
 
 JRC와 KJ Engineering / EDUROS가 **JAN-9301 JRC ECDIS Type Specific Training** 제안서를 함께 검토하고 프로젝트를 관리하는 페이지입니다.

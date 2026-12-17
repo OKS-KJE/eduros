@@ -1,0 +1,9 @@
+// Shared settings for index.html, room.html and dev.html.
+// Supabase Dashboard → Project Settings → API:
+//   url     = Project URL
+//   anonKey = anon public key (safe to publish; NEVER put the service_role key here)
+// Leave both empty to run every page in local mode (data stays in each browser).
+window.JRC_CONFIG = {
+  url: '',
+  anonKey: ''
+};

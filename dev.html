@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>JAN-9301 CBT Development Sheet</title>
+<style>
+/* Layout: sticky header + tab views; dense tables for daily job tracking */
+:root{
+  --bg:#F6F7F8; --surface:#FFFFFF; --sunk:#EEF0F2; --fg:#202226; --muted:#5F6368; --line:#DADDE1;
+  --accent:#D62429; --accent-weak:#FDEEEE; --accent-fg:#FFFFFF;
+  --ok:#1F7A4D; --ok-weak:#E3F2EA; --warn:#9A6200; --warn-weak:#FBF0D9; --info:#2F6E9E; --info-weak:#E3EEF7; --bad:#B3261E; --bad-weak:#FBE5E3;
+  --font:"Inter","Segoe UI",system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  --mono:ui-monospace,"SF Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17181B; --surface:#202226; --sunk:#2A2C31; --fg:#ECEDEF; --muted:#A3A7AD; --line:#3A3D43;
+  --accent:#F0555A; --accent-weak:#3A2224; --accent-fg:#FFFFFF;
+  --ok:#5CC48F; --ok-weak:#1E3329; --warn:#E3B04B; --warn-weak:#3A3020; --info:#7DB4E0; --info-weak:#1E2C38; --bad:#F2867E; --bad-weak:#3A2321; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17181B; --surface:#202226; --sunk:#2A2C31; --fg:#ECEDEF; --muted:#A3A7AD; --line:#3A3D43;
+  --accent:#F0555A; --accent-weak:#3A2224; --accent-fg:#FFFFFF;
+  --ok:#5CC48F; --ok-weak:#1E3329; --warn:#E3B04B; --warn-weak:#3A3020; --info:#7DB4E0; --info-weak:#1E2C38; --bad:#F2867E; --bad-weak:#3A2321; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 var(--font)}
+[hidden]{display:none!important}
+a{color:var(--info)}
+button,select,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px 8px}
+.brand{display:flex;flex-direction:column;min-width:0}
+.brand b{font-size:17px;letter-spacing:-.01em}
+.brand span{font-size:12px;color:var(--muted)}
+.brand b i{font-style:normal;color:var(--accent)}
+.sp{flex:1}
+.who{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.who select{width:auto;max-width:300px}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;padding-bottom:0}
+nav.tabs a{padding:8px 12px;border-bottom:2px solid transparent;color:var(--muted);text-decoration:none;white-space:nowrap;font-weight:500}
+nav.tabs a.on{color:var(--fg);border-color:var(--accent)}
+nav.tabs a .c{font-family:var(--mono);font-size:11px;margin-left:5px;color:var(--muted)}
+main{padding-block:18px 48px}
+h2{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+h3{font-size:15px;margin:0}
+.desc{color:var(--muted);margin:0 0 14px;max-width:95ch}
+select,input[type=text],input[type=date],textarea{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 8px;min-width:0}
+textarea{width:100%;resize:vertical}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:6px 12px;cursor:pointer;font-weight:500}
+.btn:hover{background:var(--sunk)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.sm{padding:3px 8px;font-size:12.5px}
+:focus-visible{outline:2px solid var(--info);outline-offset:1px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.kpi{display:flex;flex-direction:column;gap:2px}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--muted)}
+.bar{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.bar.ok i{background:var(--ok)}
+.two{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{position:sticky;top:0;background:var(--sunk);text-align:left;font-weight:600;font-size:12px;color:var(--muted);padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.c,th.c{text-align:center}
+td.mono,.mono{font-family:var(--mono);font-size:12px}
+td.mono{white-space:nowrap}
+tr.grp td{background:var(--accent-weak);font-weight:600;padding:8px}
+tr.grp td .m{font-weight:400;color:var(--muted);font-size:12px;margin-left:8px}
+tr.sub td{background:var(--sunk);font-size:12px;color:var(--muted);font-weight:600;padding:5px 8px}
+tr.removed td{opacity:.5}
+tr.removed td.t{text-decoration:line-through}
+td.t{min-width:260px}
+td select,td input[type=date]{padding:3px 5px;font-size:12.5px}
+td input[type=text]{width:100%;padding:3px 6px;font-size:12.5px}
+.chk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:13px;color:transparent;padding:0}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.chk:disabled{cursor:not-allowed;opacity:.55}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;background:var(--sunk);color:var(--muted)}
+.pill.done{background:var(--ok-weak);color:var(--ok)}
+.pill.prog{background:var(--info-weak);color:var(--info)}
+.pill.rev{background:var(--warn-weak);color:var(--warn)}
+.pill.block,.pill.late{background:var(--bad-weak);color:var(--bad)}
+.ch-Same{color:var(--ok)} .ch-Modified{color:var(--warn)} .ch-New{color:var(--info)} .ch-Removed{color:var(--bad)}
+.late{color:var(--bad);font-weight:600}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filters label{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted)}
+.filters input[type=text]{width:200px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:10px}
+.legend b{color:var(--fg)}
+.people{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.person{display:flex;flex-direction:column;gap:8px}
+.person .nm{display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:none}
+.person .role{font-size:12.5px;color:var(--muted)}
+.person ul{margin:0;padding-left:18px;font-size:13px}
+.ms{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin-top:8px}
+.msc{display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--sunk);border-radius:6px;padding:6px 4px;font-size:11px;text-align:center;color:var(--muted);text-decoration:none;border-top:3px solid var(--line)}
+.msc b{color:var(--fg);font-size:12px}
+.msc span{font-family:var(--mono);font-size:10.5px}
+.msc.doing{border-top-color:var(--info)} .msc.done{border-top-color:var(--ok);background:var(--ok-weak)} .msc.late{border-top-color:var(--bad);background:var(--bad-weak)}
+.msc.cur{outline:2px dashed var(--accent);outline-offset:-2px}
+.msc.sel{outline:2px solid var(--fg);outline-offset:-2px}
+.msc:hover{filter:brightness(.97)}
+.ptl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#v-milestones td.t{min-width:380px}
+#addms{grid-template-columns:minmax(0,2.4fr) minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto}
+@media (max-width:1000px){#addms{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){#addms{grid-template-columns:1fr}}
+.btn:disabled{opacity:.4;cursor:default}
+.phases{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin-top:4px}
+.phases span{font-size:11px;padding:4px 6px;border-radius:4px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exitems{margin:6px 0 0;padding-left:20px;font-size:12.5px;color:var(--muted)}
+.exitems li{margin:2px 0}
+details summary{cursor:pointer;color:var(--info);font-size:12.5px}
+.foot{font-size:12px;color:var(--muted);margin-top:24px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;z-index:20}
+.addf{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2.4fr) minmax(0,1.2fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:12px}
+.addf label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.confirm{display:inline-flex;gap:6px;align-items:center;font-size:12px}
+.acct{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+#sync.saving{color:var(--warn)} #sync.err{color:var(--bad)}
+.gate{max-width:520px;margin:40px auto;display:flex;flex-direction:column;gap:12px}
+.gate form{display:flex;gap:8px;flex-wrap:wrap}.gate input[type=email]{flex:1;min-width:200px;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 10px}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.addf{grid-template-columns:1fr 1fr}.ms,.phases{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.grid>div{min-width:0}
+.filters label{max-width:100%;min-width:0}
+.filters select{max-width:100%;min-width:0}
+.who{min-width:0;max-width:100%}
+@media (max-width:560px){.addf{grid-template-columns:1fr}.who select{min-width:0;max-width:62vw}.filters label{flex-wrap:wrap}}
+@media print{header.top{position:static}.filters,.addf,.btn{display:none}}
+</style>
+<!-- Shared settings for all pages: config.js holds the Supabase Project URL and anon public key.
+     Without them (or opened as a single file) the sheet runs in local mode and saves in this browser. -->
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="hrow">
+    <div class="brand"><b>JAN-9301 CBT <i>Development Sheet</i></b><span>JRC × KJ Engineering / EDUROS · job assignment and tracking · based on the JAN-9201 syllabus (10 courses, exercises E1–E5)</span></div>
+    <span class="sp"></span>
+    <label class="who">View as <select id="who" aria-label="Show jobs for"></select></label>
+    <span class="acct" id="acct" hidden><span id="sync" class="mono"></span><span id="me"></span><button class="btn sm ghost" type="button" id="signout">Sign out</button></span>
+    <a class="btn sm ghost" href="index.html" id="homelink">← Intro</a>
+    <button class="btn sm" type="button" id="exp-csv">Export CSV</button>
+    <button class="btn sm" type="button" id="exp-json">Backup</button>
+    <label class="btn sm" for="imp" style="display:inline-block">Restore<input type="file" id="imp" accept=".json,application/json" hidden></label>
+  </div>
+  <nav class="tabs" id="tabs">
+    <a href="#dashboard" data-t="dashboard">Dashboard</a>
+    <a href="#lessons" data-t="lessons">Courses &amp; lessons<span class="c" id="c-lessons"></span></a>
+    <a href="#milestones" data-t="milestones">Milestones<span class="c" id="c-ms"></span></a>
+    <a href="#exercises" data-t="exercises">Exercises<span class="c" id="c-ex"></span></a>
+    <a href="#jobs" data-t="jobs">Platform &amp; common jobs<span class="c" id="c-jobs"></span></a>
+    <a href="#team" data-t="team">Team &amp; roles</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="gate" hidden></section>
+  <section id="v-dashboard"></section>
+  <section id="v-lessons" hidden></section>
+  <section id="v-milestones" hidden></section>
+  <section id="v-exercises" hidden></section>
+  <section id="v-jobs" hidden></section>
+  <section id="v-team" hidden></section>
+  <div class="foot"><span id="footmsg">Data is saved in this browser. Use Backup / Restore to pass the sheet between team members, or Export CSV to open it in Excel.</span><span><a href="#" id="reset">Reset to the initial plan</a></span></div>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(()=>{
+const SYL = {"courses":{"1":"Familiarization with available functions","2":"Familiarization with the menu structure","3":"Display setup","4":"Setting of safety values","5":"Recognition of alarms and malfunction indicators and the actions to be taken","6":"Route planning","7":"Route monitoring","8":"Changing over to backup systems","9":"Loading charts and licenses","10":"Updating of the software"},"subs":{"1.1":"Description of the System Configuration","1.2":"Description of difference points for each models","1.3":"Basic Operations","2.1":"Description of the menu structure","3.1":"Description of the Own Information and Sub Information","3.2":"Description of the navigation tools","4.1":"Setting of ECDIS","5.1":"Description of the Alert Notification","6.1":"Route Planning","7.1":"Route monitoring","8.1":"Changing over to backup system","9.1":"Charts importing and updating","10.1":"Confirmation and Updating of the software"},"lessons":[{"c":1,"s":1,"i":1,"title":"Description of configuration of Software (Operation software, Application software)","sec":33,"ref":"1.1","add":false},{"c":1,"s":1,"i":2,"title":"Description of configuration of SSD (C: & D: )","sec":61,"ref":"1.1","add":false},{"c":1,"s":1,"i":3,"title":"Description of time for replacement of consumables SSD, Cooling Fans, ETS.","sec":152,"ref":"1.1","add":false},{"c":1,"s":1,"i":4,"title":"Description of operation of ECDIS under ship power blackout","sec":62,"ref":"1.2","add":false},{"c":1,"s":1,"i":5,"title":"Description of configuration of connected signals from other devices","sec":36,"ref":"1.2","add":false},{"c":1,"s":2,"i":1,"title":"Description of difference points between B-type (JAN-701B/901B/2000) and MFD-type (JAN- 7201/9201)","sec":130,"ref":"1.2","add":false},{"c":1,"s":3,"i":1,"title":"How to power On/ Off the ECDIS","sec":67,"ref":"1.1","add":false},{"c":1,"s":3,"i":2,"title":"Description of home position function","sec":73,"ref":"1.7","add":false},{"c":1,"s":3,"i":3,"title":"How to shift the chart with the hand-cursor","sec":50,"ref":"1.7","add":false},{"c":1,"s":3,"i":4,"title":"How to shift the chart with the cross-cursor","sec":110,"ref":"1.8","add":false},{"c":1,"s":3,"i":5,"title":"Description of automatically shifting the chart according to the own ship position","sec":112,"ref":"1.8","add":false},{"c":1,"s":3,"i":6,"title":"Description of zoom out/in functions","sec":270,"ref":"1.9","add":false},{"c":1,"s":3,"i":7,"title":"How to select the motion mode","sec":154,"ref":"1.12","add":false},{"c":1,"s":3,"i":8,"title":"How to select the azimuth mode","sec":177,"ref":"1.13","add":false},{"c":1,"s":3,"i":9,"title":"Description of chart information available for display + Selecting the category of chart information for display (\"Base\"/ \"STD\"/ \"All\"/ \"Custom\" )","sec":255,"ref":"1.14","add":false},{"c":1,"s":3,"i":10,"title":"How to input the event mark","sec":97,"ref":"1.15","add":false},{"c":1,"s":3,"i":11,"title":"Description of MOB (Man over board) function","sec":158,"ref":"1.16","add":false},{"c":1,"s":3,"i":12,"title":"How to display information of ENC with \"Readout chart information\" function","sec":98,"ref":"1.18","add":false},{"c":1,"s":3,"i":13,"title":"How to display information of the AIO","sec":133,"ref":"1.19","add":false},{"c":1,"s":3,"i":14,"title":"How to display information of the mark which added by user","sec":95,"ref":"1.2","add":false},{"c":2,"s":1,"i":1,"title":"Description of the menu structure","sec":119,"ref":"2.1","add":false},{"c":3,"s":1,"i":1,"title":"Displaying time and how to change UTC time over local time","sec":92,"ref":"3.1","add":false},{"c":3,"s":1,"i":2,"title":"Description of Information of navigation sensor","sec":187,"ref":"3.1","add":false},{"c":3,"s":1,"i":3,"title":"Description of different between the GPS position and the CCRP","sec":53,"ref":"3.2","add":false},{"c":3,"s":1,"i":4,"title":"Description of setting length of vectors","sec":72,"ref":"3.2","add":false},{"c":3,"s":1,"i":5,"title":"How to display of TT/ AIS","sec":255,"ref":"3.3","add":false},{"c":3,"s":1,"i":6,"title":"How to display of the RADAR echo","sec":188,"ref":"3.4","add":false},{"c":3,"s":1,"i":7,"title":"Description of sounding depth","sec":78,"ref":"3.4","add":false},{"c":3,"s":2,"i":1,"title":"How to measure the distance and bearing by EBL /VRM functions","sec":307,"ref":"3.5","add":false},{"c":3,"s":2,"i":2,"title":"Description of \"Anchor Watch\" function","sec":270,"ref":"3.12","add":false},{"c":3,"s":2,"i":3,"title":"How to display and setup of the NAVTEX message","sec":350,"ref":"3.13","add":false},{"c":3,"s":2,"i":4,"title":"How to display and set up of Logbook + Setting of the logging events and view filter","sec":358,"ref":"3.17","add":false},{"c":4,"s":1,"i":1,"title":"How to setup of own ship view options, Selecting Own ship display type, Setting of Heading and course vectors and Setting of Own ship track","sec":123,"ref":"4.2","add":false},{"c":4,"s":1,"i":2,"title":"Description of the own ship position offset function and attention of this function","sec":1192,"ref":"4.22","add":false},{"c":4,"s":1,"i":3,"title":"How to setup of display ENC + Setting of chart display + Setting of \"Chart Common\" & \"View1/ View2\" panel + Setting of \"AIO\"  + Setting of “Redraw”","sec":533,"ref":"4.26","add":false},{"c":4,"s":1,"i":4,"title":"How to setup of detecting danger situation + Setting of the collision avoidance + Setting of \"Safety Contour\" + Dangerous detection vector and sector + Area warning","sec":489,"ref":"4.32","add":false},{"c":4,"s":1,"i":5,"title":"How to setup of the date and time","sec":82,"ref":"4.34","add":false},{"c":4,"s":1,"i":6,"title":"How to setup of TT/AIS + Setting of AIS/TT + Setting Target filter","sec":304,"ref":"4.35","add":false},{"c":4,"s":1,"i":7,"title":"How to setup of the RADAR overlay","sec":129,"ref":"4.37","add":false},{"c":4,"s":1,"i":8,"title":"Description of the user map function (Drawing \" No go line\" and \"No go area\" and entering text )","sec":488,"ref":"4.38","add":false},{"c":4,"s":1,"i":9,"title":"How to setup of buzzer volume","sec":177,"ref":"4.43","add":false},{"c":5,"s":1,"i":1,"title":"Description of the alert notification + Description user's action for alert initiated + Displaying the active alert and alert history","sec":306,"ref":"5.1","add":false},{"c":6,"s":1,"i":1,"title":"How to setup of design parameters for route planning  (route width, arrival radius, navigation line type (Great circle/ Rhumb Line)","sec":195,"ref":"6.2","add":false},{"c":6,"s":1,"i":2,"title":"How to plan the route  + Adding the WPT, + Inserting the WPT, + Deleting the WPT, + Moving the WPT, + Changing parameters of  WPT","sec":533,"ref":"6.3","add":false},{"c":6,"s":1,"i":3,"title":"How to check the safety status on the planned route","sec":271,"ref":"6.9","add":false},{"c":6,"s":1,"i":4,"title":"Description of the other function for planning route  + Editing the route with Microsoft Excel, + Multi edit the route, +copying the route, + Pasting the route.","sec":265,"ref":"6.13","add":false},{"c":6,"s":1,"i":5,"title":"Description of the other function for planning route\n + Multi edit the route, + Copying the route, + Pasting the route","sec":228,"ref":"6.13","add":true},{"c":7,"s":1,"i":1,"title":"How to select of the route","sec":108,"ref":"7.2","add":false},{"c":7,"s":1,"i":2,"title":"How to select W PT","sec":107,"ref":"7.2","add":false},{"c":7,"s":1,"i":3,"title":"Description of the voyage monitoring information + Average speed, TTG and ETA calculation to the selected way point","sec":531,"ref":"7.3","add":false},{"c":8,"s":1,"i":1,"title":"How to transfer Main ECDIS's data to the backup system","sec":200,"ref":"8.1","add":false},{"c":9,"s":1,"i":1,"title":"How to import ENC","sec":647,"ref":"9.1","add":false},{"c":9,"s":1,"i":2,"title":"How to update ENC","sec":240,"ref":"9.14","add":false},{"c":9,"s":1,"i":3,"title":"How to update cell permit","sec":185,"ref":"9.15","add":false},{"c":9,"s":1,"i":4,"title":"How to check update status of ENC","sec":144,"ref":"9.18","add":false},{"c":9,"s":1,"i":5,"title":"Description of updating ENC with manual","sec":285,"ref":"9.21","add":false},{"c":10,"s":1,"i":1,"title":"Description of confirmation of the software version","sec":280,"ref":"10.1","add":false},{"c":10,"s":1,"i":2,"title":"Description of updating of the software","sec":144,"ref":"10.1","add":false}],"narr":{"1":279,"2":12,"3":270,"4":424,"5":51,"6":202,"7":93,"8":20,"9":149,"10":53},"ex":[{"id":"1.1","items":[{"no":"1","task":"Set up the ECDIS as follows","ref":"1_3_9"},{"no":"2","task":"Measure distance and bearing from Point ”A” to Point “B” /","ref":"3_2_1"},{"no":"3","task":"Set up the anchor watch function as follow","ref":"3_2_3"}]},{"id":"2.1","items":[{"no":"1","task":"Check to be sure that setup as follows","ref":"4_1_3"},{"no":"2","task":"Set up display time on the display panel as follows","ref":"4_1_5"},{"no":"3","task":"Determine Own ship position from 3 observation points:     3","ref":"4_1_2"},{"no":"4","task":"Show the AIS targets on the Display area     AIS","ref":"3_1_5"},{"no":"5","task":"Create the following user-chart with the User Map function.","ref":"4_1_8"},{"no":"6","task":"Set up the alarm options","ref":"4_1_4"},{"no":"6_1","task":"Set up for initiating alarm when the ship arrive at 3NM in front of the No Go Area.","ref":""},{"no":"6_2","task":"Set up for initiating alarm when approaching the warning symbol entered as danger thing","ref":""}]},{"id":"3.1","items":[{"no":"1","task":"Set up design parameters of route as follows","ref":"6_1_1"},{"no":"2","task":"Set up “Safety contour” as follows:   “Safety contour”","ref":"6_1_3"},{"no":"3","task":"Create new route","ref":"6_1_2"},{"no":"3_1","task":"Register name for “WP0” and “WP5”         “WP0”","ref":"6_1_2"},{"no":"3_2","task":"Change design parameters of “WP2” (leg between WP1 and WP2) as follows:     “WP2”","ref":"6_1_2"},{"no":"3_3","task":"Change design parameters of “WP3” (leg between WP2 and WP3) as follows:        “WP3”","ref":"6_1_2"},{"no":"3_4","task":"Divide the leg between “WP2” and “WP3” in every 5 degrees.   5","ref":"6_1_2"},{"no":"3_5","task":"Calculate total distance ( from WP0 to Final WPT).","ref":"6_1_2"},{"no":"3_6","task":"Calculate ETA at Final WPT when ETD is as follows:    ETD","ref":"6_1_2"},{"no":"3_7","task":"Perform the safety check function for the planned route.","ref":"6_1_3"},{"no":"3_8","task":"Change “XTL” of leg detected as danger condition for safe navigation.","ref":"6_1_2"},{"no":"3_9","task":"Check that all leg is safety for navigation","ref":"6_1_3"},{"no":"3_10","task":"Perform the limit check function for the planned route.","ref":"6_1_3"},{"no":"3_11","task":"Check that no alarm for limit check.  Limit check","ref":"6_1_3"},{"no":"3_12","task":"Save the planned route.","ref":"6_1_2"}]},{"id":"4.1","items":[{"no":"1","task":"Select the route “JP_TYO-US_LAX” *from the route list for route monitoring. (Note - *: The route ”JP_TYO-US_LAX” has been created during the","ref":"7_1_1"},{"no":"1_1","task":"Calculate “ETA (UTC)” at “WP3” with actual speed","ref":"7_1_3"},{"no":"1_2","task":"Calculate “speed” required for arriving at “WP3” at the following time.","ref":"7_1_3"},{"no":"1_3","task":"Calculate “ETA” at “WP5” in case of running with 16knot.  16knot","ref":"7_1_3"},{"no":"1_4","task":"Measure the XTD from the own ship’s position to the current selected navigation leg.","ref":"7_1_3"}]},{"id":"5.1","items":[{"no":"1","task":"Check expiry date of cell permit license","ref":"9_1_3"},{"no":"2","task":"Check the update No. of chart “JP54NC8Q” installed in the ECDIS.","ref":"9_1_4"}]}]};
+const KEY='jan9301-devsheet-v1';
+const TEAM=[
+ {id:'oks', name:'OKS', role:'Project Manager (overall)', area:'Schedule, budget and M/M, reporting to JRC, delivery and acceptance', color:'#2B2D31'},
+ {id:'phk', name:'PHK', role:'JRC liaison (Japan)', area:'Materials from JRC, JRC review rounds, Japanese terms and narration check', color:'#8E3B8C'},
+ {id:'pgs', name:'PKS', role:'Development lead', area:'Architecture, JAN-9201 vs JAN-9301 gap analysis, scripts, code review, QA, integration', color:'#2F6E9E'},
+ {id:'hyh', name:'HYH', role:'LMS', area:'EDUROS LMS: course, results sync, test bank, groups, certificates, server security', color:'#1F7A4D'},
+ {id:'aur', name:'Aurelijus', role:'CBT client development', area:'Godot simulator core, operation panel, chart display, lessons and exercises', color:'#C25A12'},
+ {id:'mar', name:'Martynas', role:'Client development (CBT, video and voice)', area:'Lessons and exercises, training movies, narration (eng/kor/jpn), subtitles', color:'#6A4FB3'},
+ {id:'pkh', name:'PKH', role:'Design', area:'UI design system, JAN-9301 screen assets, icons and pop-ups, certificate design', color:'#D62429'}
+];
+const TM=Object.fromEntries(TEAM.map(t=>[t.id,t]));
+const LSTAGES=[['script','Script','pgs','Update the English script to JAN-9301 (from the comparison document)'],['design','Design','pkh','Screens, graphics and pop-ups'],['build','Build','owner','CBT interaction in the Godot client (lesson owner)'],['media','Video & voice','mar','Training movie, narration eng/kor/jpn, subtitles'],['review','JRC review','phk','JRC technical review and content validation'],['qa','QA','pgs','Test on web, Windows PC and tablet']];
+const ESTAGES=[['scenario','Scenario','pgs','JAN-9301 exercise tasks and answers'],['design','Design','pkh','Exercise screens'],['build','Build','owner','Exercise in the simulator (owner)'],['scoring','Scoring','owner','Step checks and fail counts'],['media','Voice','mar','Guidance narration eng/kor/jpn'],['review','JRC review','phk','JRC check'],['qa','QA','pgs','Test on all devices']];
+const CHANGES=['TBD','Same','Modified','New','Removed'];
+const JSTATUS={todo:'Not started',doing:'In progress',review:'Review',done:'Done',blocked:'Blocked'};
+const COURSE_DUE={1:'2027-04-30',2:'2027-04-30',3:'2027-05-31',4:'2027-06-30',5:'2027-06-30',6:'2027-07-31',7:'2027-07-31',8:'2027-08-15',9:'2027-08-31',10:'2027-08-31'};
+const EX_META={ '1.1':['E1','Basic settings and navigation tools','aur','2027-05-31'], '2.1':['E2','Display setup, safety values and alarms','aur','2027-06-30'], '3.1':['E3','Route planning','aur','2027-07-31'], '4.1':['E4','Route monitoring','mar','2027-08-15'], '5.1':['E5','Charts and licences','mar','2027-08-31'] };
+const J=(id,area,title,owner,start,due,status)=>({id,area,title,owner,start:start||'',due,doneOn:'',status:status||'todo',note:''});
+const JOBS=[
+ J('J01','Management','Project plan and schedule baseline (12 months from kick-off)','oks','2027-01-04','2027-01-31'),
+ J('J02','Management','Monthly progress report to JRC','oks','2027-01-04','2027-12-31'),
+ J('J03','Management','M/M and budget tracking (49 M/M)','oks','2027-01-04','2027-12-31'),
+ J('J04','Management','Final delivery and acceptance','oks','2027-12-01','2027-12-31'),
+ J('J05','JRC','Materials (a): support confirmation, JAN-9301 TST syllabus, JAN-9201 vs JAN-9301 comparison','phk','2026-12-16','2027-01-31','doing'),
+ J('J06','JRC','Materials (b): high-resolution JAN-9301 UI screenshots and navigation images','phk','','2027-02-28'),
+ J('J07','JRC','Materials (c): JAN-9301 simulator software module, specifications, system requirements','phk','','2027-03-31'),
+ J('J08','JRC','Materials (d): final or release-candidate JAN-9301 software for verification','phk','','2027-09-30'),
+ J('J09','JRC','JRC review rounds: schedule, collect comments, confirm fixes','phk','2027-04-01','2027-11-30'),
+ J('J10','JRC','Japanese terms, Japanese narration and subtitles check','phk','2027-04-01','2027-10-31'),
+ J('J11','Development','Architecture and Godot 4 project setup (web, Windows, tablet)','pgs','2027-01-04','2027-02-28'),
+ J('J12','Development','Gap analysis: mark each lesson and exercise Same / Modified / New / Removed','pgs','2027-02-01','2027-03-15'),
+ J('J13','Development','Git workflow, coding rules, build and release pipeline','pgs','2027-01-15','2027-03-31'),
+ J('J14','Development','Integration, QA testing and user acceptance','pgs','2027-09-01','2027-11-30'),
+ J('J15','LMS','Register the JAN-9301 course in the EDUROS LMS (with JAN-901B, JAN-9201)','hyh','2027-04-01','2027-06-30'),
+ J('J16','LMS','Results and progress sync API (offline learning, sync when online)','hyh','2027-03-01','2027-05-31'),
+ J('J17','LMS','Assessment test: 20 MCQ, 60 min, 70% pass, updated for JAN-9301','hyh','2027-07-01','2027-09-30'),
+ J('J18','LMS','JRC Group with sub-groups (JRC Singapore, Europe, China, …)','hyh','2027-04-01','2027-06-30'),
+ J('J19','LMS','One certificate for three models; attach other makers’ certificates','hyh','2027-06-01','2027-08-31'),
+ J('J20','LMS','Certificate search by number, or by name with date of birth (name masked)','hyh','2027-06-01','2027-08-31'),
+ J('J21','LMS','One-time install on first web access, accounts without e-mail links','hyh','2027-05-01','2027-07-31'),
+ J('J22','LMS','Server security: secure login, private storage, file checks, change monitoring, error logs','hyh','2026-12-01','2027-03-31','doing'),
+ J('J23','LMS','24-hour response for customer inquiries (online, e-mail, video call)','hyh','2027-10-01','2027-12-31'),
+ J('J24','Client','Simulator core: JAN-9301 screen framework and menu structure','aur','2027-03-01','2027-03-31'),
+ J('J25','Client','Operation panel: keys and [MULTI] dial (as in the JAN-9201 operation panel sheet)','aur','2027-03-15','2027-04-30'),
+ J('J26','Client','Chart display: pan, zoom, cursor (hand and cross)','aur','2027-03-15','2027-04-30'),
+ J('J27','Client','Exercise engine: step checks, fail counts, results to the LMS','aur','2027-04-01','2027-05-31'),
+ J('J28','Client','Web export, offline install and tablet touch input','aur','2027-05-01','2027-07-31'),
+ J('J29','Media','Training movie capture and edit pipeline','mar','2027-03-01','2027-03-31'),
+ J('J30','Media','Narration pipeline eng / kor / jpn, file names like 1_1_1_01_eng','mar','2027-03-01','2027-04-15'),
+ J('J31','Media','Subtitles eng / kor / jpn','mar','2027-05-01','2027-09-30'),
+ J('J32','Media','Video and audio player in the client','mar','2027-04-01','2027-05-31'),
+ J('J33','Design','UI design system: colours, fonts for eng / kor / jpn, components','pkh','2027-02-01','2027-03-15'),
+ J('J34','Design','JAN-9301 screen assets from JRC screenshots','pkh','2027-03-01','2027-04-30'),
+ J('J35','Design','Icons, pop-ups and replay buttons','pkh','2027-03-15','2027-05-31'),
+ J('J36','Design','Unified JRC TST certificate design (three models)','pkh','2027-06-01','2027-07-31'),
+ J('J37','LMS','Customer portal: company sign-in with its own administrators','hyh','2027-05-01','2027-06-30'),
+ J('J38','LMS','Customer portal: choose one, two or all of JAN-901B / JAN-9201 / JAN-9301 and register applicants (one by one or Excel list)','hyh','2027-06-01','2027-07-31'),
+ J('J39','LMS','Customer portal: progress, test results and certificates per applicant','hyh','2027-07-01','2027-08-31'),
+ J('J40','Development','Customer file box: Synology Drive on the EDUROS NAS, folder per company, access rights, version history','pks','2027-05-01','2027-06-30'),
+ J('J41','Design','Customer portal screens (sign-in, model selection, applicant registration, progress)','pkh','2027-04-01','2027-05-15')
+];
+function seed(){
+  const st=k=>Object.fromEntries(k.map(s=>[s[0],false]));
+  const lessons=SYL.lessons.map(l=>({id:`${l.c}.${l.s}.${l.i}`, c:l.c, s:l.s, i:l.i, title:l.title, sec:l.sec, ref:l.ref, change:'TBD', owner:l.c<=5?'aur':'mar', st:st(LSTAGES), due:COURSE_DUE[l.c], note:l.add?'Added late in JAN-9201':''}));
+  const ex=SYL.ex.map(e=>{ const m=EX_META[e.id]||['E?',e.id,'aur','']; return {id:m[0], src:e.id, title:m[1], items:e.items, change:'TBD', owner:m[2], st:st(ESTAGES), due:m[3], note:''}; });
+  return {ver:3, lessons, ex, jobs:JSON.parse(JSON.stringify(JOBS))};
+}
+const CFG=window.JRC_CONFIG||{};
+const MODE=(CFG.url&&CFG.anonKey&&window.supabase)?'supabase':'local';
+let D;
+if(MODE==='local'){ try{ D=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ D=null; } }
+if(!D||!Array.isArray(D.lessons)) D=seed();
+const save=()=>{ if(MODE==='supabase'){ queuePush(); return; } try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){} };
+const S={mm:(()=>{ const d=new Date(); return d.getFullYear()===2027?d.getMonth()+1:1; })(), tab:'dashboard', who:'all', fc:'all', fs:'all', q:'', jg:'owner', confirm:null};
+try{ S.who=localStorage.getItem(KEY+'-who')||'all'; }catch(e){}
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const mmss=s=>s?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'';
+let tt; function toast(m){ const t=$('#toast'); t.textContent=m; t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,1800); }
+
+// stage owner: 'owner' means the item's own owner
+const stageOwner=(stage,item)=>stage[2]==='owner'?item.owner:stage[2];
+function itemProgress(it,stages){ const n=stages.filter(s=>it.st[s[0]]).length; return n/stages.length; }
+function itemStatus(it,stages){ if(it.change==='Removed') return 'removed'; const p=itemProgress(it,stages); return p===1?'done':p>0?'doing':'todo'; }
+const isLate=(due,status)=>due&&status!=='done'&&status!=='removed'&&due<today();
+const involves=(it,stages,who)=>who==='all'||it.owner===who||stages.some(s=>stageOwner(s,it)===who&&!it.st[s[0]]);
+function pill(status,due){ if(isLate(due,status)) return '<span class="pill late">Overdue</span>';
+  return {done:'<span class="pill done">Done</span>',doing:'<span class="pill prog">In progress</span>',review:'<span class="pill rev">Review</span>',blocked:'<span class="pill block">Blocked</span>',removed:'<span class="pill">Removed</span>'}[status]||'<span class="pill">Not started</span>'; }
+const ownerSel=(id,val,attr)=>`<select ${attr} aria-label="Owner">${TEAM.map(t=>`<option value="${t.id}"${t.id===val?' selected':''}>${esc(t.name)}</option>`).join('')}</select>`;
+const changeSel=(val,attr)=>`<select ${attr} aria-label="JAN-9301 change" class="ch-${esc(val)}">${CHANGES.map(c=>`<option${c===val?' selected':''}>${c}</option>`).join('')}</select>`;
+
+// ---------- per-person summary ----------
+function personStats(pid){
+  const open=[], late=[];
+  D.lessons.forEach(l=>{ if(l.change==='Removed') return; LSTAGES.forEach(s=>{ if(stageOwner(s,l)===pid&&!l.st[s[0]]){ open.push({due:l.due,label:`${l.id} ${s[1]}`}); if(isLate(l.due,'todo')) late.push(1);} }); });
+  D.ex.forEach(e=>{ if(e.change==='Removed') return; ESTAGES.forEach(s=>{ if(stageOwner(s,e)===pid&&!e.st[s[0]]){ open.push({due:e.due,label:`${e.id} ${s[1]}`}); if(isLate(e.due,'todo')) late.push(1);} }); });
+  D.jobs.forEach(j=>{ if(j.owner===pid&&j.status!=='done'){ open.push({due:j.due,label:`${j.id} ${j.title}`}); if(isLate(j.due,j.status)) late.push(1);} });
+  open.sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+  const lessonsOwned=D.lessons.filter(l=>l.owner===pid&&l.change!=='Removed').length, exOwned=D.ex.filter(e=>e.owner===pid).length, jobs=D.jobs.filter(j=>j.owner===pid);
+  return {open:open.length, late:late.length, next:open[0], lessonsOwned, exOwned, jobsOpen:jobs.filter(j=>j.status!=='done').length, jobsDone:jobs.filter(j=>j.status==='done').length};
+}
+
+// ---------- dashboard ----------
+function renderDash(){
+  const live=D.lessons.filter(l=>l.change!=='Removed');
+  const lp=live.reduce((a,l)=>a+itemProgress(l,LSTAGES),0), ep=D.ex.reduce((a,e)=>a+itemProgress(e,ESTAGES),0);
+  const jd=D.jobs.filter(j=>j.status==='done').length;
+  const lDone=live.filter(l=>itemStatus(l,LSTAGES)==='done').length, eDone=D.ex.filter(e=>itemStatus(e,ESTAGES)==='done').length;
+  const total=(lp+ep+jd)/((live.length||1)+(D.ex.length||1)+(D.jobs.length||1));
+  const late=D.lessons.filter(l=>isLate(l.due,itemStatus(l,LSTAGES))).length+D.ex.filter(e=>isLate(e.due,itemStatus(e,ESTAGES))).length+D.jobs.filter(j=>isLate(j.due,j.status)).length;
+  const tbd=D.lessons.filter(l=>l.change==='TBD').length+D.ex.filter(e=>e.change==='TBD').length;
+  const pct=x=>Math.round(x*100);
+  const kpi=(k,v,s,p)=>`<div class="panel kpi"><span class="k">${k}</span><span class="v">${v}</span><span class="s">${s}</span>${p!=null?`<div class="bar${p>=1?' ok':''}"><i style="width:${pct(p)}%"></i></div>`:''}</div>`;
+  const people=TEAM.map(t=>{ const s=personStats(t.id); return `<tr><td><span class="av" style="background:${t.color};width:24px;height:24px;font-size:11px;display:inline-grid;vertical-align:middle;margin-right:6px">${esc(t.name.slice(0,1))}</span>${esc(t.name)}<div style="color:var(--muted);font-size:12px">${esc(t.role)}</div></td>
+    <td class="n">${s.lessonsOwned}</td><td class="n">${s.exOwned}</td><td class="n">${s.jobsOpen}<span style="color:var(--muted)"> / ${s.jobsOpen+s.jobsDone}</span></td><td class="n">${s.open}</td><td class="n">${s.late?`<span class="late">${s.late}</span>`:'0'}</td>
+    <td style="min-width:200px">${s.next?`<span class="mono">${esc(s.next.due||'—')}</span> ${esc(s.next.label)}`:'<span style="color:var(--muted)">Nothing open</span>'}</td></tr>`; }).join('');
+  const courses=Object.entries(SYL.courses).map(([c,t])=>{ const ls=live.filter(l=>l.c==+c); const p=ls.length?ls.reduce((a,l)=>a+itemProgress(l,LSTAGES),0)/ls.length:0;
+    return `<tr><td><a href="#lessons" data-gocourse="${c}">${c}. ${esc(t)}</a></td><td class="n">${ls.length}</td><td class="n">${(SYL.narr[c]||0).toLocaleString()}</td><td style="width:34%"><div class="bar${p>=1?' ok':''}"><i style="width:${pct(p)}%"></i></div></td><td class="n">${pct(p)}%</td><td class="mono">${esc(COURSE_DUE[c]||'')}</td></tr>`; }).join('');
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], now=today().slice(0,7);
+  const ph=[['Planning, requirements, content mapping',1,2,'#2B2D31'],['UI/UX design',2,2,'#D62429'],['Content development: lessons, exercises, video, narration',4,6,'#2F6E9E'],['Integration, QA, acceptance',10,2,'#1F7A4D'],['Delivery',12,1,'#8E3B8C']];
+  $('#v-dashboard').innerHTML=`<h2>Dashboard</h2><p class="desc">Overall progress of the JAN-9301 CBT development. Lessons and exercises move forward stage by stage; each stage has a responsible person (see Team &amp; roles). Select a person in “View as” to see only that person’s work.</p>
+   <div class="grid kpis">${kpi('Overall progress',pct(total)+'%','Lessons, exercises and jobs',total)}${kpi('Lessons done',`${lDone} / ${live.length}`,`${pct(lp/(live.length||1))}% of lesson stages`,lp/(live.length||1))}${kpi('Exercises done',`${eDone} / ${D.ex.length}`,`${pct(ep/(D.ex.length||1))}% of exercise stages`,ep/(D.ex.length||1))}${kpi('Jobs done',`${jd} / ${D.jobs.length}`,'Platform and common jobs',jd/(D.jobs.length||1))}${kpi('Needs attention',`${late}`,`overdue · ${tbd} items still TBD in the gap analysis`,null)}</div>
+   <div class="panel" style="margin-top:14px"><div class="ptl"><h3>12-month plan and monthly milestones (kick-off target January 2027)</h3><span class="sp"></span><a href="#milestones" data-month="${S.mm||1}">Open milestones →</a></div>
+     ${msStrip(true)}
+     <div class="phases">${ph.map(p=>`<span style="grid-column:${p[1]} / span ${p[2]};background:${p[3]}" title="${esc(p[0])}">${esc(p[0])}</span>`).join('')}</div>
+   <div class="grid two" style="margin-top:14px">
+     <div><h3 style="margin-bottom:8px">Workload by person</h3><div class="tbl"><table><thead><tr><th>Person</th><th class="n">Lessons owned</th><th class="n">Exercises</th><th class="n">Jobs open</th><th class="n">Open steps</th><th class="n">Overdue</th><th>Next due</th></tr></thead><tbody>${people}</tbody></table></div></div>
+     <div><h3 style="margin-bottom:8px">Progress by course</h3><div class="tbl"><table><thead><tr><th>Course (from JAN-9301)</th><th class="n">Lessons</th><th class="n">Narration lines</th><th>Progress</th><th class="n"></th><th>Due</th></tr></thead><tbody>${courses}</tbody></table></div>
+     <p class="desc" style="margin-top:6px;font-size:12px">Narration lines: English lines in JAN-9201, each also recorded in Korean and Japanese.</p></div>
+   </div>`;
+  wireStrip($('#v-dashboard'));
+  document.querySelectorAll('[data-gocourse]').forEach(a=>a.addEventListener('click',()=>{ S.fc=a.dataset.gocourse; }));
+}
+
+// ---------- lessons ----------
+function stageHead(stages){ return stages.map(s=>`<th class="c" title="${esc(s[3])} · ${s[2]==='owner'?'item owner':esc(TM[s[2]].name)}">${esc(s[1])}<div style="font-weight:400;font-size:10.5px">${s[2]==='owner'?'owner':esc(TM[s[2]].name)}</div></th>`).join(''); }
+function stageCells(it,stages,kind){ return stages.map(s=>{ const on=it.st[s[0]]; const who=stageOwner(s,it); const mine=S.who==='all'||S.who===who;
+  return `<td class="c"><button type="button" class="chk${on?' on':''}" data-${kind}="${esc(it.id)}" data-stage="${s[0]}" aria-pressed="${on}" title="${esc(s[1])} · ${esc(TM[who].name)}"${it.change==='Removed'?' disabled':''} style="${mine?'':'opacity:.45'}">✓</button></td>`; }).join(''); }
+function renderLessons(){
+  const v=$('#v-lessons');
+  const q=S.q.toLowerCase();
+  const rows=[]; let lastC=0,lastS=0;
+  const vis=D.lessons.filter(l=>(S.fc==='all'||l.c==+S.fc)&&(S.fs==='all'||itemStatus(l,LSTAGES)===S.fs||(S.fs==='late'&&isLate(l.due,itemStatus(l,LSTAGES))))&&involves(l,LSTAGES,S.who)&&(!q||(l.id+' '+l.title+' '+l.note).toLowerCase().includes(q)));
+  vis.forEach(l=>{
+    if(l.c!==lastC){ const n=D.lessons.filter(x=>x.c===l.c).length; rows.push(`<tr class="grp"><td colspan="${8+LSTAGES.length}">${l.c}. ${esc(SYL.courses[l.c])}<span class="m">${n} lessons · ${(SYL.narr[l.c]||0).toLocaleString()} narration lines × eng/kor/jpn · due ${esc(COURSE_DUE[l.c])}</span></td></tr>`); lastC=l.c; lastS=0; }
+    if(l.s!==lastS){ rows.push(`<tr class="sub"><td colspan="${8+LSTAGES.length}">${l.c}.${l.s} ${esc(SYL.subs[l.c+'.'+l.s]||'')}</td></tr>`); lastS=l.s; }
+    const st=itemStatus(l,LSTAGES);
+    rows.push(`<tr class="${st==='removed'?'removed':''}"><td class="mono">${esc(l.id)}</td><td class="t">${esc(l.title)}</td><td class="n mono">${esc(mmss(l.sec))}</td><td class="mono">${esc(l.ref)}</td>
+      <td>${changeSel(l.change,`data-lchange="${esc(l.id)}"`)}</td><td>${ownerSel(l.id,l.owner,`data-lowner="${esc(l.id)}"`)}</td>${stageCells(l,LSTAGES,'lst')}
+      <td><input type="date" id="ld-${esc(l.id)}" data-ldue="${esc(l.id)}" value="${esc(l.due)}" aria-label="Due"></td><td>${pill(st,l.due)}</td><td style="min-width:160px"><input type="text" id="ln-${esc(l.id)}" data-lnote="${esc(l.id)}" value="${esc(l.note)}" placeholder="Note" aria-label="Note"></td></tr>`);
+  });
+  v.innerHTML=`<h2>Courses &amp; lessons</h2><p class="desc">The 10 courses and ${D.lessons.length} lessons of the JAN-9201 training, as the starting point for JAN-9301. First set the JAN-9301 change for each lesson from the comparison document (Same / Modified / New / Removed), then tick each stage when it is finished. The 9201 video length and manual page help to size the work.</p>
+   <div class="filters"><label>Course <select id="fc">${['all',...Object.keys(SYL.courses)].map(c=>`<option value="${c}"${S.fc==c?' selected':''}>${c==='all'?'All courses':c+'. '+esc(SYL.courses[c])}</option>`).join('')}</select></label>
+     <label>Status <select id="fs">${[['all','All'],['todo','Not started'],['doing','In progress'],['done','Done'],['late','Overdue'],['removed','Removed']].map(([k,l])=>`<option value="${k}"${S.fs===k?' selected':''}>${l}</option>`).join('')}</select></label>
+     <label>Search <input type="text" id="fq" value="${esc(S.q)}" placeholder="Lesson title or no."></label>
+     <button class="btn sm" type="button" data-addlesson>Add a new JAN-9301 lesson</button>
+     <span class="mono" style="color:var(--muted)">${vis.length} shown</span></div>
+   <div class="tbl"><table><thead><tr><th>No.</th><th>Lesson (JAN-9201 title)</th><th class="n">9201 video</th><th>9201 manual</th><th>JAN-9301 change</th><th>Owner (build)</th>${stageHead(LSTAGES)}<th>Due</th><th>Status</th><th>Note</th></tr></thead>
+   <tbody>${rows.join('')||`<tr><td colspan="${8+LSTAGES.length}" style="color:var(--muted);padding:14px">No lessons match these filters.</td></tr>`}</tbody></table></div>`;
+  wireCommon(v);
+  $('#fc').addEventListener('change',e=>{ S.fc=e.target.value; render(); });
+  $('#fs').addEventListener('change',e=>{ S.fs=e.target.value; render(); });
+  $('#fq').addEventListener('input',e=>{ S.q=e.target.value; clearTimeout(S.qt); S.qt=setTimeout(()=>{ render(); const f=$('#fq'); f.focus(); f.setSelectionRange(f.value.length,f.value.length); },250); });
+  v.querySelector('[data-addlesson]').addEventListener('click',()=>{ const c=S.fc==='all'?1:+S.fc; const ls=D.lessons.filter(l=>l.c===c); const s=ls.length?ls[ls.length-1].s:1; const i=Math.max(0,...ls.filter(l=>l.s===s).map(l=>l.i))+1;
+    D.lessons.push({id:`${c}.${s}.${i}`,c,s,i,title:'New JAN-9301 function (edit the note)',sec:0,ref:'',change:'New',owner:c<=5?'aur':'mar',st:Object.fromEntries(LSTAGES.map(x=>[x[0],false])),due:COURSE_DUE[c],note:'New in JAN-9301'});
+    D.lessons.sort((a,b)=>a.c-b.c||a.s-b.s||a.i-b.i); save(); render(); toast(`Lesson ${c}.${s}.${i} added`); });
+}
+
+// ---------- exercises ----------
+function renderEx(){
+  const v=$('#v-exercises');
+  const rows=D.ex.filter(e=>involves(e,ESTAGES,S.who)).map(e=>{ const st=itemStatus(e,ESTAGES);
+    return `<tr class="${st==='removed'?'removed':''}"><td class="mono"><b>${esc(e.id)}</b><div style="color:var(--muted)">9201 Ex. ${esc(e.src)}</div></td>
+      <td class="t"><b>${esc(e.title)}</b><details><summary>${e.items.length} tasks in JAN-9201</summary><ol class="exitems">${e.items.map(i=>`<li>${esc(i.task)}${i.ref?` <span class="mono">(${esc(i.ref)})</span>`:''}</li>`).join('')}</ol></details></td>
+      <td>${changeSel(e.change,`data-echange="${esc(e.id)}"`)}</td><td>${ownerSel(e.id,e.owner,`data-eowner="${esc(e.id)}"`)}</td>${stageCells(e,ESTAGES,'est')}
+      <td><input type="date" id="ed-${esc(e.id)}" data-edue="${esc(e.id)}" value="${esc(e.due)}" aria-label="Due"></td><td>${pill(st,e.due)}</td><td style="min-width:160px"><input type="text" id="en-${esc(e.id)}" data-enote="${esc(e.id)}" value="${esc(e.note)}" placeholder="Note" aria-label="Note"></td></tr>`; }).join('');
+  v.innerHTML=`<h2>Exercises E1–E5</h2><p class="desc">Simulator-based practical exercises (about 1 hour in total), adapted or newly created for JAN-9301 from the five JAN-9201 exercise sets. Open a row to see the JAN-9201 tasks; their content numbers point to the lessons they practise.</p>
+   <div class="tbl"><table><thead><tr><th>Exercise</th><th>Title and JAN-9201 tasks</th><th>JAN-9301 change</th><th>Owner</th>${stageHead(ESTAGES)}<th>Due</th><th>Status</th><th>Note</th></tr></thead><tbody>${rows||`<tr><td colspan="${7+ESTAGES.length}" style="color:var(--muted);padding:14px">No exercises for this person.</td></tr>`}</tbody></table></div>`;
+  wireCommon(v);
+}
+
+// ---------- jobs ----------
+function renderJobs(){
+  const v=$('#v-jobs');
+  const list=D.jobs.filter(j=>S.who==='all'||j.owner===S.who);
+  const key=S.jg==='owner'?(j=>j.owner):(j=>j.area);
+  const groups=[...new Set((S.jg==='owner'?TEAM.map(t=>t.id):D.jobs.map(j=>j.area)))].filter(g=>list.some(j=>key(j)===g));
+  const body=groups.map(g=>{ const js=list.filter(j=>key(j)===g).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+    const label=S.jg==='owner'?`${esc(TM[g].name)}<span class="m">${esc(TM[g].role)}</span>`:esc(g);
+    return `<tr class="grp"><td colspan="9">${label}<span class="m">${js.filter(j=>j.status==='done').length} / ${js.length} done</span></td></tr>`+js.map(j=>`<tr>
+      <td class="mono">${esc(j.id)}</td><td class="mono">${esc(j.area)}</td><td class="t">${esc(j.title)}</td><td>${ownerSel(j.id,j.owner,`data-jowner="${esc(j.id)}"`)}</td>
+      <td><select data-jstatus="${esc(j.id)}" aria-label="Status">${Object.entries(JSTATUS).map(([k,l])=>`<option value="${k}"${j.status===k?' selected':''}>${l}</option>`).join('')}</select> ${isLate(j.due,j.status)?'<span class="pill late">Overdue</span>':''}</td>
+      <td><input type="date" id="js-${esc(j.id)}" data-jdate="${esc(j.id)}" data-k="start" value="${esc(j.start)}" aria-label="Start"></td>
+      <td><input type="date" id="jd-${esc(j.id)}" data-jdate="${esc(j.id)}" data-k="due" value="${esc(j.due)}" aria-label="Planned completion"></td>
+      <td><input type="date" id="jc-${esc(j.id)}" data-jdate="${esc(j.id)}" data-k="doneOn" value="${esc(j.doneOn)}" aria-label="Completed"></td>
+      <td style="min-width:180px;white-space:nowrap"><input type="text" id="jn-${esc(j.id)}" data-jnote="${esc(j.id)}" value="${esc(j.note)}" placeholder="Note" aria-label="Note" style="width:calc(100% - 34px)"> ${S.confirm===j.id?`<span class="confirm"><button class="btn sm" type="button" data-jdel="${esc(j.id)}">Delete</button><button class="btn sm ghost" type="button" data-nodel>Keep</button></span>`:`<button class="btn sm ghost" type="button" data-jask="${esc(j.id)}" aria-label="Delete job" title="Delete job">✕</button>`}</td></tr>`).join(''); }).join('');
+  const areas=[...new Set(D.jobs.map(j=>j.area))];
+  v.innerHTML=`<h2>Platform &amp; common jobs</h2><p class="desc">Jobs outside the lessons: management, materials and reviews with JRC, architecture, LMS, simulator core, media pipelines and design. Setting a completed date marks the job Done.</p>
+   <div class="filters"><label>Group by <select id="jg"><option value="owner"${S.jg==='owner'?' selected':''}>Person</option><option value="area"${S.jg==='area'?' selected':''}>Area</option></select></label></div>
+   <div class="tbl"><table><thead><tr><th>No.</th><th>Area</th><th>Job</th><th>Owner</th><th>Status</th><th>Start</th><th>Planned completion</th><th>Completed</th><th>Note</th></tr></thead><tbody>${body||'<tr><td colspan="9" style="color:var(--muted);padding:14px">No jobs for this person.</td></tr>'}</tbody></table></div>
+   <form class="panel addf" id="addjob"><label>Area<input type="text" id="aj-area" list="areas" required placeholder="e.g. Client"><datalist id="areas">${areas.map(a=>`<option value="${esc(a)}">`).join('')}</datalist></label>
+     <label>New job<input type="text" id="aj-title" required placeholder="What needs to be done"></label>
+     <label>Owner${ownerSel('aj',S.who==='all'?'pgs':S.who,'id="aj-owner"')}</label><label>Planned completion<input type="date" id="aj-due"></label><button class="btn primary" type="submit">Add job</button></form>`;
+  $('#jg').addEventListener('change',e=>{ S.jg=e.target.value; render(); });
+  $('#addjob').addEventListener('submit',e=>{ e.preventDefault(); const t=$('#aj-title').value.trim(), a=$('#aj-area').value.trim(); if(!t||!a) return;
+    const n=Math.max(0,...D.jobs.map(j=>+j.id.slice(1)||0))+1; const id='J'+String(n).padStart(2,'0');
+    D.jobs.push(J(id,a,t,$('#aj-owner').value,'',$('#aj-due').value)); save(); render(); toast(`Job ${id} added`); });
+  v.querySelectorAll('[data-jowner]').forEach(s=>s.addEventListener('change',()=>upd(D.jobs,s.dataset.jowner,{owner:s.value},'Owner changed')));
+  v.querySelectorAll('[data-jstatus]').forEach(s=>s.addEventListener('change',()=>{ const j=D.jobs.find(x=>x.id===s.dataset.jstatus); const f={status:s.value};
+    if(s.value==='done'&&!j.doneOn) f.doneOn=today(); if(s.value!=='done'&&j.doneOn) f.doneOn=''; if(s.value!=='todo'&&!j.start) f.start=today(); upd(D.jobs,j.id,f,'Status updated'); }));
+  v.querySelectorAll('[data-jdate]').forEach(i=>i.addEventListener('change',()=>{ const j=D.jobs.find(x=>x.id===i.dataset.jdate); const f={[i.dataset.k]:i.value};
+    if(i.dataset.k==='doneOn'){ if(i.value) f.status='done'; else if(j.status==='done') f.status='doing'; } upd(D.jobs,j.id,f,'Dates updated'); }));
+  v.querySelectorAll('[data-jnote]').forEach(i=>i.addEventListener('change',()=>upd(D.jobs,i.dataset.jnote,{note:i.value},'Note saved',true)));
+  v.querySelectorAll('[data-jask]').forEach(b=>b.addEventListener('click',()=>{ S.confirm=b.dataset.jask; render(); }));
+  v.querySelectorAll('[data-nodel]').forEach(b=>b.addEventListener('click',()=>{ S.confirm=null; render(); }));
+  v.querySelectorAll('[data-jdel]').forEach(b=>b.addEventListener('click',()=>{ D.jobs=D.jobs.filter(j=>j.id!==b.dataset.jdel); S.confirm=null; save(); render(); toast('Job deleted'); }));
+}
+
+// ---------- team ----------
+function renderTeam(){
+  const resp=pid=>{ const a=[]; LSTAGES.forEach(s=>{ if(s[2]===pid) a.push(`Lesson stage: ${s[1]}`); }); ESTAGES.forEach(s=>{ if(s[2]===pid) a.push(`Exercise stage: ${s[1]}`); });
+    if(D.lessons.some(l=>l.owner===pid)) a.push(`Build owner of ${D.lessons.filter(l=>l.owner===pid&&l.change!=='Removed').length} lessons`);
+    if(D.ex.some(e=>e.owner===pid)) a.push(`Owner of exercises ${D.ex.filter(e=>e.owner===pid).map(e=>e.id).join(', ')}`);
+    const j=D.jobs.filter(x=>x.owner===pid).length; if(j) a.push(`${j} platform and common jobs`); return a; };
+  $('#v-team').innerHTML=`<h2>Team &amp; roles</h2><p class="desc">Who does what. Stage responsibilities apply to every lesson and exercise; the build stages belong to the owner of each item, which you can change in the tables.</p>
+   <div class="grid people">${TEAM.map(t=>`<div class="panel person"><div class="nm"><span class="av" style="background:${t.color}">${esc(t.name.slice(0,1))}</span><div><b>${esc(t.name)}</b><div class="role">${esc(t.role)}</div></div></div>
+     <div style="font-size:13px">${esc(t.area)}</div><ul>${resp(t.id).map(r=>`<li>${esc(r)}</li>`).join('')}</ul><button class="btn sm" type="button" data-viewas="${t.id}">Show ${esc(t.name)}’s work</button></div>`).join('')}</div>
+   <h3 style="margin:20px 0 8px">Stages and who is responsible</h3>
+   <div class="tbl"><table><thead><tr><th>Item</th><th>Stage</th><th>Responsible</th><th>What “done” means</th></tr></thead><tbody>
+   ${LSTAGES.map(s=>`<tr><td>Lesson</td><td>${esc(s[1])}</td><td>${s[2]==='owner'?'Lesson owner (Aurelijus or Martynas)':esc(TM[s[2]].name)}</td><td>${esc(s[3])}</td></tr>`).join('')}
+   ${ESTAGES.map(s=>`<tr><td>Exercise</td><td>${esc(s[1])}</td><td>${s[2]==='owner'?'Exercise owner':esc(TM[s[2]].name)}</td><td>${esc(s[3])}</td></tr>`).join('')}</tbody></table></div>`;
+  document.querySelectorAll('[data-viewas]').forEach(b=>b.addEventListener('click',()=>{ setWho(b.dataset.viewas); location.hash='dashboard'; }));
+}
+
+// ---------- monthly milestones ----------
+const MSTATUS={planned:'Planned',doing:'In progress',done:'Done',delayed:'Delayed'};
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const monthEnd=m=>{ const d=new Date(2027,m,0); return `2027-${String(m).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const M=(m,title,owner,deliverable)=>({id:'M'+m+'-'+Math.random().toString(36).slice(2,6),m,title,owner,deliverable:deliverable||'',due:monthEnd(m),status:'planned',doneOn:'',note:''});
+const MS_SEED=[
+ [1,'Kick-off meeting with JRC','oks','Kick-off minutes, agreed scope'],[1,'Materials (a) received: support confirmation, TST syllabus, comparison document','phk','Materials list checked'],[1,'Project plan and schedule baseline','oks','Plan v1.0'],[1,'Godot 4 project and Git repository set up','pgs','Empty build on web, Windows, tablet'],
+ [2,'Gap analysis draft: JAN-9201 vs JAN-9301 for every lesson and exercise','pgs','Change type set in this sheet'],[2,'Materials (b) received: JAN-9301 UI screenshots and navigation images','phk',''],[2,'Architecture approved','pgs','Architecture document'],
+ [3,'Content mapping final (Same / Modified / New / Removed)','pgs','No TBD left'],[3,'UI design system ready (eng / kor / jpn fonts)','pkh','Design guide'],[3,'Materials (c) received: JAN-9301 simulator module and specifications','phk',''],[3,'Simulator core and media pipelines running','aur','Menu structure on screen; first narration files'],[3,'Server security measures applied','hyh','Security check report'],
+ [4,'Operation panel and chart display working','aur','Demo build'],[4,'Courses 1–2 lessons built','aur','Lessons ready for JRC review'],[4,'Narration pipeline eng / kor / jpn in use','mar','Sample voice files approved'],
+ [5,'Course 3 lessons and exercise E1 built','aur',''],[5,'Exercise engine and results sync to the LMS','hyh','Results visible in the LMS'],
+ [6,'Courses 4–5 lessons and exercise E2 built','aur',''],[6,'Customer file box on Synology Drive ready (folder per company)','pks','Test company folder with access rights'],[6,'JAN-9301 course and JRC Group with sub-groups in the LMS','hyh',''],[6,'First JRC review round (courses 1–5)','phk','JRC comments list'],
+ [7,'Courses 6–7 lessons and exercise E3 built','mar',''],[7,'Customer portal: model selection and applicant registration working','hyh','Test company registers applicants for 1, 2 and 3 models'],[7,'One-time install and offline use on PC and tablet','aur',''],[7,'Unified certificate design approved','pkh',''],
+ [8,'Courses 8–10 lessons and exercises E4–E5 built','mar',''],[8,'Unified certificate and certificate search by number or name','hyh',''],
+ [9,'All lessons and exercises complete (content freeze)','pgs','Full build'],[9,'Materials (d) received: final JAN-9301 software','phk',''],[9,'Assessment test (20 MCQ) updated','hyh',''],[9,'Subtitles eng / kor / jpn complete','mar',''],
+ [10,'Integration build on web, Windows PC and tablet','pgs','Release candidate 1'],[10,'Second JRC review round and Japanese check','phk','JRC comments closed'],
+ [11,'QA testing and user acceptance complete','pgs','QA report, UAT sign-off'],
+ [12,'Deployment on EDUROS and final review','hyh','JAN-9301 course live'],[12,'Delivery and acceptance by JRC','oks','Acceptance document']
+];
+const msSeed=()=>MS_SEED.map(x=>M(...x));
+function migrateD(){ let mig=0;
+if(!Array.isArray(D.milestones)){ D.milestones=msSeed(); D.ver=2; save(); }
+// customer self-service jobs and milestones added later: add them to saved sheets once
+if((D.ver||1)<3){ JOBS.slice(36).forEach(j=>{ if(!D.jobs.some(x=>x.title===j.title)){ const c=JSON.parse(JSON.stringify(j)); if(D.jobs.some(x=>x.id===c.id)){ c.id='J'+String(Math.max(0,...D.jobs.map(x=>+x.id.slice(1)||0))+1).padStart(2,'0'); } D.jobs.push(c); } });
+  MS_SEED.forEach(x=>{ if(!D.milestones.some(y=>y.title===x[1])) D.milestones.push(M(...x)); }); D.ver=3; save(); }
+// owner id 'bkh' was renamed to 'pkh'
+['lessons','ex','jobs','milestones'].forEach(k=>(D[k]||[]).forEach(x=>{ if(x.owner==='bkh'){ x.owner='pkh'; mig=1; } })); if(mig) save();
+}
+if(MODE==='local') migrateD();
+function monthItems(m){ // lessons, exercises and jobs due in this month
+  const pre=`2027-${String(m).padStart(2,'0')}`; const out=[];
+  D.lessons.forEach(l=>{ if(l.change!=='Removed'&&(l.due||'').startsWith(pre)) out.push({kind:'Lesson',id:l.id,title:l.title,owner:l.owner,status:itemStatus(l,LSTAGES),due:l.due}); });
+  D.ex.forEach(e=>{ if(e.change!=='Removed'&&(e.due||'').startsWith(pre)) out.push({kind:'Exercise',id:e.id,title:e.title,owner:e.owner,status:itemStatus(e,ESTAGES),due:e.due}); });
+  D.jobs.forEach(j=>{ if((j.due||'').startsWith(pre)) out.push({kind:'Job',id:j.id,title:j.title,owner:j.owner,status:j.status,due:j.due}); });
+  return out; }
+function monthState(m){ const ms=D.milestones.filter(x=>x.m===m); const done=ms.filter(x=>x.status==='done').length;
+  const late=ms.some(x=>x.status!=='done'&&(x.status==='delayed'||isLate(x.due,x.status)));
+  return {ms,done,late,state:ms.length&&done===ms.length?'done':late?'late':ms.some(x=>x.status!=='planned')?'doing':'planned'}; }
+function msStrip(link){ return `<div class="ms">${MONTHS.map((mn,i)=>{ const m=i+1, st=monthState(m), cur=today().slice(0,7)==='2027-'+String(m).padStart(2,'0');
+  return `<a href="#milestones" data-month="${m}" class="msc ${st.state}${cur?' cur':''}${S.mm===m&&!link?' sel':''}"><b>M${m}</b>${mn} 2027<span>${st.done}/${st.ms.length} milestones</span></a>`; }).join('')}</div>`; }
+function wireStrip(root){ root.querySelectorAll('[data-month]').forEach(a=>a.addEventListener('click',()=>{ S.mm=+a.dataset.month; if(S.tab==='milestones'){ render(); } })); }
+function renderMilestones(){
+  const v=$('#v-milestones'); const m=S.mm||1; const st=monthState(m);
+  const ms=st.ms.filter(x=>S.who==='all'||x.owner===S.who);
+  const items=monthItems(m).filter(x=>S.who==='all'||x.owner===S.who);
+  const idone=items.filter(x=>x.status==='done').length;
+  const rows=ms.map(x=>`<tr><td class="c"><button type="button" class="chk${x.status==='done'?' on':''}" data-msdone="${esc(x.id)}" aria-pressed="${x.status==='done'}" title="Mark done">✓</button></td>
+    <td class="t"><input type="text" id="mt-${esc(x.id)}" data-msk="title" data-ms="${esc(x.id)}" value="${esc(x.title)}" aria-label="Milestone"></td>
+    <td><input type="text" id="mv-${esc(x.id)}" data-msk="deliverable" data-ms="${esc(x.id)}" value="${esc(x.deliverable)}" placeholder="Deliverable or evidence" aria-label="Deliverable"></td>
+    <td>${ownerSel(x.id,x.owner,`data-msowner="${esc(x.id)}"`)}</td>
+    <td><input type="date" id="md-${esc(x.id)}" data-msk="due" data-ms="${esc(x.id)}" value="${esc(x.due)}" aria-label="Due"></td>
+    <td><select data-msstatus="${esc(x.id)}" aria-label="Status">${Object.entries(MSTATUS).map(([k,l])=>`<option value="${k}"${x.status===k?' selected':''}>${l}</option>`).join('')}</select> ${x.status!=='done'&&isLate(x.due,x.status)?'<span class="pill late">Overdue</span>':''}</td>
+    <td class="mono">${esc(x.doneOn||'')}</td>
+    <td style="min-width:150px;white-space:nowrap"><input type="text" id="mn-${esc(x.id)}" data-msk="note" data-ms="${esc(x.id)}" value="${esc(x.note)}" placeholder="Note" aria-label="Note" style="width:calc(100% - 34px)"> ${S.confirm===x.id?`<span class="confirm"><button class="btn sm" type="button" data-msdel="${esc(x.id)}">Delete</button><button class="btn sm ghost" type="button" data-nodel>Keep</button></span>`:`<button class="btn sm ghost" type="button" data-msask="${esc(x.id)}" title="Delete milestone" aria-label="Delete milestone">✕</button>`}</td></tr>`).join('');
+  const irows=items.sort((a,b)=>a.due.localeCompare(b.due)).map(x=>`<tr><td class="mono">${esc(x.kind)}</td><td class="mono">${esc(x.id)}</td><td class="t">${esc(x.title)}</td><td>${esc(TM[x.owner]?TM[x.owner].name:x.owner)}</td><td class="mono">${esc(x.due)}</td><td>${pill(x.status,x.due)}</td></tr>`).join('');
+  v.innerHTML=`<h2>Monthly milestones</h2><p class="desc">Milestones for each month of the 12-month plan (M1 = January 2027 if kick-off is in January). Select a month, tick milestones when they are reached, and check the lessons, exercises and jobs due in the same month.</p>
+   ${msStrip(false)}
+   <div class="legend" style="margin-top:8px"><span><b>■</b> colour shows the month: grey planned, blue in progress, green all done, red overdue or delayed</span></div>
+   <div class="panel" style="margin-top:8px"><div class="ptl"><h3>M${m} · ${MONTHS[m-1]} 2027</h3><span class="mono" style="color:var(--muted)">${st.done} of ${st.ms.length} milestones done · ${idone} of ${items.length} items due this month done</span>
+     <span class="sp"></span><button class="btn sm" type="button" data-mprev ${m===1?'disabled':''}>← M${m-1||1}</button><button class="btn sm" type="button" data-mnext ${m===12?'disabled':''}>M${Math.min(12,m+1)} →</button></div>
+     <div class="tbl" style="margin-top:10px"><table><thead><tr><th class="c">Done</th><th>Milestone</th><th>Deliverable</th><th>Owner</th><th>Due</th><th>Status</th><th>Completed</th><th>Note</th></tr></thead>
+     <tbody>${rows||'<tr><td colspan="8" style="color:var(--muted);padding:12px">No milestones for this month'+(S.who!=='all'?' and person':'')+'.</td></tr>'}</tbody></table></div>
+     <form class="addf" id="addms"><label>New milestone in M${m}<input type="text" id="am-title" required placeholder="What must be reached this month"></label><label>Deliverable<input type="text" id="am-del" placeholder="Evidence"></label><label>Owner${ownerSel('am',S.who==='all'?'oks':S.who,'id="am-owner"')}</label><label>Due<input type="date" id="am-due" value="${monthEnd(m)}"></label><button class="btn primary" type="submit">Add milestone</button></form></div>
+   <h3 style="margin:18px 0 8px">Due in ${MONTHS[m-1]} 2027: lessons, exercises and jobs</h3>
+   <div class="tbl"><table><thead><tr><th>Type</th><th>No.</th><th>Title</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>${irows||'<tr><td colspan="6" style="color:var(--muted);padding:12px">Nothing else is due this month.</td></tr>'}</tbody></table></div>`;
+  wireStrip(v);
+  v.querySelector('[data-mprev]').addEventListener('click',()=>{ S.mm=Math.max(1,m-1); render(); });
+  v.querySelector('[data-mnext]').addEventListener('click',()=>{ S.mm=Math.min(12,m+1); render(); });
+  const setMs=(id,f,msg,quiet)=>{ const x=D.milestones.find(y=>y.id===id); if(!x) return; Object.assign(x,f); save(); if(!quiet) render(); toast(msg); };
+  v.querySelectorAll('[data-msdone]').forEach(b=>b.addEventListener('click',()=>{ const x=D.milestones.find(y=>y.id===b.dataset.msdone); const on=x.status!=='done'; setMs(x.id,on?{status:'done',doneOn:today()}:{status:'doing',doneOn:''},on?'Milestone reached':'Milestone reopened'); }));
+  v.querySelectorAll('[data-msstatus]').forEach(s=>s.addEventListener('change',()=>{ const f={status:s.value}; f.doneOn=s.value==='done'?today():''; setMs(s.dataset.msstatus,f,'Status updated'); }));
+  v.querySelectorAll('[data-msowner]').forEach(s=>s.addEventListener('change',()=>setMs(s.dataset.msowner,{owner:s.value},'Owner changed')));
+  v.querySelectorAll('[data-ms]').forEach(i=>i.addEventListener('change',()=>setMs(i.dataset.ms,{[i.dataset.msk]:i.value},i.dataset.msk==='due'?'Due date updated':'Saved',i.dataset.msk!=='due')));
+  v.querySelectorAll('[data-msask]').forEach(b=>b.addEventListener('click',()=>{ S.confirm=b.dataset.msask; render(); }));
+  v.querySelectorAll('[data-nodel]').forEach(b=>b.addEventListener('click',()=>{ S.confirm=null; render(); }));
+  v.querySelectorAll('[data-msdel]').forEach(b=>b.addEventListener('click',()=>{ D.milestones=D.milestones.filter(x=>x.id!==b.dataset.msdel); S.confirm=null; save(); render(); toast('Milestone deleted'); }));
+  $('#addms').addEventListener('submit',e=>{ e.preventDefault(); const t=$('#am-title').value.trim(); if(!t) return; const x=M(m,t,$('#am-owner').value,$('#am-del').value.trim()); x.due=$('#am-due').value||monthEnd(m); D.milestones.push(x); save(); render(); toast('Milestone added'); });
+}
+
+// ---------- shared wiring ----------
+function upd(arr,id,f,msg,quiet){ const it=arr.find(x=>x.id===id); if(!it) return; Object.assign(it,f); save(); if(!quiet) render(); toast(msg); }
+function wireCommon(v){
+  const map={lst:[D.lessons,LSTAGES],est:[D.ex,ESTAGES]};
+  Object.entries(map).forEach(([k,[arr]])=>v.querySelectorAll(`[data-${k}]`).forEach(b=>b.addEventListener('click',()=>{ const it=arr.find(x=>x.id===b.dataset[k]); it.st[b.dataset.stage]=!it.st[b.dataset.stage]; save(); render(); toast(it.st[b.dataset.stage]?'Stage done':'Stage reopened'); })));
+  v.querySelectorAll('[data-lchange]').forEach(s=>s.addEventListener('change',()=>upd(D.lessons,s.dataset.lchange,{change:s.value},'Change type set')));
+  v.querySelectorAll('[data-echange]').forEach(s=>s.addEventListener('change',()=>upd(D.ex,s.dataset.echange,{change:s.value},'Change type set')));
+  v.querySelectorAll('[data-lowner]').forEach(s=>s.addEventListener('change',()=>upd(D.lessons,s.dataset.lowner,{owner:s.value},'Owner changed')));
+  v.querySelectorAll('[data-eowner]').forEach(s=>s.addEventListener('change',()=>upd(D.ex,s.dataset.eowner,{owner:s.value},'Owner changed')));
+  v.querySelectorAll('[data-ldue]').forEach(i=>i.addEventListener('change',()=>upd(D.lessons,i.dataset.ldue,{due:i.value},'Due date updated')));
+  v.querySelectorAll('[data-edue]').forEach(i=>i.addEventListener('change',()=>upd(D.ex,i.dataset.edue,{due:i.value},'Due date updated')));
+  v.querySelectorAll('[data-lnote]').forEach(i=>i.addEventListener('change',()=>upd(D.lessons,i.dataset.lnote,{note:i.value},'Note saved',true)));
+  v.querySelectorAll('[data-enote]').forEach(i=>i.addEventListener('change',()=>upd(D.ex,i.dataset.enote,{note:i.value},'Note saved',true)));
+}
+function setWho(w){ S.who=w; try{ localStorage.setItem(KEY+'-who',w); }catch(e){} $('#who').value=w; render(); }
+function render(){
+  const y=scrollY;
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===S.tab));
+  ['dashboard','milestones','lessons','exercises','jobs','team'].forEach(t=>$('#v-'+t).hidden=t!==S.tab);
+  const live=D.lessons.filter(l=>l.change!=='Removed');
+  $('#c-lessons').textContent=live.length; $('#c-ms').textContent=D.milestones.filter(x=>x.status==='done').length+'/'+D.milestones.length; $('#c-ex').textContent=D.ex.length; $('#c-jobs').textContent=D.jobs.filter(j=>j.status!=='done').length+' open';
+  ({dashboard:renderDash,milestones:renderMilestones,lessons:renderLessons,exercises:renderEx,jobs:renderJobs,team:renderTeam})[S.tab]();
+  if(S._keep) scrollTo(0,y);
+}
+function route(){ if(MODE==='supabase'&&!started) return; const h=location.hash.slice(1); S.tab=['dashboard','milestones','lessons','exercises','jobs','team'].includes(h)?h:'dashboard'; S._keep=false; render(); scrollTo(0,0); S._keep=true; }
+
+// header controls
+$('#who').innerHTML=`<option value="all">Everyone</option>`+TEAM.map(t=>`<option value="${t.id}">${esc(t.name)} · ${esc(t.role)}</option>`).join('');
+$('#who').value=TM[S.who]?S.who:'all';
+$('#who').addEventListener('change',e=>setWho(e.target.value));
+function download(name,text,type){ const u=URL.createObjectURL(new Blob([text],{type})); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),20000); }
+$('#exp-csv').addEventListener('click',()=>{
+  const q=x=>`"${String(x==null?'':x).replace(/"/g,'""')}"`; const L=[['Type','No','Course / area','Title','JAN-9301 change','Owner','Stages done','Status','Start','Due','Completed','Note'].map(q).join(',')];
+  D.lessons.forEach(l=>L.push(['Lesson',l.id,l.c+'. '+SYL.courses[l.c],l.title,l.change,TM[l.owner].name,LSTAGES.filter(s=>l.st[s[0]]).map(s=>s[1]).join(' / '),itemStatus(l,LSTAGES),'',l.due,'',l.note].map(q).join(',')));
+  D.ex.forEach(e=>L.push(['Exercise',e.id,'9201 Ex. '+e.src,e.title,e.change,TM[e.owner].name,ESTAGES.filter(s=>e.st[s[0]]).map(s=>s[1]).join(' / '),itemStatus(e,ESTAGES),'',e.due,'',e.note].map(q).join(',')));
+  D.jobs.forEach(j=>L.push(['Job',j.id,j.area,j.title,'',TM[j.owner]?TM[j.owner].name:j.owner,'',JSTATUS[j.status],j.start,j.due,j.doneOn,j.note].map(q).join(',')));
+  D.milestones.slice().sort((a,b)=>a.m-b.m).forEach(x=>L.push(['Milestone','M'+x.m,MONTHS[x.m-1]+' 2027',x.title,'',TM[x.owner]?TM[x.owner].name:x.owner,x.deliverable,MSTATUS[x.status],'',x.due,x.doneOn,x.note].map(q).join(',')));
+  download(`JAN-9301_dev_sheet_${today()}.csv`,'\ufeff'+L.join('\r\n'),'text/csv;charset=utf-8'); toast('CSV exported'); });
+$('#exp-json').addEventListener('click',()=>{ download(`JAN-9301_dev_sheet_backup_${today()}.json`,JSON.stringify(D,null,1),'application/json'); toast('Backup saved'); });
+$('#imp').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!Array.isArray(d.lessons)||!Array.isArray(d.jobs)) throw 0; D=d; if(!Array.isArray(D.milestones)) D.milestones=msSeed(); save(); render(); toast('Sheet restored from backup'); }catch(_){ toast('This file is not a development sheet backup.'); } e.target.value=''; }; r.readAsText(f); });
+$('#reset').addEventListener('click',e=>{ e.preventDefault(); if(S.confirmReset){ D=seed(); D.milestones=msSeed(); save(); S.confirmReset=false; e.target.textContent='Reset to the initial plan'; render(); toast('Sheet reset'); } else { S.confirmReset=true; e.target.textContent='Click again to reset all data in this browser'; setTimeout(()=>{ S.confirmReset=false; e.target.textContent='Reset to the initial plan'; },4000); } });
+window.addEventListener('storage',ev=>{ if(MODE==='local'&&ev.key===KEY&&ev.newValue){ try{ D=JSON.parse(ev.newValue); render(); }catch(_){} } });
+window.addEventListener('hashchange',route);
+// ================= Supabase: one shared sheet for the KJ Engineering / EDUROS team =================
+let sb=null, REV=0, pushT=null, pushing=false, dirty=false, started=false, curUid=null, pendingRemote=null;
+function setSync(t,cls){ const e=$('#sync'); if(e){ e.textContent=t; e.className='mono '+(cls||''); } }
+function queuePush(){ dirty=true; clearTimeout(pushT); setSync('Saving…','saving'); pushT=setTimeout(push,500); }
+async function push(){
+  if(!sb||!started) return;
+  if(pushing){ clearTimeout(pushT); pushT=setTimeout(push,300); return; }
+  pushing=true; dirty=false;
+  const {data,error}=await sb.from('dev_sheet').update({data:D, rev:REV+1}).eq('id','main').eq('rev',REV).select('rev');
+  pushing=false;
+  if(error||!data||!data.length){ await pull(); setSync('Not saved','err'); toast(error&&error.code!=='40001'?'Could not save: '+error.message:'Someone else saved at the same moment. The sheet was reloaded; please redo your last change.'); return; }
+  REV=data[0].rev; setSync('Saved'); if(dirty) queuePush();
+}
+async function pull(){
+  const {data,error}=await sb.from('dev_sheet').select('data,rev').eq('id','main').maybeSingle();
+  if(error){ gate('error',error.message); return false; }
+  if(!data){ // first use: store the initial plan
+    const d=seed(); d.milestones=msSeed(); d.ver=3;
+    const ins=await sb.from('dev_sheet').insert({id:'main',data:d,rev:1}).select('rev').single();
+    if(ins.error){ gate('error',ins.error.message); return false; }
+    D=d; REV=ins.data.rev;
+  } else { D=data.data; REV=data.rev; }
+  migrateD(); render(); setSync('Saved'); return true;
+}
+const typing=()=>{ const a=document.activeElement; return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='file'; };
+function applyRemote(row){ if(!row||row.rev<=REV||dirty||pushing) return; if(typing()){ pendingRemote=row; return; }
+  D=row.data; REV=row.rev; pendingRemote=null; migrateD(); render(); toast('Updated by '+(row.updated_by||'a team member')); }
+document.addEventListener('focusout',()=>setTimeout(()=>{ if(pendingRemote&&!typing()) applyRemote(pendingRemote); },50));
+function gate(kind,info){
+  const g=$('#gate'); const show=!!kind; g.hidden=!show;
+  ['dashboard','milestones','lessons','exercises','jobs','team'].forEach(t=>{ if(show) $('#v-'+t).hidden=true; });
+  $('#tabs').hidden=show;
+  if(!show){ g.innerHTML=''; return; }
+  const body={
+    signin:`<h2>Sign in to the development sheet</h2><p class="desc">The sheet is shared online with the KJ Engineering / EDUROS team. Enter your work e-mail and open the sign-in link we send you.</p>
+      <form id="gform"><input type="email" id="gemail" required placeholder="name@company.com" aria-label="E-mail"><button class="btn primary" type="submit">Send sign-in link</button></form><p class="desc" id="gmsg"></p>`,
+    sent:`<h2>Check your e-mail</h2><p class="desc">A sign-in link was sent to <b>${esc(info||'')}</b>. Open it on this device; this page signs you in automatically.</p>`,
+    notmember:`<h2>Not on the team list</h2><p class="desc"><b>${esc(info||'')}</b> is signed in but is not listed as a KJ Engineering / EDUROS member. Ask OKS to add this e-mail to the members table.</p><p><button class="btn" type="button" id="gout">Sign out</button></p>`,
+    loading:`<h2>Loading the sheet…</h2>`,
+    error:`<h2>Could not load the sheet</h2><p class="desc">${esc(info||'')}</p><p><button class="btn" type="button" onclick="location.reload()">Try again</button></p>`
+  }[kind];
+  g.innerHTML=`<div class="panel gate">${body}</div>`;
+  const f=$('#gform'); if(f) f.addEventListener('submit',async e=>{ e.preventDefault(); const email=$('#gemail').value.trim(); if(!email) return;
+    const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split('#')[0],shouldCreateUser:true}});
+    if(error) $('#gmsg').textContent='Could not send the link: '+error.message; else gate('sent',email); });
+  const o=$('#gout'); if(o) o.addEventListener('click',async()=>{ await sb.auth.signOut(); location.reload(); });
+}
+async function onSession(session){
+  const uid=session&&session.user?session.user.id:null;
+  if(started&&uid===curUid) return; curUid=uid;
+  if(!session){ $('#acct').hidden=true; gate('signin'); return; }
+  gate('loading');
+  const email=(session.user.email||'').toLowerCase();
+  const {data,error}=await sb.from('members').select('email,name,org');
+  if(error){ gate('error',error.message); return; }
+  const me=(data||[]).find(m=>(m.email||'').toLowerCase()===email);
+  if(!me||me.org!=='kj'){ gate('notmember',email); return; }
+  $('#acct').hidden=false; $('#me').textContent=(me.name||email);
+  if(!(await pull())) return;
+  started=true; gate(null); route(); if(dirty) queuePush();
+  sb.channel('dev-sheet').on('postgres_changes',{event:'UPDATE',schema:'public',table:'dev_sheet'},p=>applyRemote(p.new)).subscribe();
+}
+async function initSb(){
+  sb=window.supabase.createClient(CFG.url,CFG.anonKey);
+  $('#reset').hidden=true;
+  $('#footmsg').textContent='Shared online with the KJ Engineering / EDUROS team. Changes are saved automatically. Export CSV opens the sheet in Excel; Backup keeps a copy on your computer.';
+  $('#signout').addEventListener('click',async()=>{ await sb.auth.signOut(); location.reload(); });
+  sb.auth.onAuthStateChange((ev,s)=>{ setTimeout(()=>onSession(s),0); });
+  const {data}=await sb.auth.getSession(); await onSession(data.session);
+}
+
+if(MODE==='supabase'){ gate('loading'); initSb(); } else route();
+})();
+</script>
+</body>
+</html>

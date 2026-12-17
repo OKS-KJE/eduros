@@ -489,3 +489,46 @@ on conflict (id) do nothing;
 insert into public.doc_status (cat, status) values
  ('proposal', 'review'), ('nda', 'none'), ('contract', 'none')
 on conflict (cat) do nothing;
+
+-- ---------------------------------------------------------------------
+-- 8. Development sheet (dev.html): KJ Engineering / EDUROS team only
+-- ---------------------------------------------------------------------
+-- The whole sheet is one JSON document. Every save raises "rev" by one;
+-- the page only saves on top of the revision it loaded, so two people
+-- saving at the same moment cannot silently overwrite each other.
+create table if not exists public.dev_sheet (
+  id          text primary key default 'main',
+  data        jsonb not null,
+  rev         integer not null default 1,
+  updated_by  text,
+  updated_at  timestamptz not null default now()
+);
+
+create or replace function public.stamp_dev_sheet()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if tg_op = 'UPDATE' and new.rev <> old.rev + 1 then
+    raise exception 'Out-of-date revision' using errcode = '40001';
+  end if;
+  new.updated_by := coalesce(auth.jwt() ->> 'email', new.updated_by);
+  new.updated_at := now();
+  return new;
+end $$;
+drop trigger if exists dev_sheet_stamp on public.dev_sheet;
+create trigger dev_sheet_stamp before insert or update on public.dev_sheet
+  for each row execute function public.stamp_dev_sheet();
+
+alter table public.dev_sheet enable row level security;
+drop policy if exists dev_sheet_read on public.dev_sheet;
+create policy dev_sheet_read on public.dev_sheet for select to authenticated using (public.my_org() = 'kj');
+drop policy if exists dev_sheet_insert on public.dev_sheet;
+create policy dev_sheet_insert on public.dev_sheet for insert to authenticated with check (public.my_org() = 'kj');
+drop policy if exists dev_sheet_update on public.dev_sheet;
+create policy dev_sheet_update on public.dev_sheet for update to authenticated using (public.my_org() = 'kj') with check (public.my_org() = 'kj');
+grant select, insert, update on public.dev_sheet to authenticated;
+
+do $$ begin
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'dev_sheet') then
+    alter publication supabase_realtime add table public.dev_sheet;
+  end if;
+end $$;
