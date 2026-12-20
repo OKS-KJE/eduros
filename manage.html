@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JAN-9301 Question Bank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="bank.css">
+<style>
+body{margin:0}[hidden]{display:none!important}
+.wrap{max-width:1240px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:8px 14px;font-weight:600;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accentInk)}
+.seg button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.status{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.status.err{color:var(--bad)}.status.ok{color:var(--ok)}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;position:sticky;top:12px}
+@media (max-width:860px){.side{position:static}}
+.side h3{font-family:var(--display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 4px}
+.sitem{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;font-size:14px;border:1.5px solid transparent}
+.sitem:hover{background:var(--bg)}
+.sitem[aria-current="true"]{border-color:var(--accent);background:var(--bg)}
+.sitem:focus-visible{outline:3px solid var(--blue)}
+.sitem .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sitem .ct{font-size:12px;color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
+.ed{display:flex;flex-direction:column;gap:18px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.box > h2{font-family:var(--display);font-size:19px;margin:0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.box > h2 .bar2{font-family:var(--body)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted);min-width:0}
+input[type=text],input[type=number],input[type=search],textarea,select{font:inherit;font-weight:400;font-size:14px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;box-sizing:border-box}
+textarea{resize:vertical;min-height:38px;line-height:1.45}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:500;color:var(--ink)}
+.pts{display:flex;flex-direction:column;gap:10px}
+.ptrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,0.8fr) auto;gap:8px;align-items:start}
+@media (max-width:700px){.ptrow{grid-template-columns:minmax(0,1fr)}}
+.ib{all:unset;cursor:pointer;width:30px;height:30px;display:inline-grid;place-items:center;border-radius:7px;border:1.5px solid var(--line);font-size:14px;color:var(--muted);background:var(--panel)}
+.ib:hover{color:var(--ink)}.ib:focus-visible{outline:3px solid var(--blue)}
+.ib[disabled]{opacity:.35;cursor:not-allowed}
+.ib.del:hover{color:var(--bad);border-color:var(--bad)}
+.ibs{display:flex;gap:4px;flex-wrap:wrap}
+.qlist{display:flex;flex-direction:column;gap:8px}
+.qrow{border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.qrow.open{border-color:var(--blue)}
+.qhead{all:unset;cursor:pointer;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;padding:10px 12px;align-items:center;width:100%;box-sizing:border-box}
+.qhead:focus-visible{outline:3px solid var(--blue);border-radius:10px}
+.qhead .no{font-family:var(--display);font-weight:700;color:var(--accent)}
+.qhead .tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--muted);white-space:nowrap}
+.tag.ok{background:var(--okBg);color:var(--ok)}.tag.bad{background:var(--badBg);color:var(--bad)}.tag.dr{background:var(--tint);color:var(--blue)}
+.qbody{padding:4px 12px 14px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line)}
+.orow{display:grid;grid-template-columns:auto 22px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}
+@media (max-width:700px){.orow{grid-template-columns:auto 22px minmax(0,1fr)}.orow .wn{grid-column:3}}
+.orow input[type=radio]{margin-top:10px;accent-color:var(--ok)}
+.orow .k{font-family:var(--display);font-weight:700;color:var(--muted);padding-top:8px}
+.orow.c input[type=text]:first-of-type{border-color:var(--ok)}
+.hint2{font-size:12.5px;color:var(--muted)}
+.gate{max-width:560px}
+.gate form{display:flex;gap:8px;flex-wrap:wrap}.gate form input{flex:1;min-width:200px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:90vw;z-index:20}
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--badBg);border:1px solid var(--bad);border-radius:10px;padding:10px 12px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="backnav"><a href="room.html#training">← Training</a><a href="quizzes.html">Stage quizzes</a><a href="test.html">ECDIS test</a><a href="index.html">Intro</a></nav>
+<header class="top">
+  <div><p class="eyebrow">JRC × EDUROS · JAN-9301</p><h1>Question bank</h1><p class="sub">Add, edit and organise quiz and test questions. Changes appear on the quiz and test pages after saving.</p></div>
+  <div class="bar2"><span class="status" id="me"></span><button class="btn sm" type="button" id="signout" hidden>Sign out</button></div>
+</header>
+<div id="gate" hidden></div>
+<div id="app" hidden>
+  <div class="top">
+    <div class="seg" role="group" aria-label="Question bank">
+      <button type="button" data-bank="quizzes">Stage quizzes</button>
+      <button type="button" data-bank="test">ECDIS test</button>
+    </div>
+    <div class="bar2">
+      <span class="status" id="sync"></span>
+      <a class="btn sm" id="preview" href="quizzes.html" target="_blank" rel="noopener">Preview ↗</a>
+      <button class="btn sm" type="button" id="exp">Export JSON</button>
+      <button class="btn sm" type="button" id="csv">Export CSV</button>
+      <label class="btn sm" for="imp">Import JSON</label><input type="file" id="imp" accept=".json,application/json" hidden>
+      <button class="btn sm danger" type="button" id="restore">Restore built-in</button>
+    </div>
+  </div>
+  <div id="confirm"></div>
+  <div class="layout" style="margin-top:14px">
+    <aside class="side" id="side" aria-label="Sections"></aside>
+    <div class="ed" id="ed"></div>
+  </div>
+</div>
+<footer id="foot"></footer>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>window.JRC_CONFIG=window.JRC_CONFIG||{url:'',anonKey:''};</script>
+<script src="bank-data.js"></script>
+<script>
+(function(){
+const CFG=window.JRC_CONFIG, MODE=(CFG.url&&CFG.anonKey&&window.supabase)?'supabase':'local';
+const DEF=window.BANK_DEFAULTS, KEYS='ABCD', NAMES={quizzes:'Stage quizzes',test:'ECDIS test'};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let B={}, REV={quizzes:0,test:0}, E={bank:'quizzes',sel:0,open:null,filter:''}, CONF=null;
+let sb=null, started=false, curUid=null, saveT={}, saving={}, dirty={};
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
+const valid=q=>String(q.q||'').trim()&&q.o.length===4&&q.o.every(x=>String(x||'').trim())&&q.a>=0&&q.a<4;
+const doc=()=>B[E.bank];
+const stage=()=>doc().stages[E.sel];
+function fix(d){ d.stages=d.stages||[]; d.wpt=d.wpt||[]; d.stages.forEach(s=>{ s.id=s.id||uid('s'); s.sum=s.sum||[]; s.q=s.q||[]; s.q.forEach(q=>{ q.id=q.id||uid('q'); q.o=(q.o||[]).concat(['','','','']).slice(0,4); q.w=(q.w||[]).concat(['','','','']).slice(0,4); if(q.on===undefined)q.on=true; if(typeof q.a!=='number')q.a=-1; }); }); return d; }
+
+// ---------- saving ----------
+function setSync(t,c){const e=$('#sync');e.textContent=t;e.className='status '+(c||'')}
+function changed(){ const k=E.bank; dirty[k]=true;
+  if(MODE==='local'){ try{localStorage.setItem('bank-local-'+k,JSON.stringify(B[k]));setSync('Saved in this browser','ok')}catch(e){setSync('Could not save in this browser','err')} return; }
+  setSync('Saving…'); clearTimeout(saveT[k]); saveT[k]=setTimeout(()=>push(k),800); }
+async function push(k){
+  if(!started) return; if(saving[k]){ clearTimeout(saveT[k]); saveT[k]=setTimeout(()=>push(k),400); return; }
+  saving[k]=true; dirty[k]=false;
+  const {data,error}=await sb.from('quiz_bank').update({data:B[k],rev:REV[k]+1}).eq('id',k).eq('rev',REV[k]).select('rev');
+  saving[k]=false;
+  if(error||!data||!data.length){ await pull(k); render(); setSync('Not saved','err'); toast(error&&error.code!=='40001'?'Could not save: '+error.message:'Someone else saved at the same moment. The bank was reloaded; please redo your last change.'); return; }
+  REV[k]=data[0].rev; if(k===E.bank) setSync('Saved · rev '+REV[k],'ok'); if(dirty[k]) changed();
+}
+async function pull(k){
+  const {data,error}=await sb.from('quiz_bank').select('data,rev').eq('id',k).maybeSingle();
+  if(error) throw error;
+  if(!data){ const d=fix(clone(DEF[k])); const ins=await sb.from('quiz_bank').insert({id:k,data:d,rev:1}).select('rev').single(); if(ins.error) throw ins.error; B[k]=d; REV[k]=1; }
+  else { B[k]=fix(data.data); REV[k]=data.rev; }
+}
+const typing=()=>{const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='file'};
+let pendingRemote=null;
+function applyRemote(row){ if(!row||!B[row.id]||row.rev<=REV[row.id]||dirty[row.id]||saving[row.id]) return; if(typing()){pendingRemote=row;return}
+  B[row.id]=fix(row.data); REV[row.id]=row.rev; pendingRemote=null; render(); toast('Updated by '+(row.updated_by||'a team member')); }
+document.addEventListener('focusout',()=>setTimeout(()=>{ if(pendingRemote&&!typing()) applyRemote(pendingRemote); },50));
+
+// ---------- rendering ----------
+function render(){
+  $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bank===E.bank)));
+  $('#preview').href=E.bank+'.html';
+  if(E.sel>=doc().stages.length) E.sel=doc().stages.length?doc().stages.length-1:-1;
+  renderSide(); renderEd(); renderConfirm();
+  if(MODE==='supabase') setSync(dirty[E.bank]?'Saving…':'Saved · rev '+REV[E.bank],dirty[E.bank]?'':'ok'); else setSync('Local mode: saved in this browser only','');
+}
+function renderSide(){
+  const d=doc(), unit=d.unit||'Part';
+  const items=d.stages.map((s,i)=>{const a=s.q.filter(q=>q.on&&valid(q)).length,t=s.q.length;
+    return `<button class="sitem" type="button" data-sel="${i}" aria-current="${E.sel===i}"><span class="nm">${esc(unit+' '+(s.no||i+1)+' · '+(s.t||'Untitled'))}</span><span class="ct" title="Active / total questions">${a}/${t}</span></button>`}).join('');
+  $('#side').innerHTML=`<button class="sitem" type="button" data-sel="-1" aria-current="${E.sel===-1}"><span class="nm">Bank settings</span><span class="ct">${d.stages.length} ${esc(unit.toLowerCase())}s</span></button>
+    <h3>${esc(unit)}s</h3>${items}<button class="btn sm" type="button" id="addStage" style="margin-top:6px">+ Add ${esc(unit.toLowerCase())}</button>`;
+}
+function fld(lbl,path,val,type='text',extra=''){ return type==='textarea'?`<label class="f">${lbl}<textarea data-f="${path}" rows="2" ${extra}>${esc(val)}</textarea></label>`:`<label class="f">${lbl}<input type="${type}" data-f="${path}" value="${esc(val)}" ${extra}></label>`; }
+function renderEd(){
+  const d=doc(), ed=$('#ed');
+  if(E.sel===-1){ ed.innerHTML=`<div class="box"><h2>Bank settings · ${esc(NAMES[E.bank])}</h2>
+    <div class="grid">${fld('Title','d.title',d.title)}${fld('Eyebrow','d.eyebrow',d.eyebrow)}${fld('Section name (e.g. Stage, Part)','d.unit',d.unit)}</div>
+    ${fld('Subtitle','d.sub',d.sub,'textarea')}${fld('Footer / sources','d.footer',d.footer,'textarea')}
+    <label class="f">Route WPT list (one position per line; shown in sections with "Show WPT table")<textarea data-f="d.wpt" rows="5">${esc((d.wpt||[]).join('\n'))}</textarea></label>
+    <p class="hint2">${MODE==='supabase'?'Saved online for everyone. Revision '+REV[E.bank]+'.':'Local mode: the site is not connected to Supabase, so changes stay in this browser. The quiz and test pages in this browser show them; use Export JSON to share.'}</p></div>`; return; }
+  const s=stage(); if(!s){ ed.innerHTML=`<div class="box"><p class="empty">No sections yet. Add one from the list.</p></div>`; return; }
+  const unit=d.unit||'Part', n=d.stages.length;
+  const pts=s.sum.map((p,i)=>`<div class="ptrow"><input type="text" data-f="p.${i}.h" value="${esc(p.h)}" aria-label="Heading" placeholder="Heading"><textarea data-f="p.${i}.t" rows="2" aria-label="Text" placeholder="Key point">${esc(p.t)}</textarea><input type="text" data-f="p.${i}.r" value="${esc(p.r)}" aria-label="Reference" placeholder="Manual 3.12"><span class="ibs"><button class="ib" type="button" data-act="pup" data-i="${i}" ${i?'':'disabled'} aria-label="Move up">↑</button><button class="ib" type="button" data-act="pdn" data-i="${i}" ${i<s.sum.length-1?'':'disabled'} aria-label="Move down">↓</button><button class="ib del" type="button" data-act="pdel" data-i="${i}" aria-label="Delete point">✕</button></span></div>`).join('');
+  const f=E.filter.trim().toLowerCase();
+  const act=s.q.filter(q=>q.on&&valid(q)).length, dr=s.q.filter(q=>!q.on).length, inc=s.q.filter(q=>q.on&&!valid(q)).length;
+  const qs=s.q.map((q,i)=>({q,i})).filter(({q})=>!f||[q.q,q.k,q.r,q.s,...q.o].join(' ').toLowerCase().includes(f)).map(({q,i})=>qrow(q,i,s)).join('')||`<p class="empty">${s.q.length?'No questions match the search.':'No questions yet.'}</p>`;
+  ed.innerHTML=`<div class="box"><h2><span>${esc(unit)} ${esc(s.no||E.sel+1)} · ${esc(s.t||'Untitled')}</span><span class="bar2"><button class="ib" type="button" data-act="sup" ${E.sel?'':'disabled'} aria-label="Move ${esc(unit)} up">↑</button><button class="ib" type="button" data-act="sdn" ${E.sel<n-1?'':'disabled'} aria-label="Move ${esc(unit)} down">↓</button><button class="btn sm danger" type="button" data-act="sdel">Delete ${esc(unit.toLowerCase())}</button></span></h2>
+    <div class="grid">${fld('No.','s.no',s.no,'number','min="0"')}<label class="f" style="grid-column:span 2">Title<input type="text" data-f="s.t" value="${esc(s.t)}"></label>${fld('Pass mark (%)','s.pass',Math.round((s.pass||0.7)*100),'number','min="0" max="100" step="5"')}</div>
+    <label class="chk"><input type="checkbox" data-f="s.wpt" ${s.wpt?'checked':''}> Show route WPT table (Bank settings) in this ${esc(unit.toLowerCase())}</label></div>
+   <div class="box"><h2><span>Summary</span><button class="btn sm" type="button" data-act="padd">+ Add point</button></h2><div class="pts">${pts||'<p class="empty">No summary points yet.</p>'}</div></div>
+   <div class="box"><h2><span>Questions</span><span class="bar2"><span class="tag ok">${act} active</span>${dr?`<span class="tag dr">${dr} draft</span>`:''}${inc?`<span class="tag bad">${inc} incomplete</span>`:''}<button class="btn sm primary" type="button" data-act="qadd">+ Add question</button></span></h2>
+    <input type="search" id="qsearch" placeholder="Search questions, options or references" value="${esc(E.filter)}" aria-label="Search questions">
+    <p class="hint2">Only active and complete questions (text, four options and a correct answer) appear on the ${esc(NAMES[E.bank])} page.</p>
+    <div class="qlist">${qs}</div></div>`;
+}
+function qrow(q,i,s){
+  const open=E.open===q.id, v=valid(q), n=s.q.length;
+  const tags=`${!q.on?'<span class="tag dr">Draft</span>':''}${!v?'<span class="tag bad">Incomplete</span>':''}${q.a>=0?`<span class="tag ok">${KEYS[q.a]}</span>`:''}${q.r?`<span class="tag">${esc(q.r)}</span>`:''}`;
+  let body='';
+  if(open){
+    const opts=q.o.map((o,k)=>`<div class="orow${q.a===k?' c':''}"><input type="radio" name="ans-${q.id}" data-act="ans" data-k="${k}" ${q.a===k?'checked':''} aria-label="Option ${KEYS[k]} is correct"><span class="k">${KEYS[k]}</span><input type="text" data-f="q.o.${k}" value="${esc(o)}" placeholder="Option ${KEYS[k]}" aria-label="Option ${KEYS[k]}"><input class="wn" type="text" data-f="q.w.${k}" value="${esc(q.w[k])}" placeholder="${q.a===k?'Correct: explanation below is used':'Why this option is wrong'}" aria-label="Note for option ${KEYS[k]}" ${q.a===k?'disabled':''}></div>`).join('');
+    const moveTo=doc().stages.map((x,j)=>j===E.sel?'':`<option value="${j}">${esc((doc().unit||'Part')+' '+(x.no||j+1)+' · '+x.t)}</option>`).join('');
+    body=`<div class="qbody">
+      ${fld('Question','q.q',q.q,'textarea')}
+      <div class="grid">${fld('Second language (optional)','q.k',q.k)}${fld('Source tag (e.g. IMO, JRC)','q.s',q.s)}${fld('Reference (e.g. Manual 3.12)','q.r',q.r)}
+        <label class="f">Status<select data-f="q.on"><option value="1" ${q.on?'selected':''}>Active</option><option value="0" ${q.on?'':'selected'}>Draft (hidden)</option></select></label></div>
+      <div><p class="hint2" style="margin:0 0 6px">Options: select the correct answer; add a short note for each wrong option.</p>${opts}</div>
+      ${fld('Explanation of the correct answer','q.e',q.e,'textarea')}
+      <div class="bar2"><button class="btn sm" type="button" data-act="qup" ${i?'':'disabled'}>↑ Move up</button><button class="btn sm" type="button" data-act="qdn" ${i<n-1?'':'disabled'}>↓ Move down</button><button class="btn sm" type="button" data-act="qdup">Duplicate</button>
+        ${moveTo?`<select id="moveto" aria-label="Move to another section" style="width:auto"><option value="">Move to…</option>${moveTo}</select>`:''}
+        <button class="btn sm danger" type="button" data-act="qdel">Delete question</button></div></div>`;
+  }
+  return `<div class="qrow${open?' open':''}" data-q="${q.id}" data-i="${i}"><button class="qhead" type="button" data-act="qtoggle" aria-expanded="${open}"><span class="no">Q${i+1}</span><span class="tx">${esc(q.q||'(new question)')}</span><span class="tags">${tags}</span></button>${body}</div>`;
+}
+function renderConfirm(){ const c=$('#confirm'); if(!CONF){c.innerHTML='';return}
+  c.innerHTML=`<div class="confirm" style="margin-top:12px"><span>${esc(CONF.text)}</span><button class="btn sm danger" type="button" id="cyes">${esc(CONF.yes)}</button><button class="btn sm" type="button" id="cno">Cancel</button></div>`;
+  $('#cyes').onclick=()=>{const f=CONF.fn;CONF=null;f();}; $('#cno').onclick=()=>{CONF=null;renderConfirm()}; }
+function ask(text,yes,fn){CONF={text,yes,fn};renderConfirm();$('#confirm').scrollIntoView({block:'nearest'})}
+
+// ---------- editing ----------
+function curQ(el){ const r=el.closest('.qrow'); return r?stage().q[+r.dataset.i]:null; }
+document.addEventListener('input',e=>{
+  const t=e.target, f=t.dataset&&t.dataset.f; if(!f||!$('#app').contains(t)) return;
+  const d=doc(), s=stage(), v=t.type==='checkbox'?t.checked:t.value;
+  const [a,b,c]=f.split('.');
+  if(a==='d'){ if(b==='wpt') d.wpt=v.split('\n').map(x=>x.trim()).filter(Boolean); else d[b]=v; if(b==='unit') renderSide(); }
+  else if(a==='s'){ if(b==='pass'){ const p=Math.max(0,Math.min(100,+v||0)); s.pass=p/100; } else if(b==='no') s.no=v===''?'':+v; else s[b]=v; if(b==='t'||b==='no') renderSide(); }
+  else if(a==='p'){ s.sum[+b][c]=v; }
+  else if(a==='q'){ const q=curQ(t); if(!q) return; if(b==='o'||b==='w') q[b][+c]=v; else if(b==='on') q.on=v==='1'; else q[b]=v;
+    const row=t.closest('.qrow'); row.querySelector('.tx').textContent=q.q||'(new question)';
+    if(b==='on'){ render(); } else updTags(row,q); }
+  changed();
+});
+document.addEventListener('change',e=>{ const t=e.target; if(t.dataset&&t.dataset.f==='s.wpt'){ stage().wpt=t.checked; changed(); }
+  if(t.id==='moveto'&&t.value!==''){ const q=curQ(t); const s=stage(); s.q.splice(s.q.indexOf(q),1); doc().stages[+t.value].q.push(q); E.open=null; changed(); render(); toast('Question moved'); } });
+function updTags(row,q){ const v=valid(q); row.querySelector('.tags').innerHTML=`${!q.on?'<span class="tag dr">Draft</span>':''}${!v?'<span class="tag bad">Incomplete</span>':''}${q.a>=0?`<span class="tag ok">${KEYS[q.a]}</span>`:''}${q.r?`<span class="tag">${esc(q.r)}</span>`:''}`; renderSide(); }
+const swap=(arr,i,j)=>{ if(j<0||j>=arr.length) return; [arr[i],arr[j]]=[arr[j],arr[i]]; };
+document.addEventListener('click',e=>{
+  const sel=e.target.closest('[data-sel]'); if(sel){ E.sel=+sel.dataset.sel; E.open=null; E.filter=''; render(); return; }
+  const bk=e.target.closest('[data-bank]'); if(bk){ E.bank=bk.dataset.bank; E.sel=0; E.open=null; E.filter=''; CONF=null; render(); return; }
+  if(e.target.id==='addStage'){ const d=doc(); const no=d.stages.reduce((m,s)=>Math.max(m,+s.no||0),0)+1; d.stages.push({id:uid('s'),no,t:'New '+(d.unit||'part').toLowerCase(),pass:0.7,wpt:false,sum:[],q:[]}); E.sel=d.stages.length-1; changed(); render(); return; }
+  const b=e.target.closest('[data-act]'); if(!b||!$('#app').contains(b)) return;
+  const d=doc(), s=stage(), act=b.dataset.act, i=+b.dataset.i;
+  switch(act){
+    case 'sup': swap(d.stages,E.sel,E.sel-1); E.sel--; break;
+    case 'sdn': swap(d.stages,E.sel,E.sel+1); E.sel++; break;
+    case 'sdel': ask(`Delete "${s.t}" and its ${s.q.length} questions?`,'Delete',()=>{ d.stages.splice(E.sel,1); E.sel=Math.min(E.sel,d.stages.length-1); changed(); render(); toast('Deleted'); }); return;
+    case 'padd': s.sum.push({h:'',t:'',r:''}); break;
+    case 'pup': swap(s.sum,i,i-1); break;
+    case 'pdn': swap(s.sum,i,i+1); break;
+    case 'pdel': s.sum.splice(i,1); break;
+    case 'qadd': { const q={id:uid('q'),q:'',k:'',o:['','','',''],a:-1,e:'',w:['','','',''],r:'',s:'',on:true}; s.q.push(q); E.open=q.id; E.filter=''; changed(); render(); const r=document.querySelector(`[data-q="${q.id}"] textarea`); if(r){r.focus();r.scrollIntoView({block:'center'})} return; }
+    case 'qtoggle': { const q=curQ(b); E.open=E.open===q.id?null:q.id; render(); return; }
+    case 'ans': { const q=curQ(b); q.a=+b.dataset.k; break; }
+    case 'qup': { const q=curQ(b), k=s.q.indexOf(q); swap(s.q,k,k-1); break; }
+    case 'qdn': { const q=curQ(b), k=s.q.indexOf(q); swap(s.q,k,k+1); break; }
+    case 'qdup': { const q=curQ(b), c=clone(q); c.id=uid('q'); c.on=false; s.q.splice(s.q.indexOf(q)+1,0,c); E.open=c.id; toast('Copied as a draft'); break; }
+    case 'qdel': { const q=curQ(b); ask('Delete this question?','Delete',()=>{ s.q.splice(s.q.indexOf(q),1); E.open=null; changed(); render(); toast('Deleted'); }); return; }
+    default: return;
+  }
+  changed(); render();
+});
+document.addEventListener('input',e=>{ if(e.target.id==='qsearch'){ E.filter=e.target.value; const pos=e.target.selectionStart; renderEd(); const n=$('#qsearch'); n.focus(); n.setSelectionRange(pos,pos); } });
+
+// ---------- import / export ----------
+function download(name,text,type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; document.body.append(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500); }
+const stamp=()=>new Date().toISOString().slice(0,10);
+$('#exp').onclick=()=>download(`jan9301-${E.bank}-${stamp()}.json`,JSON.stringify(doc(),null,2),'application/json');
+$('#csv').onclick=()=>{ const d=doc(), rows=[[d.unit||'Part','Title','Q no','Status','Question','Second language','A','B','C','D','Correct','Explanation','Note A','Note B','Note C','Note D','Source','Reference']];
+  d.stages.forEach((s,si)=>s.q.forEach((q,qi)=>rows.push([s.no||si+1,s.t,qi+1,q.on?(valid(q)?'Active':'Incomplete'):'Draft',q.q,q.k,...q.o,q.a>=0?KEYS[q.a]:'',q.e,...q.w,q.s,q.r])));
+  const csv=rows.map(r=>r.map(c=>{c=String(c??'');return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')).join('\r\n');
+  download(`jan9301-${E.bank}-${stamp()}.csv`,'\ufeff'+csv,'text/csv'); };
+$('#imp').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  try{ const d=JSON.parse(await f.text()); if(!d||!Array.isArray(d.stages)) throw new Error('The file has no "stages" list.');
+    const nq=d.stages.reduce((a,s)=>a+((s.q||[]).length),0);
+    ask(`Replace the ${NAMES[E.bank]} bank with "${f.name}" (${d.stages.length} sections, ${nq} questions)?`,'Replace',()=>{ B[E.bank]=fix(d); E.sel=0; E.open=null; changed(); render(); toast('Imported'); });
+  }catch(err){ toast('Could not import: '+err.message); } };
+$('#restore').onclick=()=>ask(`Replace the ${NAMES[E.bank]} bank with the built-in questions? Your changes in this bank will be lost.`,'Restore',()=>{ B[E.bank]=fix(clone(DEF[E.bank])); E.sel=0; E.open=null; changed(); render(); toast('Built-in questions restored'); });
+
+// ---------- sign-in (online mode) ----------
+function gate(kind,info){
+  const g=$('#gate'); g.hidden=!kind; $('#app').hidden=!!kind; if(!kind){g.innerHTML='';return}
+  const body={
+    signin:`<h2>Sign in to edit the question bank</h2><p class="desc">For the KJ Engineering / EDUROS team. Enter your work e-mail and open the sign-in link we send you.</p><form id="gform"><input type="email" id="gemail" required placeholder="name@company.com" aria-label="E-mail"><button class="btn primary" type="submit">Send sign-in link</button></form><p class="desc" id="gmsg"></p>`,
+    sent:`<h2>Check your e-mail</h2><p class="desc">A sign-in link was sent to <b>${esc(info)}</b>. Open it on this device.</p>`,
+    notmember:`<h2>Not on the team list</h2><p class="desc"><b>${esc(info)}</b> is not listed as a KJ Engineering / EDUROS member. Ask OKS to add this e-mail to the members table.</p><p><button class="btn" type="button" id="gout">Sign out</button></p>`,
+    loading:`<h2>Loading the question bank…</h2>`,
+    error:`<h2>Could not load the question bank</h2><p class="desc">${esc(info)}</p><p class="desc">If the message mentions "quiz_bank", run supabase/quiz_bank.sql in the Supabase SQL editor once.</p><p><button class="btn" type="button" onclick="location.reload()">Try again</button></p>`}[kind];
+  g.innerHTML=`<div class="panel gate">${body}</div>`;
+  const f=$('#gform'); if(f) f.addEventListener('submit',async e=>{ e.preventDefault(); const email=$('#gemail').value.trim(); if(!email) return;
+    const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split('#')[0],shouldCreateUser:true}});
+    if(error) $('#gmsg').textContent='Could not send the link: '+error.message; else gate('sent',email); });
+  const o=$('#gout'); if(o) o.addEventListener('click',async()=>{ await sb.auth.signOut(); location.reload(); });
+}
+async function onSession(session){
+  const id=session&&session.user?session.user.id:null; if(started&&id===curUid) return; curUid=id;
+  if(!session){ $('#signout').hidden=true; $('#me').textContent=''; gate('signin'); return; }
+  gate('loading');
+  const email=(session.user.email||'').toLowerCase();
+  const {data,error}=await sb.from('members').select('email,name,org');
+  if(error){ gate('error',error.message); return; }
+  const me=(data||[]).find(m=>(m.email||'').toLowerCase()===email);
+  if(!me||me.org!=='kj'){ gate('notmember',email); return; }
+  $('#me').textContent=me.name||email; $('#signout').hidden=false;
+  try{ await pull('quizzes'); await pull('test'); }catch(err){ gate('error',err.message||String(err)); return; }
+  started=true; gate(null); render();
+  sb.channel('quiz-bank').on('postgres_changes',{event:'UPDATE',schema:'public',table:'quiz_bank'},p=>applyRemote(p.new)).subscribe();
+}
+window.addEventListener('beforeunload',e=>{ if(Object.values(dirty).some(Boolean)||Object.values(saving).some(Boolean)){ e.preventDefault(); e.returnValue=''; } });
+if(MODE==='supabase'){
+  sb=window.supabase.createClient(CFG.url,CFG.anonKey);
+  $('#foot').textContent='Saved online for the KJ Engineering / EDUROS team. Quiz and test pages read the online bank; anyone can take them, only team members can edit.';
+  $('#signout').onclick=async()=>{ await sb.auth.signOut(); location.reload(); };
+  gate('loading'); sb.auth.onAuthStateChange((ev,s)=>setTimeout(()=>onSession(s),0)); sb.auth.getSession().then(({data})=>onSession(data.session));
+} else {
+  ['quizzes','test'].forEach(k=>{ let d=null; try{ d=JSON.parse(localStorage.getItem('bank-local-'+k)||'null'); }catch(e){} B[k]=fix(d&&Array.isArray(d.stages)?d:clone(DEF[k])); });
+  $('#foot').textContent='Local mode: this site is not connected to Supabase. Changes are kept in this browser; quiz and test pages in this browser show them. Use Export JSON to share.';
+  gate(null); render();
+}
+})();
+</script>
+</body>
+</html>

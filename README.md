@@ -8,6 +8,9 @@
 | `proposal.html` | JAN-9301 교육 제안서 (JRC용) |
 | `quizzes.html` | JAN-9301 Stage Quizzes: 10개 learning stage 요약 → 퀴즈(50문항) → 리뷰 |
 | `test.html` | JAN-9301 ECDIS Test: 6개 Part 요약 → 시험(78문항) → 리뷰 |
+| `manage.html` | 문제은행 관리: 퀴즈·시험 문제와 요약 추가·수정·순서 변경·임시저장, JSON/CSV 내보내기 (KJ 팀 로그인) |
+| `bank-data.js`, `bank-player.js`, `bank.css` | 퀴즈·시험 페이지 공용 파일 (기본 문제, 화면 로직, 스타일) |
+| `supabase/quiz_bank.sql` | 문제은행 테이블 (온라인 저장용, 한 번 실행) |
 | `files/JAN-9301_ECDIS_Test_Revised.xlsx` | JAN-9201 시험 문제 검토 및 JAN-9301 보완본 |
 | `dev.html` | CBT 개발 관리 시트 (KJ Engineering / EDUROS 팀 전용) |
 | `room.html` | 프로젝트 룸: JRC와 섹션별 검토·승인, 회의록, 작업, 문서 |
