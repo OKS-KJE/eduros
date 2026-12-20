@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JAN-9301 Stage Quizzes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: slim header, stage rail (10 chips), one quiz panel of 5 questions */
+:root{--bg:#F2F5F7;--panel:#FBFCFD;--ink:#15212C;--muted:#4F5D6A;--line:#D3DCE2;--accent:#C21F2A;--accentInk:#FFFFFF;--blue:#1E6A94;--tint:#E2EDF4;--ok:#1F7A4D;--okBg:#E3F3EA;--bad:#B42318;--badBg:#FCE9E7;--display:"Space Grotesk",Arial,sans-serif;--body:"Inter",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1922;--panel:#16232E;--ink:#E7EDF2;--muted:#9FB0BE;--line:#2A3A48;--accent:#FF6B73;--accentInk:#1A0D0F;--blue:#6FB3DB;--tint:#1C3242;--ok:#5FD39A;--okBg:#143326;--bad:#FF8A80;--badBg:#3A1A18;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1922;--panel:#16232E;--ink:#E7EDF2;--muted:#9FB0BE;--line:#2A3A48;--accent:#FF6B73;--accentInk:#1A0D0F;--blue:#6FB3DB;--tint:#1C3242;--ok:#5FD39A;--okBg:#143326;--bad:#FF8A80;--badBg:#3A1A18;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.eyebrow{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-size:clamp(28px,5vw,40px);line-height:1.1;margin:6px 0 0;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0;max-width:60ch}
+.total{min-width:220px;display:flex;flex-direction:column;gap:6px}
+.total .lab{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .4s}
+.rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chip{all:unset;cursor:pointer;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chip .n{font-family:var(--display);font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:6px}
+.chip .nm{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip .sc{font-family:var(--body);font-size:12px;font-weight:600;padding:0 7px;border-radius:999px;background:var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+.chip .sc.pass{background:var(--okBg);color:var(--ok)}
+.chip .sc.fail{background:var(--badBg);color:var(--bad)}
+.chip[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:22px}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline}
+.ph h2{font-family:var(--display);font-size:24px;margin:0;line-height:1.2;text-wrap:balance}
+.ph .meta{font-size:13px;color:var(--muted)}
+ol.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px;counter-reset:q}
+.q{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid var(--line)}
+.q:first-child{border-top:0;padding-top:0}
+.qt{font-weight:600;display:flex;gap:10px}
+.qt b{font-family:var(--display);color:var(--accent);flex:none}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--bg)}
+.opt input{margin-top:4px;accent-color:var(--accent);flex:none}
+.opt .k{font-family:var(--display);font-weight:600;color:var(--muted);flex:none;width:16px}
+.opt:has(input:checked){border-color:var(--blue);background:var(--tint)}
+.opt:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:1px}
+.done .opt{cursor:default}
+.done .opt.right,.done .opt.right:has(input:checked){border-color:var(--ok);background:var(--okBg)}
+.done .opt.wrong,.done .opt.wrong:has(input:checked){border-color:var(--bad);background:var(--badBg)}
+.fb{font-size:14.5px;border-radius:8px;padding:10px 12px;background:var(--tint);color:var(--ink)}
+.fb strong{color:var(--ok)}
+.fb.no strong{color:var(--bad)}
+.fb .ref{color:var(--blue);font-weight:600;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{all:unset;cursor:pointer;font-weight:600;padding:10px 18px;border-radius:9px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.result{font-family:var(--display);font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+.result.pass{color:var(--ok)}.result.fail{color:var(--bad)}
+.hint{font-size:13px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.backnav{display:flex;gap:16px;font-size:14px;font-weight:600}.backnav a{color:var(--blue);text-decoration:none}.backnav a:hover{text-decoration:underline}
+</style>
+<style>
+.steps{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.step{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:14px;color:var(--muted)}
+.step .d{font-family:var(--display);width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);display:grid;place-items:center;font-size:12px}
+.step[aria-selected="true"]{border-color:var(--accent);color:var(--ink)}
+.step[aria-selected="true"] .d{background:var(--accent);color:var(--accentInk)}
+.step[disabled]{opacity:.45;cursor:not-allowed}
+.step:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.pt{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:6px;min-width:0}
+.pt h3{font-family:var(--display);font-size:16px;margin:0}
+.pt p{margin:0;font-size:14.5px}
+.pt .ref,.rv .ref{font-size:12.5px;color:var(--blue);font-weight:600}
+.rv{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid var(--line)}
+.rv:first-child{border-top:0;padding-top:0}
+.verdict{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;align-self:flex-start}
+.verdict.ok{background:var(--okBg);color:var(--ok)}.verdict.no{background:var(--badBg);color:var(--bad)}
+.why{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.why li{display:grid;grid-template-columns:22px 18px minmax(0,1fr);gap:8px;align-items:start;font-size:14.5px;padding:8px 10px;border-radius:8px;border:1px solid var(--line)}
+.why li.c{border-color:var(--ok);background:var(--okBg)}
+.why li.y{border-color:var(--bad);background:var(--badBg)}
+.why .mk{font-weight:700}.why li.c .mk{color:var(--ok)}.why li.y .mk{color:var(--bad)}
+.why .k{font-family:var(--display);font-weight:600;color:var(--muted)}
+.why .o{font-weight:600;display:block}
+.why .n{color:var(--muted);display:block}
+.mine{font-size:12px;font-weight:700;color:var(--bad);margin-left:6px}
+.why li.c .mine{color:var(--ok)}
+</style>
+<style>html{color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="backnav"><a href="room.html#training">← Training</a><a href="index.html">Intro</a></nav>
+<header>
+<div><p class="eyebrow">JRC ECDIS Type Specific Training · JAN-9301</p><h1>Stage summaries and quizzes</h1><p class="sub">For each of the 10 learning stages: read the summary, take a 5-question quiz, then review why each answer is right or wrong. Based on the JAN-7301/9301 ECDIS Instruction Manual. Pass mark: 4 of 5.</p></div>
+<div class="total"><div class="lab"><span>Stages passed</span><span id="tot">0 / 10</span></div><div class="bar"><i id="totbar"></i></div><div class="lab"><span>Correct answers</span><span id="totq">0 / 50</span></div></div>
+</header>
+<nav class="rail" id="rail" aria-label="Learning stages"></nav>
+<section class="panel" id="panel" aria-live="polite"></section>
+<footer>Source: JAN-7301/9301 ECDIS Instruction Manual (1st edition). Section numbers refer to that manual.</footer>
+</div>
+<script>
+const STAGES=[
+{c:1,t:"Familiarization with available functions",q:[
+["Which IMO resolution on bridge alert management does the JAN-9301 ECDIS meet?",["MSC.232(82)","MSC.302(87)","MSC.191(79)","A.694(17)"],1,"MSC.302(87) is Bridge Alert Management. MSC.232(82) is the ECDIS performance standard, MSC.191(79) covers navigation displays and A.694(17) general radio requirements.","1.1"],
+["Which optional tasks turn the ECDIS into a multi-function display?",["AIS and NAVTEX","Logbook and Playback","RADAR and Conning Display","Route planning and Route monitoring"],2,"RADAR and Conning Display can be added as optional task functions.","1.1"],
+["What is the maximum number of WPTs in one route?",["512","256","999","1024"],0,"Route editing allows up to 512 WPTs per route.","1.1"],
+["Which virus protection is built into the equipment?",["A cloud antivirus updated every voyage","None; it is added at installation","A scheduled Windows scan","Trellix lockdown-type virus protection"],3,"The equipment has Trellix lockdown-type virus protection.","1.2"],
+["How do you turn off the display unit with its Power button?",["Press it twice quickly","Press it for 5 seconds or longer","Press [ACK] and [Power] together","Press it for 1 second"],1,"Hold the Power button for 5 seconds or longer to turn off the display unit.","2.1"]]},
+{c:2,t:"Familiarization with the menu structure",q:[
+["Where do you open the navigation menu?",["Navigation menu button on the top bar","Right-click on the chart","Application button","Bottom bar"],0,"Click the [Navigation menu] button on the top bar to show the navigation menu list.","2.2.1, 3.6"],
+["Under which navigation menu item is the File manager?",["Settings","Maintenance","Tools","View"],2,"Open it from [Tools] - [File manager].","3.7"],
+["What does the CAM screen do?",["Shows the bridge camera image","Displays, notifies and resolves alerts on the bridge","Runs automatic chart maintenance","Plans collision avoidance manoeuvres"],1,"CAM (Central Alert Management) displays, notifies and resolves alerts that occur within the bridge.","2.2.7"],
+["Besides the tasks, which screens can you reach from the Task menu?",["Logbook, NAVTEX and AIS messages","Route planning and Route monitoring","Alert settings and Look-ahead","Software update, Data backup/Restore and Function code"],3,"The Task menu also leads to Software update, Data backup/Restore and Function code.","2.2.7"],
+["Why can the navigation menu look different on another station?",["The menus shown depend on the task being used","It changes with the day/night mode","It depends on the chart scale","It depends on the user's language"],0,"The navigation menus that are displayed vary according to the task currently being executed.","3.6"]]},
+{c:3,t:"Display setup",q:[
+["How many day/night colour levels can you select?",["Three","Four","Five","Seven"],2,"Five levels: Bright, Day-light, Day-dark, Dusk and Night.","3.9"],
+["A sensor value has a yellow background. What does it mean?",["The value is abnormal","The reliability of the value is deteriorating","The value was entered manually","The sensor is not connected"],1,"Yellow: reliability is deteriorating. Red: the value is abnormal.","2.3"],
+["In RM (relative motion) mode, what moves on the screen?",["Own ship moves; land stays fixed","Nothing moves until you press [Home]","The chart rotates to the heading only","Own ship stays at the centre; land and fixed objects move"],3,"In RM, own ship is fixed at the centre and fixed objects move relative to it.","4.5.1"],
+["You drag the chart while in TM mode. What happens to the motion mode?",["It changes automatically to Free","It stays in TM","It changes to RM","It changes to Head up"],0,"Moving the chart by drag changes the mode from TM/RM to Free.","4.5.1"],
+["EBL bearing reference is set to Relative. Where is 0°?",["True north","Magnetic north","Own ship's bow","The selected WPT"],2,"Relative: the bow bearing of own ship is 0°. True: true north is 0°.","2.7.1"]]},
+{c:4,t:"Setting of safety values",q:[
+["What range can the shallow, safety and deep contour values take?",["0 to 50 m","0 to 200 m","0 to 500 m","1 to 100 m"],1,"Each threshold value can be set between 0 and 200 m.","14.3"],
+["Which order must the contour values follow?",["Safety contour ≤ Shallow contour ≤ Deep contour","Deep contour ≤ Safety contour ≤ Shallow contour","Shallow contour ≤ Safety contour ≤ Deep contour","Any order is accepted"],2,"Shallow contour ≤ Safety contour ≤ Deep contour (and the same for Safety depth).","14.3"],
+["You enter a safety contour smaller than the shallow contour. What does the ECDIS do?",["Rejects the value","Replaces the shallow contour with the safety contour value","Replaces the deep contour value","Raises an alarm and keeps both values"],1,"The shallow contour value is replaced with the safety contour value.","14.3"],
+["What length range can the danger detection vector have?",["0.5 to 10 min","1 to 120 min","5 to 60 min or 1 to 10 NM","1.0 to 30.0 min or 0.1 to 5.0 NM"],3,"Length: 1.0–30.0 min or 0.1–5.0 NM. The sector radius uses the same range.","14.4"],
+["What is the minimum width of the danger detection vector?",["Own ship's beam + 15 m","10 m","Own ship's length","50 m"],0,"Width can be set from own ship's beam + 15 m up to 250.0 m.","14.4"]]},
+{c:5,t:"Alarms and malfunction indicators",q:[
+["How do you silence the alert buzzer?",["Press [ALERT ACK] twice","Click the silence button in the alert area or press [SILENCE]","Switch to the CAM task","Turn the [MULTI] dial"],1,"Use the silence button in the alert area or the [SILENCE] key on the trackball operation unit.","3.12.1"],
+["How do you acknowledge an alert?",["Click [ACK] in the alert area or press [ALERT ACK]","Close the alert list","Press [SILENCE]","Restart the task"],0,"After checking the contents, click [ACK] or press [ALERT ACK]. Repeat for each alert.","3.12.3"],
+["Which priorities appear in the Status column of the alert list?",["High / Medium / Low","Red / Yellow / Green","Alarm / Warning / Caution","Critical / Major / Minor"],2,"Status identifies Alarm, Warning or Caution.","3.12.4"],
+["An alarm is not acknowledged for a set time. What happens?",["It is cleared automatically","It becomes a caution","Nothing; it stays on screen","A Back-up navigator call is sent to the BNWAS"],3,"Alarm escalates to a Back-up navigator call; an unacknowledged warning escalates to alarm or repeats.","App. A"],
+["When is the 'Deviation from route' alarm raised?",["Own ship deviates beyond the preset cross-track limit","Own ship passes a WPT","The route has not been safety-checked","GNSS position is lost"],0,"It is raised when the ship deviates from the track beyond the preset cross-track limit (XTL).","App. A"]]},
+{c:6,t:"Route planning",q:[
+["Which two methods can you use to create a route?",["Voice input and table editing","Table editing and graphic editing","Import only","Graphic editing and AIS sharing"],1,"Routes are created in a WPT table (table editing) or on the chart (graphic editing).","7.1"],
+["What range can the cross-track limit (XTL) take?",["0.1 to 99.9 NM","0.01 to 1.00 NM","0.01 to 9.99 NM","1 to 999 m"],2,"XTL (PORT) and XTL (STBD): 0.01–9.99 NM.","7.2"],
+["In the [Sail] setting, what does GC select?",["Great Circle","Gyro Compass","Grid Course","General Chart"],0,"RL selects Rhumb Line; GC selects Great Circle.","7.2"],
+["In the safety check, what does [Recheck] do?",["Deletes all errors","Saves the route","Checks the route limits only","Detects again all errors you disregarded and resets the count to 0"],3,"[Recheck] re-detects previously ignored errors and resets [Disregard items] to 0.","7.9.1"],
+["What does the limit check verify?",["Water depth along the route","That the route does not violate pre-defined limits","Chart licences along the route","AIS targets near the route"],1,"The limit check confirms the planned route does not violate the pre-defined limits; the safety check covers chart dangers.","7.1, 7.9.2"]]},
+{c:7,t:"Route monitoring",q:[
+["Which checks run automatically when you start route monitoring?",["None","Only the safety check","A limit check at start and a safety check after loading","Only the limit check"],2,"A limit check runs at the start and a safety check runs after the route file is loaded.","8.1"],
+["After loading, how are safety contour alert objects highlighted?",["In red","In yellow","In blue","They flash in white"],0,"Safety contour alert objects are red; navigational hazard and area alert objects are yellow.","8.1"],
+["What does [AUTO select] in the [To WPT] list do?",["Selects the last WPT","Selects the WPT with the shortest leg","Selects the first WPT of the route","Selects the WPT nearest to own ship"],3,"Automatic selection picks the WPT nearest to own ship's position.","8.1"],
+["How do several task stations monitor one shared route?",["Copy the route by USB to each station","Synchronise them with the [SYNC] button on the bottom bar","Restart all stations","Use the AIS message tray"],1,"Synchronise with [SYNC]; the route file is copied and changes are notified to the other stations.","8.1"],
+["What is the default time before WOL for the 'Arrived at WOL' alert?",["10 s","60 s","30 s","120 s"],2,"It can be set from 1 to 999 s; the default is 30 s.","14.6"]]},
+{c:8,t:"Changing over to backup systems",q:[
+["Where do you find Data backup/Restore?",["Task menu","Navigation menu - View","Alert list","Bottom bar"],0,"The Task menu leads to Software update, Data backup/Restore and Function code.","2.2.7"],
+["What can the File manager copy to external storage media?",["Only screenshots","Only the logbook","Licence files only","Route files and user charts"],3,"It copies route files and user charts between the internal drive and external media, and deletes files.","3.7"],
+["What happens when one synchronised station changes the monitored route?",["Nothing; each station is independent","The other stations are notified and follow","All stations stop monitoring","Only the primary station updates"],1,"Route changes on any synchronised station are notified to the others, which follow.","8.1"],
+["GNSS is lost. Which sources can you choose for POSN(Main)?",["Gyro or Log","Radar or AIS","GNSS x or DR (dead reckoning)","MAG compass only"],2,"POSN(Main) can be a GNSS unit or DR.","2.3"],
+["On the application menu, what does the [Primary] badge show?",["The basic task","The task with active alerts","The newest software","The backup station"],0,"The [Primary] badge marks the basic task; the task in use is shown in blue.","2.2.7"]]},
+{c:9,t:"Loading charts and licences",q:[
+["Which chart databases does this manual edition list for display?",["S-57 only","Raster ARCS only","S-101 and S-102","S-57 Ed 3.0/3.1 and S-63"],3,"Section 1.1 lists S-57 Ed 3.0/3.1 and S-63.","1.1"],
+["What is S-63?",["A raster chart format","The IHO data protection scheme","A route exchange format","A tide data product"],1,"S-63 is the IHO Data Protection Scheme for encrypted ENCs.","Glossary"],
+["How do you open Chart maintenance?",["Navigation menu - Company page (JRC JAN-9301) - Navigation chart maintenance","Navigation menu - View - Navigation chart","Task menu - Function code","Bottom bar - Chart view"],0,"Navigation menu → JRC JAN-9301 (Company page) → Navigation chart maintenance.","10.11"],
+["In the ENC update status report, what does 'Renew' mean?",["The cell was cancelled","An update is available","The permit expires in less than 30 days","The cell is not imported"],2,"Renew: the permit will expire in less than 30 days. No action: valid for 30 days or longer.","10.8"],
+["What does 'To be installed' mean?",["The cell has no permit","The permit is available but the cell crossing the route is not imported","The cell is out of date","The cell must be removed"],1,"The cell range intersects the route and the permit exists, but the cell has not been imported.","10.8"]]},
+{c:10,t:"Updating the software",q:[
+["How is a local software update loaded?",["From a USB memory stick","By satellite download","From the AIS message tray","From a DVD only"],0,"Local updates are made from USB.","18.5"],
+["Can you install an older software version?",["Yes, from the Task menu","Yes, with the user-admin ID","Only during playback","No, downgrades cannot be performed"],3,"Downgrades to older versions cannot be performed.","18.5"],
+["Which user ID is entered on the authentication screen?",["Admin","JRC-service","User-admin","Master"],2,"The user administrator ID is 'User-admin'. Change the initial password at installation.","18.5"],
+["The software has a problem. How do you open the restore screen?",["Hold Power for 5 s","With power on, press [ACK] + [Zoom In]","Press [SILENCE] + [MOB]","Select Task menu - Function code"],1,"With the device on, press [ACK] + [Zoom In]; do not turn off power during restoration.","18.6"],
+["After the update, where do you confirm the software version?",["Alert history","Own ship information","Company page in the navigation menu","The bottom bar"],2,"Start the ECDIS and check the version in [Company page].","18.5"]]}
+];
+// Per-stage summary: [heading, text, manual ref]
+const SUM=[
+[["Standards","Meets IMO MSC.232(82) ECDIS, MSC.191(79) navigation displays, A.694(17) radio equipment and MSC.302(87) Bridge Alert Management; complies with IHO S-52 Ed 6.1.","1.1"],
+ ["Multi-function display","RADAR and Conning Display can be added as optional tasks, so one MFD switches between ECDIS, RADAR, Conning and CAM.","1.1, 2.2.7"],
+ ["Core ECDIS functions","Own ship track and planned route on the chart, safety contour and danger area checks, TT/AIS display, radar overlay (option), two EBL/VRM, routes of up to 512 WPTs.","1.1"],
+ ["Features","Icon menu, workflow-based operation, common information window, grouped chart readouts, alert cause with recommended action, Trellix lockdown virus protection.","1.2"],
+ ["Power","Press the display Power button to turn it on; hold it for 5 seconds or longer to turn it off.","2.1"]],
+[["Top bar","Navigation menu button, task name, permanent indication area, custom function area, alert notification area, message notification button and application button.","2.2"],
+ ["Navigation menu","Opened from the top bar. Main items: Route planning, Route monitoring, Anchor watch, Navigation chart, User chart, Logbook, TT/AIS, Tools, View, Alert, Settings, Maintenance, Company page. Items vary with the task in use.","3.6"],
+ ["Tools","[Tools] - [File manager] copies route files and user charts between the internal drive and external media.","3.7"],
+ ["Application button","Switches between ECDIS, RADAR, Conning, CAM and the Task menu. CAM displays, notifies and resolves alerts across the bridge.","2.2.7"],
+ ["Task menu","Also gives access to Software update, Data backup/Restore and Function code.","2.2.7"]],
+[["Day/Night","Five colour levels: Bright, Day-light, Day-dark, Dusk, Night. Screen brightness 0–100; panel illumination levels 0–4.","3.9, 3.10"],
+ ["Sensor colours","Normal background: value OK. Yellow: reliability deteriorating. Red: value abnormal.","2.3"],
+ ["Motion mode","TM: land fixed, own ship moves. RM: own ship fixed at the centre. Free: chart moves freely. Dragging the chart switches TM/RM to Free.","4.5.1"],
+ ["Orientation and category","North up, Course up, Head up, Waypoint up, Free up; display category Base / Standard / All. Zoom, orientation and category controls are marked S-57 only.","2.5, 4.5.2, 4.6"],
+ ["EBL/VRM","Two EBL/VRM. Bearing True (true north = 0°) or Relative (bow = 0°); base point CCRP or Dropped.","2.7.1, 3.17"]],
+[["Contour values","Shallow contour, Safety depth, Safety contour, Deep contour: each 0–200 m.","14.3"],
+ ["Required order","Shallow ≤ Safety contour ≤ Deep, and Shallow ≤ Safety depth ≤ Deep. Conflicting entries are corrected automatically.","14.3"],
+ ["Look-ahead vector","Length 1.0–30.0 min or 0.1–5.0 NM; width from own ship's beam + 15 m to 250 m.","14.4"],
+ ["Look-ahead sector","Radius 1.0–30 min or 0.1–5.0 NM; angle 0.1–360°.","14.4"],
+ ["Target vectors","Target vector time 1–120 min, set on the bottom bar or in [View] - [Own ship].","6.2"]],
+[["When an alert occurs","A buzzer sounds and the alert appears in the alert notification area with its status, contents and count.","3.12"],
+ ["Silence and acknowledge","Silence: silence button or [SILENCE] key. Acknowledge: [ACK] button or [ALERT ACK] key, once per alert.","3.12.1–3.12.3"],
+ ["Alert lists","Bell button opens the small alert list; [Alert list] opens the large list with details, alert history and Maintenance INFO.","3.12.4–3.12.6"],
+ ["Priorities","Alarm, Warning, Caution. Unacknowledged alarm → Back-up navigator call (BNWAS); unacknowledged warning → alarm or repeated warning.","App. A"],
+ ["Typical alarms","Crossing safety contour, Deviation from route (beyond XTL), Outside anchor watch area, user-defined Alarm symbol.","App. A"]],
+[["Two editors","Table editing (WPT list) and graphic editing (WPTs on the chart).","7.1"],
+ ["Default parameters","[Settings] - [Route]: XTL port/stbd 0.01–9.99 NM, speed 1.0–99.9 kn, Sail RL (Rhumb Line) or GC (Great Circle), turning radius 0.10–9.99 NM.","7.2"],
+ ["Safety check","Finds chart dangers along the route (depth area, land, obstructions, restricted areas…). [Jump] centres an error, [Detail] shows attributes, [Disregard] ignores it, [Recheck] restores ignored errors.","7.9.1"],
+ ["Limit check","Confirms the route does not violate pre-defined limits such as the turning radius.","7.9.2"],
+ ["Save and exchange","Save the route; import/export route files; create alternate routes while sailing.","7.5, 7.8, 7.11"]],
+[["Start","Navigation menu → [Route monitoring] → [Select route] → choose the file → [Done].","8.1"],
+ ["Automatic checks","Limit check at the start; safety check after loading. Safety contour objects red; navigational hazard and area alert objects yellow.","8.1"],
+ ["To WPT","[AUTO select] chooses the WPT nearest own ship, or select a WPT manually.","8.1"],
+ ["Shared route","[SYNC] on the bottom bar synchronises task stations; route and WPT changes are passed to all of them.","8.1"],
+ ["Voyage data","Voyage information shows ETA, TTG and XTD; Arrived at WOL alert time 1–999 s (default 30 s).","8.3, 14.6"]],
+[["Data backup/Restore","Reached from the Task menu (application button → Task menu).","2.2.7"],
+ ["File manager","Copies route files and user charts to and from external media so another station can load them.","3.7"],
+ ["Synchronised stations","With [SYNC], several stations monitor one route file; a change on any station is followed by the others.","8.1"],
+ ["Sensor fallback","Select another source in Own ship information: POSN(Main) GNSS x or DR; HDG Gyro 1/2, MAG, GNSS compass or manual.","2.3"],
+ ["Primary task","The [Primary] badge marks the basic task; the task in use is shown in blue.","2.2.7"]],
+[["Chart data","This manual edition lists S-57 Ed 3.0/3.1 and S-63 for display. ENC means S-57 and S-63.","1.1, Glossary"],
+ ["S-63","IHO Data Protection Scheme; S-63 charts come from a Data Server and need a valid cell permit and user permit.","Glossary, 18.2"],
+ ["Chart maintenance","Navigation menu → JRC JAN-9301 (Company page) → Navigation chart maintenance: import, update and check status.","10.11"],
+ ["Update status report","[Navigation chart] - [ENC update status report]; filter by route. Renew: permit < 30 days. To be installed: permit OK but not imported. To be ordered: no permit.","10.8"],
+ ["Manual update","Objects added by manual update are linked to the chart: they can be hidden but not easily deleted.","11"]],
+[["Local update","Task menu → [Software update] → sign in as User-admin → [USB] → select the file → [Update]; the system restarts by itself.","18.5"],
+ ["Rules","Check free space first; downgrades to older versions cannot be performed.","18.5"],
+ ["Confirm version","After rebooting, check the version in [Company page] of the navigation menu.","18.5"],
+ ["Recovery","With power on, press [ACK] + [Zoom In] to open the restore screen, then [Restore]. Do not turn off power during restoration.","18.6"],
+ ["Maintenance INFO","Bell button → [Alert list] → [Maintenance INFO] tab.","18.7"]]
+];
+// Why each option is wrong (null = the correct option, explained by the main explanation)
+const WHY=[
+[["MSC.232(82) is the ECDIS performance standard, not alert management.",null,"MSC.191(79) covers navigation-related displays.","A.694(17) covers general radio equipment requirements."],
+ ["AIS and NAVTEX are information sources, not optional tasks.","Logbook and Playback are standard ECDIS functions.",null,"Route planning and monitoring are core ECDIS functions."],
+ [null,"256 is below the limit.","999 is not the stated limit.","1024 exceeds the limit."],
+ ["There is no cloud antivirus; the protection is local lockdown.","Protection is already built in.","The manual does not describe a scheduled Windows scan.",null],
+ ["A double press is not the power-off action.",null,"[ACK] combinations are used for recovery, not power off.","A short press turns the display on; it does not turn it off."]],
+[[null,"Right-click is not described for opening the menu.","The application button switches tasks.","The bottom bar carries status and tools, not the menu."],
+ ["Settings sets up operation modes.","Maintenance covers inspection and status.",null,"View sets up the screen display."],
+ ["There is no camera function in CAM.",null,"Chart maintenance is under Company page.","CAM does not plan manoeuvres."],
+ ["These are reached from the navigation menu or message tray.","These are navigation menu items.","These are under the Alert menu.",null],
+ [null,"Day/night changes colours only.","Scale does not change the menu.","Language does not change which menus appear."]],
+[["There are more than three.","There are more than four.",null,"There are not seven."],
+ ["Red means abnormal.",null,"Manual input is shown as source MAN, not by colour.","A missing sensor is not described as yellow."],
+ ["That describes TM (true motion).","The chart moves with own ship in RM.","That describes Head up orientation.",null],
+ [null,"Dragging leaves TM.","The mode changes to Free, not RM.","Head up is an orientation mode, not a motion mode."],
+ ["True north is the True reference.","Magnetic north is not an EBL reference.",null,"A WPT is not a bearing reference."]],
+[["The range is wider than 50 m.",null,"The maximum is 200 m.","The range starts at 0 m."],
+ ["Safety contour cannot be shallower than the shallow contour.","This order is reversed.",null,"Contradictions are corrected automatically."],
+ ["The value is accepted and corrected.",null,"The deep contour changes only when it is below the safety value.","No alarm is raised; values are corrected."],
+ ["Not the stated range.","1–120 min is the target vector time.","Not the stated range.",null],
+ [null,"10 m is narrower than allowed.","Own ship length is not the reference.","50 m is not the minimum."]],
+[["[ALERT ACK] acknowledges; it is not the silence action.",null,"CAM is a task, not the silence control.","The [MULTI] dial is not used for silencing."],
+ [null,"Closing the list does not acknowledge.","[SILENCE] only stops the buzzer.","Restarting does not acknowledge alerts."],
+ ["These are not IMO alert priorities.","Colours show priority but are not the status names.",null,"Not the priority names used."],
+ ["Alarms are not cleared automatically.","Alarms do not downgrade.","Unacknowledged alarms escalate.",null],
+ [null,"Passing a WPT triggers WPT alerts, not deviation.","Not a condition for this alarm.","That raises Lost POSN."]],
+[["Voice input is not available.",null,"Routes can also be created by editing.","AIS cannot share routes this way."],
+ ["Too large.","Too small.",null,"The unit is NM, not metres."],
+ [null,"Gyro compass is a heading source.","Not a sailing mode.","Not a sailing mode."],
+ ["It does not delete errors.","Saving is a separate action.","That is the limit check.",null],
+ ["Depth is checked by the safety check.",null,"Licences are in the ENC update status report.","AIS targets are not part of route checks."]],
+[["Checks do run automatically.","The limit check also runs.",null,"The safety check also runs."],
+ [null,"Yellow is for navigational hazard and area alerts.","Blue is not used for this.","They are highlighted, not flashing."],
+ ["Not the selection rule.","Not the selection rule.","Not the selection rule.",null],
+ ["Copying by USB is not needed when stations are synchronised.",null,"No restart is needed.","The AIS tray is for messages."],
+ ["10 s is not the default.","60 s is not the default.",null,"120 s is not the default."]],
+[[null,"View sets the display.","The alert list is for alerts.","The bottom bar has no backup function."],
+ ["Screen captures are a separate function.","The logbook is one category among others.","Licences are handled in Chart maintenance.",null],
+ ["Synchronised stations share the change.",null,"Monitoring continues.","All synchronised stations update."],
+ ["Gyro and Log give heading and speed, not position.","Radar and AIS are not position sources here.",null,"The MAG compass is a heading source."],
+ [null,"Alerts are shown in the alert area.","Not what the badge shows.","Not what the badge shows."]],
+[["S-63 is also listed.","Raster ARCS is not listed for display in 1.1.","S-101/S-102 are not listed in this manual edition.",null],
+ ["S-63 is not raster.",null,"Route exchange is a different standard.","Tide data is an S-100 product, not S-63."],
+ [null,"That opens display settings.","Function code is a service screen.","The bottom bar has no chart maintenance."],
+ ["That is 'To be removed'.","Updates are shown elsewhere in the report.",null,"That is 'To be installed'."],
+ ["That is 'To be ordered'.",null,"Not the definition.","That is 'To be removed'."]],
+[[null,"No satellite download is described.","The AIS tray is for messages.","Local updates use USB."],
+ ["Downgrades are not possible.","The ID does not allow downgrades.","Playback cannot change software.",null],
+ ["Not the stated ID.","Not the stated ID.",null,"Not the stated ID."],
+ ["That turns off the display.",null,"Not the recovery keys.","Function code is a service screen."],
+ ["Alert history does not show the version.","Not shown there.",null,"Not shown there."]]
+];
+const PASS=4, KEYS='ABCD';
+const blank=()=>({ans:[null,null,null,null,null],done:false,step:'sum'});
+const st=STAGES.map(blank);
+let cur=0;
+try{const s=JSON.parse(localStorage.getItem('jan9301-quiz2')||'null');if(s&&s.length===st.length)s.forEach((x,i)=>{st[i]=Object.assign(blank(),x)});}catch(e){}
+const save=()=>{try{localStorage.setItem('jan9301-quiz2',JSON.stringify(st))}catch(e){}};
+const score=i=>STAGES[i].q.reduce((n,q,j)=>n+(st[i].ans[j]===q[2]?1:0),0);
+function el(t,a={},...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==='class')e.className=v;else if(x==='text')e.textContent=v;else if(x==='disabled'){if(v)e.disabled=true}else e.setAttribute(x,v)}k.forEach(c=>c!=null&&e.append(c));return e}
+function rail(){const r=document.getElementById('rail');r.replaceChildren();STAGES.forEach((s,i)=>{const sc=st[i].done?score(i):null;const b=el('button',{class:'chip','aria-current':String(i===cur),type:'button'},
+el('span',{class:'n'},el('span',{text:'Stage '+s.c}),el('span',{class:'sc'+(sc===null?'':sc>=PASS?' pass':' fail'),text:sc===null?'–':sc+'/5'})),el('span',{class:'nm',text:s.t,title:s.t}));b.onclick=()=>{cur=i;render()};r.append(b)});
+const passed=st.filter((x,i)=>x.done&&score(i)>=PASS).length, ok=st.reduce((n,x,i)=>n+(x.done?score(i):0),0);
+document.getElementById('tot').textContent=passed+' / '+STAGES.length;document.getElementById('totq').textContent=ok+' / 50';document.getElementById('totbar').style.width=(passed*10)+'%'}
+const go=s=>{st[cur].step=s;save();render();document.getElementById('panel').scrollIntoView({block:'start'})};
+function steps(){const S=st[cur];const w=el('div',{class:'steps',role:'tablist'});
+[['sum','Summary'],['quiz','Quiz'],['review','Review']].forEach(([k,l],i)=>{const b=el('button',{class:'step',role:'tab',type:'button','aria-selected':String(S.step===k),disabled:k==='review'&&!S.done},el('span',{class:'d',text:String(i+1)}),l);b.onclick=()=>go(k);w.append(b)});return w}
+function vSum(p){const s=STAGES[cur],g=el('div',{class:'sum'});
+SUM[cur].forEach(([h,t,r])=>g.append(el('div',{class:'pt'},el('h3',{text:h}),el('p',{text:t}),el('span',{class:'ref',text:'Manual '+r}))));
+p.append(el('p',{class:'hint',text:'Read the key points for this stage, then take the 5-question quiz.'}),g);
+const b=el('button',{class:'btn primary',type:'button',text:st[cur].done?'Retake quiz →':'Start quiz →'});b.onclick=()=>{if(st[cur].done)st[cur]=Object.assign(blank(),{step:'quiz'});go('quiz')};
+const a=el('div',{class:'actions'},b);if(st[cur].done){const r=el('button',{class:'btn',type:'button',text:'Open review'});r.onclick=()=>go('review');a.append(r)}p.append(a)}
+function vQuiz(p){const s=STAGES[cur],S=st[cur];
+if(S.done){p.append(el('p',{class:'hint',text:`You scored ${score(cur)}/5. See the Review for explanations, or retake the quiz.`}));
+const a=el('div',{class:'actions'});const r=el('button',{class:'btn primary',type:'button',text:'Open review'});r.onclick=()=>go('review');const t=el('button',{class:'btn',type:'button',text:'Retake quiz'});t.onclick=()=>{st[cur]=Object.assign(blank(),{step:'quiz'});go('quiz')};a.append(r,t);p.append(a);return}
+const ol=el('ol',{class:'qs'});
+s.q.forEach((q,j)=>{const li=el('li',{class:'q'});li.append(el('div',{class:'qt'},el('b',{text:'Q'+(j+1)}),el('span',{text:q[0]})));
+const opts=el('div',{class:'opts',role:'radiogroup','aria-label':'Question '+(j+1)});
+q[1].forEach((o,k)=>{const id=`s${cur}q${j}o${k}`;const inp=el('input',{type:'radio',name:`s${cur}q${j}`,id,value:k});if(S.ans[j]===k)inp.checked=true;
+inp.onchange=()=>{S.ans[j]=k;save();upd()};opts.append(el('label',{class:'opt',for:id},inp,el('span',{class:'k',text:KEYS[k]}),el('span',{text:o})))});
+li.append(opts);ol.append(li)});p.append(ol);
+const b=el('button',{class:'btn primary',type:'button',id:'submit',text:'Check answers'});b.onclick=()=>{S.done=true;go('review')};
+p.append(el('div',{class:'actions'},b,el('span',{class:'hint',id:'left'})))}
+function vReview(p){const s=STAGES[cur],S=st[cur],sc=score(cur);
+p.append(el('div',{class:'actions'},el('span',{class:'result '+(sc>=PASS?'pass':'fail'),text:`${sc} / 5 · ${sc>=PASS?'Passed':'Not passed'}`}),el('span',{class:'hint',text:sc>=PASS?'Well done. Check the notes on any you missed.':'Read the notes and the Summary, then retake the quiz.'})));
+const box=el('div',{class:'qs',style:'display:flex;flex-direction:column;gap:22px'});
+s.q.forEach((q,j)=>{const good=S.ans[j]===q[2];const r=el('div',{class:'rv'});
+r.append(el('div',{class:'qt'},el('b',{text:'Q'+(j+1)}),el('span',{text:q[0]})),el('span',{class:'verdict '+(good?'ok':'no'),text:good?'Correct':'Incorrect'}));
+const ul=el('ul',{class:'why'});
+q[1].forEach((o,k)=>{const c=k===q[2],y=S.ans[j]===k;const li=el('li',{class:c?'c':y?'y':''});
+const body=el('span',{},el('span',{class:'o'},o,y?el('span',{class:'mine',text:'Your answer'}):null),el('span',{class:'n',text:c?q[3]:WHY[cur][j][k]}));
+li.append(el('span',{class:'mk',text:c?'✓':'✗','aria-label':c?'correct':'incorrect'}),el('span',{class:'k',text:KEYS[k]}),body);ul.append(li)});
+r.append(ul,el('span',{class:'ref',text:'Manual '+q[4]}));box.append(r)});p.append(box);
+const a=el('div',{class:'actions'});const t=el('button',{class:'btn',type:'button',text:'Retake quiz'});t.onclick=()=>{st[cur]=Object.assign(blank(),{step:'quiz'});go('quiz')};
+const sm=el('button',{class:'btn',type:'button',text:'Back to summary'});sm.onclick=()=>go('sum');a.append(t,sm);
+if(cur<STAGES.length-1){const n=el('button',{class:'btn primary',type:'button',text:'Next stage →'});n.onclick=()=>{cur++;st[cur].step=st[cur].done?st[cur].step:'sum';render();window.scrollTo({top:0})};a.append(n)}p.append(a)}
+function panel(){const s=STAGES[cur],S=st[cur],p=document.getElementById('panel');p.replaceChildren();
+if(S.step==='review'&&!S.done)S.step='sum';
+p.append(el('div',{class:'ph'},el('h2',{text:'Stage '+s.c+' · '+s.t}),el('span',{class:'meta',text:'Summary → Quiz → Review · pass 4/5'})),steps());
+({sum:vSum,quiz:vQuiz,review:vReview})[S.step](p);upd()}
+function upd(){const b=document.getElementById('submit');if(!b)return;const left=st[cur].ans.filter(a=>a===null).length;b.disabled=left>0;document.getElementById('left').textContent=left?left+' question'+(left>1?'s':'')+' left to answer':'All answered'}
+function render(){rail();panel()}
+render();
+</script>
+
+</body></html>

@@ -71,6 +71,18 @@ main{padding-block:24px 64px}
 nav.tabs.main a{font-weight:600}
 .subnav{border-top:1px solid var(--line);background:var(--surface)}
 .subnav nav.tabs a{font-size:14px;padding:7px 12px 9px}
+/* Training */
+.trn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.trn-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card,var(--bg));display:flex;flex-direction:column;gap:8px;min-width:0}
+.trn-card h3{margin:0;font-size:17px;display:flex;gap:10px;align-items:center}
+.trn-card ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.trn-card p{margin:0;font-size:14px}
+.trn-badge{flex:none;width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.trn-ref{font-size:12.5px;color:var(--muted)}
+.trn-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;font-size:14px}
+.trn-layout div{border-left:3px solid var(--line);padding:2px 0 2px 10px}
+.trn-layout b{display:block}
+.trn-open{display:flex;flex-direction:column;gap:6px;margin:0;padding-left:18px;font-size:14px}
 /* ClassNK guide */
 .nk-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .mx-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
@@ -440,6 +452,7 @@ img{max-width:100%}
       <a href="#home" data-main="home">Home</a>
       <a href="#proposal" data-main="proposal">Proposal</a>
       <a href="#classnk" data-main="classnk">ClassNK guide</a>
+      <a href="#training" data-main="training">Training</a>
       <a href="#overview" data-main="project">Project room</a>
     </nav>
   </div>
@@ -476,6 +489,7 @@ img{max-width:100%}
       <p class="small muted" style="margin:0">Also available as a <a class="link" href="proposal.html" target="_blank" rel="noopener">standalone page ↗</a> for presenting full screen.</p>
     </section>
     <section class="view" id="v-classnk" hidden></section>
+    <section class="view" id="v-training" hidden></section>
     <section class="view" id="v-overview" hidden></section>
     <section class="view" id="v-timeline" hidden></section>
     <section class="view" id="v-meetings" hidden></section>
@@ -1343,6 +1357,17 @@ a.visit:hover{background:var(--amber);color:#fff}
 "Home": "ホーム",
 "Proposal": "提案書",
 "ClassNK guide": "ClassNKガイド",
+"Training": "トレーニング",
+"Training materials": "トレーニング教材",
+"Four key differences: JAN-9201 → JAN-9301": "JAN-9201 → JAN-9301：4つの主な違い",
+"Learning and assessment": "学習と評価",
+"Before release": "リリース前の確認事項",
+"Stage quizzes": "ステージ別クイズ",
+"ECDIS test": "ECDISテスト",
+"Test bank review (Excel)": "問題バンクのレビュー（Excel）",
+"Open quizzes →": "クイズを開く →",
+"Open test →": "テストを開く →",
+"Download .xlsx": ".xlsxをダウンロード",
 "Project room": "プロジェクトルーム",
 "Overview": "概要",
 "Timeline": "タイムライン",
@@ -1598,11 +1623,11 @@ a.visit:hover{background:var(--amber);color:#fff}
 
   // routing
   const PROJECT_TABS=['overview','timeline','meetings','review','tasks','decisions','documents'];
-  function route(){ const h=(location.hash||'').slice(1); S.tab=['home','proposal','classnk',...PROJECT_TABS].includes(h)?h:'home';
+  function route(){ const h=(location.hash||'').slice(1); S.tab=['home','proposal','classnk','training',...PROJECT_TABS].includes(h)?h:'home';
     const mode=PROJECT_TABS.includes(S.tab)?'project':S.tab;
     document.querySelectorAll('nav.tabs.main a').forEach(a=>{ if(a.dataset.main===mode) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     $('#subnav').hidden = mode!=='project';
-    document.querySelectorAll('nav.tabs a').forEach(a=>{ if(a.dataset.tab===S.tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    document.querySelectorAll('#subnav nav.tabs a').forEach(a=>{ if(a.dataset.tab===S.tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     render(); }
   window.addEventListener('hashchange', route);
 
@@ -1626,7 +1651,7 @@ a.visit:hover{background:var(--amber);color:#fff}
 
   // ---------- render ----------
   function render(){
-    ['home','proposal','classnk',...PROJECT_TABS].forEach(v=>{ $('#v-'+v).hidden = v!==S.tab; });
+    ['home','proposal','classnk','training',...PROJECT_TABS].forEach(v=>{ $('#v-'+v).hidden = v!==S.tab; });
     const both = S.sections.filter(s=>s.jrc==='approved'&&s.kj==='approved').length;
     $('#cnt-review').textContent = S.sections.length ? both+'/'+S.sections.length : '–';
     $('#cnt-tasks').textContent = S.tasks.length ? S.tasks.filter(t=>t.status!=='done').length+' open' : '–';
@@ -1637,6 +1662,7 @@ a.visit:hover{background:var(--amber);color:#fff}
     if(S.tab==='home') renderHome();
     if(S.tab==='proposal') buildProposal();
     if(S.tab==='classnk') renderClassNK();
+    if(S.tab==='training') renderTraining();
     if(S.tab==='overview') renderOverview();
     if(S.tab==='review') renderReview();
     if(S.tab==='tasks') renderTasks();
@@ -1669,6 +1695,7 @@ a.visit:hover{background:var(--amber);color:#fff}
       <div class="tiles">
         <a class="tile" href="#proposal"><span class="t1"><b>Proposal</b><span>→</span></span><span class="fig">17 sections · 840 min · 2028 release</span></a>
         <a class="tile" href="#classnk"><span class="t1"><b>ClassNK guide</b><span>→</span></span><span class="fig">10 learning areas · 37 learning objects</span></a>
+        <a class="tile" href="#training"><span class="t1"><b>Training</b><span>→</span></span><span class="fig">4 key differences · 50 quiz Q · 78 test Q</span></a>
         <a class="tile" href="#overview"><span class="t1"><b>Project room</b><span>→</span></span><span class="fig">${both}/${n} approved · ${openT} open tasks</span></a>
       </div>
       ${nextMeetingHtml()}
@@ -2416,6 +2443,28 @@ a.visit:hover{background:var(--amber);color:#fff}
       $('#resetYes').addEventListener('click',()=>{ S.confirmReset=false; const d=clone(SEED); ['sections','tasks','decisions','comments','meetings'].forEach(k=>S[k]=d[k]); S.mdraft={}; S.docStatus={proposal:'review',nda:'none',contract:'none'}; setPhases([]); clearDocs(); sortAll(); S.open.clear(); S.drafts={}; saveStore(); paintReset(); render(); toast('Demo data reset'); });
       $('#resetNo').addEventListener('click',()=>{ S.confirmReset=false; paintReset(); }); }
     else { box.innerHTML='<button type="button" class="btn ghost" id="resetBtn">Reset demo</button>'; $('#resetBtn').addEventListener('click',()=>{ S.confirmReset=true; paintReset(); }); }
+  }
+
+  // ---------- Training ----------
+  function renderTraining(){
+    const D=[
+      ['A','OpenBridge user interface',['The same look and feel across ECDIS, RADAR and CONNING','Menus, alerts and colours in the same place in every task','Fewer operating errors when switching tasks on the bridge'],'Manual 2.1, 2.2, 2.8'],
+      ['B','Dual-fuel charts: S-57 + S-100',['JAN-9201: S-57 ENC only; JAN-9301: S-57 and S-100','S-101 ENC, S-102 bathymetry, S-104 water level, S-111 currents, S-124 warnings, S-129 UKC','IMO MSC.530(106): S-100 ECDIS allowed from 1 Jan 2026, required for new installations from 1 Jan 2029','Zoom, scale/range, orientation and object category are marked "S-57 only" in the manual'],'Manual 4.4–4.7, 10, 13.1.5'],
+      ['C','Integrated MFD hardware',['One multi-function display runs RADAR, ECDIS, CONNING and CAM','Less cabling and fewer separate units in the console','Integrated CCU + PSU: about 36% less volume and 2.8 kg lighter per unit'],'Manual 1.3–1.5'],
+      ['D','New screen layout',['Centre: the chart','Top bar: permanent indicator, Def. set, screen capture, Day/Night, brightness, panel illumination, MOB, alert display/ACK, information reference','Left: sensor values, chart information (scale, North/Head up, Base/Standard/All), EBL/VRM, tabs for PI, Voyage, Target and Conning INFO','Bottom: ship info, cursor, conning info; chart view, target overlay, echo display, user chart editing'],'Manual 2.3–2.10, 3.8–3.17']];
+    const card=d=>`<div class="trn-card"><h3><span class="trn-badge">${d[0]}</span>${esc(d[1])}</h3><ul>${d[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="trn-ref">${esc(d[3])}</span></div>`;
+    const M=[
+      ['quizzes.html','Stage quizzes','10 learning stages (course 1–10) · summary, 5-question quiz and review with notes on every option · 50 questions','Open quizzes →'],
+      ['test.html','ECDIS test','6 parts: IMO standards, display and charts, alerts and safety, routes and system, Practice A, Practice B (route calculation) · 78 questions · pass 70% per part','Open test →'],
+      ['files/JAN-9301_ECDIS_Test_Revised.xlsx','Test bank review (Excel)','Review of the JAN-9201 test bank: 49 theory items (18 kept, 12 revised, 8 replaced, 10 new), Practice A rewritten, Practice B answers checked by calculation','Download .xlsx']];
+    const mcard=m=>`<div class="trn-card"><h3>${esc(m[1])}</h3><p>${esc(m[2])}</p><a class="btn" href="${m[0]}" style="align-self:flex-start"${m[0].endsWith('.xlsx')?' download':''}>${esc(m[3])}</a></div>`;
+    const O=['Retake 4 Practice A screenshots on the JAN-9301 simulator','Re-measure the update number of chart US4GA11M','Check items marked "verify" in the test bank on the simulator','Practice B: re-measure totals on the JAN-9301 and widen distractor spacing to 0.5 NM or more','JRC technical review of quizzes and test (PHK)','Confirm S-100 support in the final JAN-9301 software and manual'];
+    $('#v-training').innerHTML=`
+      <div class="toolbar"><div><h2>Training materials</h2><p class="small muted" style="margin:4px 0 0">JAN-9201 → JAN-9301: what changed, and how trainees learn and are tested</p></div></div>
+      <div class="panel"><div class="ptitle"><h2>Four key differences: JAN-9201 → JAN-9301</h2></div><div class="trn-grid">${D.map(card).join('')}</div></div>
+      <div class="panel"><div class="ptitle"><h2>Learning and assessment</h2></div><div class="trn-grid">${M.map(mcard).join('')}</div></div>
+      <div class="panel"><div class="ptitle"><h2>Before release</h2></div><ul class="trn-open">${O.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        <p class="small muted" style="margin:10px 0 0">Sources: JAN-7301/9301 ECDIS Instruction Manual (1st edition), IMO MSC.232(82), MSC.530(106), IHO S-100.</p></div>`;
   }
 
   // ---------- ClassNK guide ----------

@@ -6,6 +6,9 @@
 |---|---|
 | `index.html` | 인트로: 제안서와 개발 관리 시트로 들어가는 첫 화면 |
 | `proposal.html` | JAN-9301 교육 제안서 (JRC용) |
+| `quizzes.html` | JAN-9301 Stage Quizzes: 10개 learning stage 요약 → 퀴즈(50문항) → 리뷰 |
+| `test.html` | JAN-9301 ECDIS Test: 6개 Part 요약 → 시험(78문항) → 리뷰 |
+| `files/JAN-9301_ECDIS_Test_Revised.xlsx` | JAN-9201 시험 문제 검토 및 JAN-9301 보완본 |
 | `dev.html` | CBT 개발 관리 시트 (KJ Engineering / EDUROS 팀 전용) |
 | `room.html` | 프로젝트 룸: JRC와 섹션별 검토·승인, 회의록, 작업, 문서 |
 | `config.js` | Supabase 연결 정보 (Project URL, anon public key) — 모든 페이지가 함께 사용 |
