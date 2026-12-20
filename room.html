@@ -1361,7 +1361,6 @@ a.visit:hover{background:var(--amber);color:#fff}
 "Training materials": "トレーニング教材",
 "Four key differences: JAN-9201 → JAN-9301": "JAN-9201 → JAN-9301：4つの主な違い",
 "Learning and assessment": "学習と評価",
-"Before release": "リリース前の確認事項",
 "Stage quizzes": "ステージ別クイズ",
 "ECDIS test": "ECDISテスト",
 "Test bank review (Excel)": "問題バンクのレビュー（Excel）",
@@ -2461,13 +2460,11 @@ a.visit:hover{background:var(--amber);color:#fff}
       ['manage.html','Question bank','Add, edit, reorder and retire quiz and test questions, summaries and pass marks. Export JSON or CSV. Editing is for the KJ Engineering / EDUROS team (sign-in).','Manage questions →'],
       ['files/JAN-9301_ECDIS_Test_Revised.xlsx','Test bank review (Excel)','Review of the JAN-9201 test bank: 49 theory items (18 kept, 12 revised, 8 replaced, 10 new), Practice A rewritten, Practice B answers checked by calculation','Download .xlsx']];
     const mcard=m=>`<div class="trn-card"><h3>${esc(m[1])}</h3><p>${esc(m[2])}</p><a class="btn" href="${m[0]}" style="align-self:flex-start"${m[0].endsWith('.xlsx')?' download':''}>${esc(m[3])}</a></div>`;
-    const O=['Retake 4 Practice A screenshots on the JAN-9301 simulator','Re-measure the update number of chart US4GA11M','Check items marked "verify" in the test bank on the simulator','Practice B: re-measure totals on the JAN-9301 and widen distractor spacing to 0.5 NM or more','JRC technical review of quizzes and test (PHK)','Confirm S-100 support in the final JAN-9301 software and manual'];
     $('#v-training').innerHTML=`
       <div class="toolbar"><div><h2>Training materials</h2><p class="small muted" style="margin:4px 0 0">JAN-9201 → JAN-9301: what changed, and how trainees learn and are tested</p></div></div>
       <div class="panel"><div class="ptitle"><h2>Four key differences: JAN-9201 → JAN-9301</h2></div><div class="trn-grid">${D.map(card).join('')}</div></div>
       <div class="panel"><div class="ptitle"><h2>Learning and assessment</h2></div><div class="trn-grid">${M.map(mcard).join('')}</div></div>
-      <div class="panel"><div class="ptitle"><h2>Before release</h2></div><ul class="trn-open">${O.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-        <p class="small muted" style="margin:10px 0 0">Sources: JAN-7301/9301 ECDIS Instruction Manual (1st edition), IMO MSC.232(82), MSC.530(106), IHO S-100.</p></div>`;
+      <p class="small muted" style="margin:0">Sources: JAN-7301/9301 ECDIS Instruction Manual (1st edition), IMO MSC.232(82), MSC.530(106), IHO S-100.</p>`;
   }
 
   // ---------- ClassNK guide ----------
