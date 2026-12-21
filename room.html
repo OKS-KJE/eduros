@@ -82,6 +82,12 @@ nav.tabs.main a{font-weight:600}
 .trn-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;font-size:14px}
 .trn-layout div{border-left:3px solid var(--line);padding:2px 0 2px 10px}
 .trn-layout b{display:block}
+.trn-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.trn-guide ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5}
+.trn-guide li b{font-weight:600}
+.trn-path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;margin-bottom:12px}
+.trn-path span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--card,var(--bg))}
+.trn-path i{font-style:normal;color:var(--muted)}
 .trn-open{display:flex;flex-direction:column;gap:6px;margin:0;padding-left:18px;font-size:14px}
 /* ClassNK guide */
 .nk-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -1361,6 +1367,9 @@ a.visit:hover{background:var(--amber);color:#fff}
 "Training materials": "トレーニング教材",
 "Four key differences: JAN-9201 → JAN-9301": "JAN-9201 → JAN-9301：4つの主な違い",
 "Learning and assessment": "学習と評価",
+"Short guide": "ショートガイド",
+"For trainees": "受講者向け",
+"For the KJ Engineering / EDUROS team": "KJ Engineering / EDUROS チーム向け",
 "Stage quizzes": "ステージ別クイズ",
 "ECDIS test": "ECDISテスト",
 "Test bank review (Excel)": "問題バンクのレビュー（Excel）",
@@ -2460,8 +2469,24 @@ a.visit:hover{background:var(--amber);color:#fff}
       ['manage.html','Question bank','Edit quiz and test questions in a draft, then publish numbered versions (v1.0, v1.1 …). Learners see only the live version; compare versions and roll back at any time. Editing is for the KJ Engineering / EDUROS team (sign-in).','Manage questions →'],
       ['files/JAN-9301_ECDIS_Test_Revised.xlsx','Test bank review (Excel)','Review of the JAN-9201 test bank: 49 theory items (18 kept, 12 revised, 8 replaced, 10 new), Practice A rewritten, Practice B answers checked by calculation','Download .xlsx']];
     const mcard=m=>`<div class="trn-card"><h3>${esc(m[1])}</h3><p>${esc(m[2])}</p><a class="btn" href="${m[0]}" style="align-self:flex-start"${m[0].endsWith('.xlsx')?' download':''}>${esc(m[3])}</a></div>`;
+    const G1=[
+      ['Learn what changed','Read the four key differences below (A–D): OpenBridge UI, S-57 + S-100 charts, integrated MFD and the new screen layout.'],
+      ['Take a stage quiz after each course','Stage quizzes follow the 10 training courses. Each stage: <b>Summary</b> (key points) → <b>Quiz</b> (5 questions) → <b>Review</b>. Pass: 4 of 5.'],
+      ['Read the review','The review explains why the right answer is right and why each wrong option is wrong, with the manual section to read.'],
+      ['Take the ECDIS test at the end','6 parts: IMO standards, display and charts, alerts and safety, routes and system, Practice A (operation) and Practice B (route calculation with the WPT table). Pass: 70% per part.'],
+      ['Retake as often as you like','Progress is kept in your browser only; it is not sent to the LMS. The version shown at the bottom of each page tells you which question set you used.']];
+    const G2=[
+      ['Sign in','Open <b>Manage questions</b> and sign in with your KJ Engineering / EDUROS e-mail.'],
+      ['Edit the draft','Change sections, summaries and questions: question text, four options, the correct answer, an explanation and a note for each wrong option. Drafts and incomplete questions are hidden from learners.'],
+      ['Publish a version','Open <b>Versions</b>, check what changed, add a short note and publish (v1.1, v1.2 …). Learners see only the live version.'],
+      ['Roll back if needed','<b>Make live</b> returns learners to an older version. <b>Load into draft</b> copies an old version into the draft to continue from it.'],
+      ['Share for review','Export CSV (for Excel) or JSON to review questions with JRC before publishing.']];
+    const ol=L=>`<ol>${L.map(([h,t])=>`<li><b>${esc(h)}.</b> ${t}</li>`).join('')}</ol>`;
     $('#v-training').innerHTML=`
       <div class="toolbar"><div><h2>Training materials</h2><p class="small muted" style="margin:4px 0 0">JAN-9201 → JAN-9301: what changed, and how trainees learn and are tested</p></div></div>
+      <div class="panel"><div class="ptitle"><h2>Short guide</h2></div>
+        <div class="trn-path" aria-label="Recommended order"><span>Four key differences</span><i>→</i><span>Training course</span><i>→</i><span>Stage quiz</span><i>→</i><span>ECDIS test</span></div>
+        <div class="trn-guide"><div class="trn-card"><h3>For trainees</h3>${ol(G1)}</div><div class="trn-card"><h3>For the KJ Engineering / EDUROS team</h3>${ol(G2)}</div></div></div>
       <div class="panel"><div class="ptitle"><h2>Four key differences: JAN-9201 → JAN-9301</h2></div><div class="trn-grid">${D.map(card).join('')}</div></div>
       <div class="panel"><div class="ptitle"><h2>Learning and assessment</h2></div><div class="trn-grid">${M.map(mcard).join('')}</div></div>
       <p class="small muted" style="margin:0">Sources: JAN-7301/9301 ECDIS Instruction Manual (1st edition), IMO MSC.232(82), MSC.530(106), IHO S-100.</p>`;
