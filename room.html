@@ -2457,7 +2457,7 @@ a.visit:hover{background:var(--amber);color:#fff}
     const M=[
       ['quizzes.html','Stage quizzes','10 learning stages (course 1–10) · summary, 5-question quiz and review with notes on every option · 50 questions','Open quizzes →'],
       ['test.html','ECDIS test','6 parts: IMO standards, display and charts, alerts and safety, routes and system, Practice A, Practice B (route calculation) · 78 questions · pass 70% per part','Open test →'],
-      ['manage.html','Question bank','Add, edit, reorder and retire quiz and test questions, summaries and pass marks. Export JSON or CSV. Editing is for the KJ Engineering / EDUROS team (sign-in).','Manage questions →'],
+      ['manage.html','Question bank','Edit quiz and test questions in a draft, then publish numbered versions (v1.0, v1.1 …). Learners see only the live version; compare versions and roll back at any time. Editing is for the KJ Engineering / EDUROS team (sign-in).','Manage questions →'],
       ['files/JAN-9301_ECDIS_Test_Revised.xlsx','Test bank review (Excel)','Review of the JAN-9201 test bank: 49 theory items (18 kept, 12 revised, 8 replaced, 10 new), Practice A rewritten, Practice B answers checked by calculation','Download .xlsx']];
     const mcard=m=>`<div class="trn-card"><h3>${esc(m[1])}</h3><p>${esc(m[2])}</p><a class="btn" href="${m[0]}" style="align-self:flex-start"${m[0].endsWith('.xlsx')?' download':''}>${esc(m[3])}</a></div>`;
     $('#v-training').innerHTML=`

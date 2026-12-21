@@ -3,7 +3,7 @@
    (Supabase table quiz_bank) when config.js is filled in, otherwise from bank-data.js. */
 (function(){
 const ID=window.BANK_ID, KEYS='ABCD', CFG=window.JRC_CONFIG||{};
-let DOC=null, SRC='built-in', REV=0, cur=0, st={};
+let DOC=null, SRC='built-in', VER='', VDATE='', cur=0, st={};
 const $=s=>document.querySelector(s);
 const valid=q=>q&&q.on!==false&&String(q.q||'').trim()&&Array.isArray(q.o)&&q.o.length===4&&q.o.every(x=>String(x||'').trim())&&q.a>=0&&q.a<4;
 const qs=s=>s.q.filter(valid);
@@ -17,7 +17,7 @@ const score=s=>{const x=S(s);return qs(s).reduce((n,q)=>n+(x.ans[q.id]===q.a?1:0
 function el(t,a={},...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==='class')e.className=v;else if(x==='text')e.textContent=v;else if(x==='disabled'){if(v)e.disabled=true}else e.setAttribute(x,v)}k.forEach(c=>c!=null&&e.append(c));return e}
 const label=(s,i)=>(DOC.unit||'Part')+' '+(s.no||i+1);
 function header(){ $('#eyebrow').textContent=DOC.eyebrow||''; $('#title').textContent=DOC.title||''; $('#sub').textContent=DOC.sub||''; $('#foot').textContent=DOC.footer||'';
-  $('#srcnote').textContent=SRC==='online'?'Questions from the online bank (rev '+REV+').':SRC==='local'?'Questions edited in this browser (local mode).':'Built-in questions (offline copy).'; }
+  const vd=VDATE?' · '+String(VDATE).slice(0,10):''; $('#srcnote').textContent=SRC==='online'?'Version '+VER+vd:SRC==='local'?(VER?'Version '+VER+vd+' (this browser)':'Questions edited in this browser (local mode).'):'Built-in questions (offline copy).'; }
 function rail(){const r=$('#rail');r.replaceChildren();const L=stages();
 r.style.gridTemplateColumns='';r.className='rail'+(L.length>6?' r5':'');
 L.forEach((s,i)=>{const x=S(s),n=qs(s).length,sc=x.done?score(s):null;const b=el('button',{class:'chip','aria-current':String(i===cur),type:'button'},
@@ -72,15 +72,17 @@ async function fetchOnline(){
   if(!CFG.url||!CFG.anonKey) return null;
   try{
     const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),8000);
-    const r=await fetch(CFG.url.replace(/\/$/,'')+'/rest/v1/quiz_bank?select=data,rev&id=eq.'+encodeURIComponent(ID),{headers:{apikey:CFG.anonKey,Authorization:'Bearer '+CFG.anonKey},signal:ctl.signal});
+    const r=await fetch(CFG.url.replace(/\/$/,'')+'/rest/v1/quiz_bank_versions?select=label,data,live_since,created_at&live=eq.true&bank=eq.'+encodeURIComponent(ID),{headers:{apikey:CFG.anonKey,Authorization:'Bearer '+CFG.anonKey},signal:ctl.signal});
     clearTimeout(tm); if(!r.ok) return null; const j=await r.json(); return j&&j[0]&&j[0].data&&Array.isArray(j[0].data.stages)?j[0]:null;
   }catch(e){ return null; }
 }
 async function start(){
   load(); DOC=(window.BANK_DEFAULTS||{})[ID];
-  if(!CFG.url){ try{ const d=JSON.parse(localStorage.getItem('bank-local-'+ID)||'null'); if(d&&Array.isArray(d.stages)){ DOC=d; SRC='local'; } }catch(e){} }
+  if(!CFG.url){ try{ const vs=JSON.parse(localStorage.getItem('bank-local-versions-'+ID)||'[]')||[]; const lv=vs.find(v=>v.live);
+      if(lv&&lv.data&&Array.isArray(lv.data.stages)){ DOC=lv.data; SRC='local'; VER=lv.label; VDATE=lv.live_since||lv.created_at; }
+      else { const d=JSON.parse(localStorage.getItem('bank-local-'+ID)||'null'); if(d&&Array.isArray(d.stages)){ DOC=d; SRC='local'; } } }catch(e){} }
   render();
-  const row=await fetchOnline(); if(row){ DOC=row.data; REV=row.rev; SRC='online'; render(); }
+  const row=await fetchOnline(); if(row){ DOC=row.data; VER=row.label; VDATE=row.live_since||row.created_at; SRC='online'; render(); }
 }
 start();
 })();
